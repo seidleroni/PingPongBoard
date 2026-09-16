@@ -39,7 +39,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | # | Requirement | Status |
 |---|-------------|--------|
 | M1 | "Pack of gum" form factor: roughly 20-25 mm wide, ~70 mm long, USB at one end, RJ45 at the other. Best effort. | DECIDED |
-| M2 | Mounting holes / enclosure. | OPEN |
+| M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, at least 2, preferably 4 at corners), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
 
 ## Manufacturing
 
@@ -52,5 +52,4 @@ timing and payload, powered from USB. Intended for network timing tests.
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
 - H2: final MCU package/part.
-- M2: mounting holes, enclosure.
 - Power budget / regulator (5 V USB to 3.3 V).
