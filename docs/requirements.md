@@ -13,6 +13,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 |---|-------------|--------|
 | F1 | Send ICMP echo requests with configurable target, interval, payload contents, and payload size. | DECIDED |
 | F2 | Receive and measure replies. Timing precision of ~1-3 ms is sufficient. | DECIDED |
+| F7 | Results reported over Ethernet as a UDP stream to a host PC (one datagram per ping: seq, RTT, status). A web status page may be added later. USB CDC serial and UART are fallbacks. | DECIDED |
 | F3 | No arbitrary/raw frame crafting (spoofed MAC/IP, malformed headers, VLAN tags) required. | DECIDED |
 | F4 | Runtime control method: hardcoded in firmware, over Ethernet, or physical controls. Do not close off any of these in hardware. | OPEN |
 | F6 | 4 general-purpose push buttons, function assigned in firmware later. | DECIDED |
@@ -27,7 +28,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H2 | MCU: STM32F407VET6, LQFP-100 (LCSC C28730). RMII TX lines use the port-B alternate mapping (PB11 TX_EN, PB12 TXD0, PB13 TXD1) instead of Nucleo's port G. | DECIDED |
 | H3 | PHY: LAN8742A (Nucleo part) preferred. | LEANING |
 | H4 | Ethernet: 10/100 RJ45 with integrated magnetics (magjack). | DECIDED |
-| H5 | USB provides power only. No USB serial console. | DECIDED |
+| H5 | USB provides power only for now. Hardware must allow USB CDC serial later (D+/D- already wired for DFU, so nothing extra). | DECIDED |
 | H5a | USB-C receptacle (USB 2.0, 16-pin or 24-pin), 5.1 k pull-downs on CC1/CC2 so C-to-C cables supply 5 V. USB-A plug was considered and rejected. | DECIDED |
 | H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button or jumper with pull-down, reset button. | DECIDED |
 | H7 | 4-pin SWD debug header. | DECIDED |
