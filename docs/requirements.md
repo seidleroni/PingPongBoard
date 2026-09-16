@@ -17,7 +17,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | F4 | Runtime control method: hardcoded in firmware, over Ethernet, or physical controls. Do not close off any of these in hardware. | OPEN |
 | F6 | 4 general-purpose push buttons, function assigned in firmware later. | DECIDED |
 | F5 | LEDs: (a) power LED on 3.3 V; (b) heartbeat LED driven by MCU at ~2 Hz; (c) Ethernet link/activity LEDs, driven by PHY, preferably integrated in the RJ45 jack, elsewhere on board is acceptable; (d) 3 general-purpose multicolor LEDs. | DECIDED |
-| F5a | Multicolor LED type: discrete RGB (3 GPIO each) vs addressable (1 data pin). | OPEN |
+| F5a | Multicolor LEDs are discrete RGB (common-anode or common-cathode, 3 GPIO each, 9 total, PWM-capable pins). | DECIDED |
 
 ## Hardware architecture
 
@@ -50,7 +50,6 @@ timing and payload, powered from USB. Intended for network timing tests.
 ## Open questions log
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
-- F5a: multicolor LED type.
 - H2: final MCU package/part.
 - M2: mounting holes, enclosure.
 - USB connector type (USB-C vs micro-B).
