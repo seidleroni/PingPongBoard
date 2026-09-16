@@ -75,7 +75,7 @@ its own USB descriptor; it never enables the PHY.
 
 The AP7361C DFN requires an effective board thermal resistance target of
 **75 C/W or better**, with local ambient no higher than 40 C. This is a layout
-target, not a property established for a 25 x 100 mm board.
+target, not a property established for a 28 x 110 mm board.
 
 | Operating point | Estimated regulator loss | Junction estimate at 40 C ambient and 75 C/W |
 |---|---:|---:|
@@ -265,27 +265,20 @@ VTref is sense-only. Verify cable orientation and access from the underside.
 ## Capture/layout and prototype checks
 
 - Four-layer PCB: signals/components, uninterrupted GND, power/slow signals, signals/components.
-  Target 25 x 100 mm with four M2.5 holes at (2.8, 2.8), (22.2, 2.8),
-  (2.8, 76) and (22.2, 76) mm
-  from the USB-end left corner, with 5 mm screw-head clearance on both faces. UART J4 and GPIO J5
-  mount on top, between MCU and Ethernet, with pin 1 toward USB. Reserve 7 x 19.2 mm
-  for the UART mating connector and 7 x 29 mm for GPIO, centered at (19, 55) and
-  (6, 55) mm respectively. These are provisional access envelopes; verify selected
-  cable housings, finger access, and case openings before freezing placement. SWD
-  retains underside access; keep components clear of header solder pads underneath
-  and provide case clearance for through-hole pin tails. See placement-study.svg.
-  Check RMII timing/routing across the header area and keep a continuous
-  ground reference; the envelope study does not establish routing feasibility.
-  This envelope study is not a routed layout or final drill drawing.
+  Placement is 28 x 110 mm with four M2.5 holes at (3, 3), (25, 3),
+  (3, 85) and (25, 85) mm from the USB-end left corner. Hole drill is 2.8 mm;
+  reserve 5 mm screw-head clearance on both faces. UART J4 and GPIO J5 mount on
+  top between MCU and Ethernet, with pin 1 toward USB. SWD is underneath.
+  The native PCB contains component placement and no routed copper.
+  See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
+  validation results and routing constraints. Exact cable housings, washers,
+  case bosses and openings require mechanical qualification.
 - Solid ground reference under RMII and USB. USB 90 ohm differential; Ethernet
   MDI 100 ohm differential. Termination/center-tap supply is filtered as above.
   No copper across the magjack's cable-side isolation region. Jack P8 and metal shell
   join board ground at the connector per the selected jack drawing; USB shell joins GND.
 - Footprint geometry and pin mapping are recorded in [footprint-review.md](footprint-review.md).
   Confirm final supplier parts, stencil/thermal-via implementation and THT assembly for J2.
-  Preliminary screw-envelope clearance is only 0.36 mm to nearby component envelopes;
-  board-edge clearance is 0.3 mm. Verify actual courtyards, washers and case bosses;
-  modest board enlargement is permitted.
 - Probe +3V3, +3V3_PHY, VDDCR, reset, 25/50 MHz clocks, and USB current.
   Test C-to-C in both orientations, A-to-C SDP/CDP, recognized DCP, unknown charger,
   unplug/replug, suspend/resume, reset, and blank-flash ROM DFU.

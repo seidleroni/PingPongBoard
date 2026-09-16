@@ -16,7 +16,7 @@ behavior, timing and thermal performance remain unverified.
 - [Power and bring-up](power-and-bringup.md): exact power, USB detection, isolation,
   reset, header wiring, thermal limits, and startup policy.
 - [Firmware contract](firmware-contract.md): network behavior, memory limits, and timing acceptance.
-- [Placement study](placement-study.svg): 25 x 100 mm envelope, top-side UART/GPIO,
+- [Placement study](placement-study.svg): 28 x 110 mm envelope, top-side UART/GPIO,
   underside SWD, and mounting clearances. This is not a routed layout.
 - [Selected parts](parts-research.md) and [manufacturer references](reference/README.md):
   component selection and supporting specifications.

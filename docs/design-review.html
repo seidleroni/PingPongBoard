@@ -77,7 +77,7 @@ a{color:var(--accent)}
 <li><a href="requirements.md">Requirements</a></li><li><a href="architecture.md">MCU and PHY wiring</a></li>
 <li><a href="power-and-bringup.md">Exact power, USB, reset, header and startup wiring</a></li>
 <li><a href="firmware-contract.md">Firmware limits and timing acceptance</a></li>
-<li><a href="placement-study.svg">25 x 100 mm placement envelope - UART/GPIO on top</a> (not a routed PCB)</li>
+<li><a href="placement-study.svg">28 x 110 mm placement envelope - UART/GPIO on top</a> (not a routed PCB)</li>
 <li><a href="pre-capture-review.md">Capture readiness and verification</a></li>
 </ul></section><section><h2>Remaining implementation checks</h2><p>All 108 references have footprints. Validate mating hardware and the final assembly choices, route and check DRC, then measure USB current/inrush, power-off isolation, clock quality, Ethernet timing and regulator temperature. The current documents define those checks; they do not claim measured compliance.</p></section>
 <footer>Authoritative wiring: architecture.md and power-and-bringup.md. KiCad 10 schematic: <a href="../hardware/pinger/pinger.pdf">eight-page PDF</a> and <a href="../hardware/pinger/README.md">project instructions</a>. ERC and connectivity checks pass; PCB layout and physical validation remain.</footer></div></html>

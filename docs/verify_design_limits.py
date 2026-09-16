@@ -68,30 +68,7 @@ for load_ma, vin, vout in [(240, 5, 3.3), (300, 5, 3.3), (450, 5, 3.3), (450, 5.
 assert thermal[-1]['junction_c_at_40c_and_75c_per_w'] < 125
 
 # Bare-board mechanical envelope screen, not a manufacturer footprint review.
-# Existing study uses 8 pixels/mm; coordinates are from the USB-end left corner.
-holes = [(2.8, 2.8), (22.2, 2.8), (2.8, 76), (22.2, 76)]
-envelopes = {
-    'USB': (7.75, 0, 17.25, 5.2),
-    'SW1': (0.5, 7.25, 7.5, 12.75),
-    'Reset': (17.5, 7.25, 24.5, 12.75),
-    'U6 underside': (2.75, 5.75, 5.25, 8.25),
-    'U7 underside': (18.75, 5.5, 21.25, 8.5),
-    'PHY': (9.25, 70.75, 15.75, 77.25),
-    'Magjack': (4.5, 78.6, 20.5, 100),
-    'UART mating connector': (15.5, 45.4, 22.5, 64.6),
-    'GPIO mating connector': (2.5, 40.5, 9.5, 69.5),
-    'PHY switch underside': (17, 70.5, 20, 73.5),
-    'Ethernet ESD underside': (10.8, 75.6, 14.2, 78.4),
-}
-minimum_clearance = 100
-for x,y in holes:
-    assert 2.5 <= x <= 25-2.5 and 2.5 <= y <= 100-2.5
-    for name,(x0,y0,x1,y1) in envelopes.items():
-        dx = max(x0-x, 0, x-x1)
-        dy = max(y0-y, 0, y-y1)
-        clearance = (dx*dx+dy*dy)**0.5 - 2.5
-        assert clearance >= 0, ('screw envelope collision', (x,y), name)
-        minimum_clearance = min(minimum_clearance, clearance)
+# Mechanical validation uses the actual PCB in hardware/pinger/verify_placement.py.
 
 print(json.dumps({
     'status': 'DESIGN ALLOCATIONS; prototype and routed-layout qualification remains open',
@@ -106,7 +83,5 @@ print(json.dumps({
         'high_min': high_min, 'high_max_including_power_off': high_max,
         'low_max': low_max, 'required_high': vih, 'required_low': vil}.items()},
     'thermal': thermal,
-    'hole_centers_mm': holes,
-    'minimum_screened_component_clearance_mm': round(minimum_clearance,3),
     'suspend': 'NOT PROVEN: STM32 Stop maximum is temperature dependent; measure complete board',
 }, indent=2))

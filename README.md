@@ -7,6 +7,9 @@ The [schematic PDF](hardware/pinger/pinger.pdf) contains the block diagram and s
 hierarchical circuit sheets. See the [project notes](hardware/pinger/README.md) for
 validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
+The [unrouted PCB](hardware/pinger/pinger.kicad_pcb) contains component placement.
+See [placement notes and previews](docs/pcb-placement.md) before routing.
+
 ## Setup
 
 The venv must be built on KiCad's bundled interpreter with system site-packages so `pcbnew` is importable:

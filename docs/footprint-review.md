@@ -34,11 +34,13 @@ design. Its land pattern alone does not establish the <=75 C/W thermal target.
 Custom SMD footprints have fabrication outlines, courtyards and pin-1 silk markers.
 They do not include exact 3D body models; enclosure STEP validation remains open.
 
-The 25 x 100 mm study reserves four screw envelopes at (2.8, 2.8), (22.2, 2.8),
-(2.8, 76) and (22.2, 76) mm from the USB-end left corner. Closest provisional
-component clearance is about 0.36 mm, with 0.3 mm to the board edge. Use actual
-courtyards, washers, connector housings and case bosses during placement; enlarge
-the board if required. J4/J5 remain top-side DNP headers with mating space reserved.
+The 28 x 110 mm native PCB has four 2.8 mm NPTH holes at (3, 3), (25, 3),
+(3, 85) and (25, 85) mm from the USB-end left corner, with 5 mm screw-head
+envelopes on both faces. J4/J5 are top-side DNP headers with mating space reserved.
+See [pcb-placement.md](pcb-placement.md) for mechanical checks and open enclosure
+qualification. J1's board-instance silkscreen is clipped at the USB board edge;
+its pad geometry and assigned stock footprint identifier are unchanged. KiCad
+reports this cosmetic library mismatch; it is not suppressed.
 
 Drawing sources, retrieved 2026-09-16:
 
