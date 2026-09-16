@@ -28,6 +28,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H3 | PHY: LAN8742A (Nucleo part) preferred. | LEANING |
 | H4 | Ethernet: 10/100 RJ45 with integrated magnetics (magjack). | DECIDED |
 | H5 | USB provides power only. No USB serial console. | DECIDED |
+| H5a | USB-C receptacle (USB 2.0, 16-pin or 24-pin), 5.1 k pull-downs on CC1/CC2 so C-to-C cables supply 5 V. USB-A plug was considered and rejected. | DECIDED |
 | H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button or jumper with pull-down, reset button. | DECIDED |
 | H7 | 4-pin SWD debug header. | DECIDED |
 | H8 | Spare GPIO broken out to a small header so buttons/switches/other control can be added later (supports F4). | DECIDED |
@@ -52,5 +53,4 @@ timing and payload, powered from USB. Intended for network timing tests.
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
 - H2: final MCU package/part.
 - M2: mounting holes, enclosure.
-- USB connector type (USB-C vs micro-B).
 - Power budget / regulator (5 V USB to 3.3 V).
