@@ -5,7 +5,8 @@ an eight-page hierarchy and a block diagram on page 1. KiCad ERC reports zero
 errors and warnings, without added exclusions. Exported connectivity passes the
 pin-level contract checks. The schematic PDF is visually checked.
 
-No PCB is laid out. All 108 references have footprints and pass complete pin-to-pad checks.
+The [PCB placement](pcb-placement.md) contains all 108 references on a 28 x 110 mm
+four-layer board, with no routed traces. All references pass complete pin-to-pad checks.
 Land-pattern evidence is in [footprint-review.md](footprint-review.md). Routing, measured USB
 behavior, timing and thermal performance remain unverified.
 
