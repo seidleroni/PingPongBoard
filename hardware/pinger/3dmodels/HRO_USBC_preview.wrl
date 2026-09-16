@@ -1,0 +1,8 @@
+#VRML V2.0 utf8
+# Simplified placement visualization; NOT a qualified mechanical model.
+Transform { translation 0.000000 0.000000 0.039370 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.7 } } geometry Box { size 3.519685 2.874016 0.078740 } } ] }
+Transform { translation 0.000000 0.000000 1.244094 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.7 } } geometry Box { size 3.519685 2.874016 0.078740 } } ] }
+Transform { translation -1.720472 0.000000 0.641732 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.7 } } geometry Box { size 0.078740 2.874016 1.204724 } } ] }
+Transform { translation 1.720472 0.000000 0.641732 children [ Shape { appearance Appearance { material Material { diffuseColor 0.65 0.67 0.7 } } geometry Box { size 0.078740 2.874016 1.204724 } } ] }
+Transform { translation 0.000000 1.397638 0.641732 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.09 0.1 } } geometry Box { size 3.362205 0.078740 1.204724 } } ] }
+Transform { translation 0.000000 -0.433071 0.641732 children [ Shape { appearance Appearance { material Material { diffuseColor 0.08 0.09 0.1 } } geometry Box { size 2.677165 1.692913 0.275591 } } ] }

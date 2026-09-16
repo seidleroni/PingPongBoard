@@ -1,0 +1,19 @@
+{
+  "SW1": "TS1187A_preview",
+  "SW2": "TS1187A_preview",
+  "SW3": "TS1187A_preview",
+  "SW4": "TS1187A_preview",
+  "SW5": "TS1187A_preview",
+  "SW6": "TS1187A_preview",
+  "D3": "RGB1606_preview",
+  "D4": "RGB1606_preview",
+  "D5": "RGB1606_preview",
+  "J1": "HRO_USBC_preview",
+  "J2": "HR911105A_preview",
+  "J3": "FTSH105_preview",
+  "U2": "LAN8742A_preview",
+  "U3": "AP7361C_preview",
+  "U6": "TUSB320_preview",
+  "U7": "BQ24392_preview",
+  "Y2": "ASE3225_preview"
+}

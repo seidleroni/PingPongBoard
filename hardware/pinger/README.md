@@ -68,6 +68,7 @@ physical shield tabs in the stock footprint. Local footprints define the Diodes
 DFN regulator, EKINGLUX RGB LED, Samtec SWD connector and mounting holes.
 All other footprints use stock KiCad libraries. Geometry evidence and assembly
 constraints are in [footprint-review.md](../../docs/footprint-review.md).
+3D model coverage and preview limitations are in [3dmodels/README.md](3dmodels/README.md).
 
 J3 has all ten contacts; pin 7 is NC. Its keyed housing requires a compatible
 unblocked cable. J4/J5 remain top-side DNP. Four holes use 2.8 mm NPTH with 5 mm
