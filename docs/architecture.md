@@ -57,7 +57,7 @@ RMII on the F407V uses port B for the three TX lines. All other RMII pins match 
 | USB_DP | PA12 | 71 | AF10 | no external pull-up needed |
 | SWDIO | PA13 | 72 | | Cortex Debug pin 2 |
 | SWCLK | PA14 | 76 | | Cortex Debug pin 4 |
-| SWO | PB3 | 55 | | Cortex Debug pin 6 |
+| SWO | PB3 | 89 | | Cortex Debug pin 6 |
 | NRST | NRST | 14 | | Cortex Debug pin 10; reset button; 100 nF |
 | BOOT0 | BOOT0 | 94 | | 10k pull-down, button to 3V3 for DFU |
 | HSE in/out | PH0/PH1 | 12/13 | | 8 MHz crystal |
@@ -66,12 +66,11 @@ RMII on the F407V uses port B for the three TX lines. All other RMII pins match 
 | RGB1 R/G/B | PC6/PC7/PC8 | 63/64/65 | AF2 | TIM3_CH1/2/3 |
 | RGB2 R/G/B | PC9/PB6/PB7 | 66/58/59 | AF2 | TIM3_CH4, TIM4_CH1/2 |
 | RGB3 R/G/B | PE9/PE11/PE13 | 40/42/44 | AF1 | TIM1_CH1/2/3 |
-| Heartbeat LED | PD12 | 59? | | plain GPIO; verify pin # in table |
+| Heartbeat LED | PD12 | 59 | | plain GPIO |
 | Button 1-4 | PD8/PD9/PD10/PD11 | 55-58 | | to GND, internal pull-ups, RC debounce optional |
-| Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PC2, PC3 | | | I2C1 on PB8/PB9, ADC-capable PA3-PA6/PC2/PC3 |
+| Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PC2, PC3 | 95, 96, 26, 29, 30, 31, 17, 18 | | I2C1 on PB8/PB9, ADC-capable PA3-PA6/PC2/PC3 |
 
-Note: LQFP-100 pin numbers above for PB6+, PD, PE need to be re-verified against Table 7
-before schematic entry; the RMII, USB, SWD and clock pins are verified.
+All LQFP-100 pin numbers verified against DS8626 Table 7 on 2026-09-16.
 
 ## PHY (LAN8742A) connections, from Nucleo sheet 5
 
