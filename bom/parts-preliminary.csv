@@ -1,16 +1,16 @@
 Ref,Qty,Value,Description,MPN,Manufacturer,Package,LCSC,Class,UnitPrice,Populate,Notes
 U1,1,STM32F407VET6,MCU Cortex-M4 168 MHz 512 KB flash Ethernet MAC USB,STM32F407VET6,STMicroelectronics,LQFP-100,C28730,Extended,4.08,Yes,
 U2,1,LAN8742A,10/100 Ethernet PHY RMII,LAN8742A-CZ-TR,Microchip,QFN-24,C621424,Extended,1.60,Yes,
-U3,1,AP2112K-3.3,LDO 3.3 V 600 mA,AP2112K-3.3TRG1,Diodes Inc,SOT-23-5,C51118,Extended,0.16,Yes,
+U3,1,AP7361C-3.3,LDO 3.3 V 1 A exposed pad,AP7361C-33FGE-7,Diodes Inc,U-DFN3030-8 Type E,C151007,Extended,,Yes,Thermal pad and vias mandatory; see power-and-bringup.md
 U4,1,USBLC6-2SC6,ESD protection USB data lines,USBLC6-2SC6,STMicroelectronics,SOT-23-6,C7519,Extended,0.16,Yes,
 U5,1,USBLC6-4SC6,ESD protection Ethernet pairs,USBLC6-4SC6,STMicroelectronics,SOT-23-6,C111212,Extended,0.27,Yes,Nucleo U10
 J1,1,USB-C 16P,USB-C receptacle USB 2.0,TYPE-C-31-M-12,HRO,SMD 16-pin,C165948,Extended,0.19,Yes,
 J2,1,HR911105A,RJ45 magjack with magnetics and 2 LEDs,HR911105A,HanRun,THT,C12074,Extended,1.51,Yes,Bob Smith network (4x75R + 1nF 2kV) is inside the jack per HanRun datasheet
 J3,1,Cortex Debug 2x5,SWD header 1.27 mm keyed,FTSH-105-01-L-DV-K-P-TR,Samtec,SMD 2x5 1.27 mm,C2932107,Extended,1.35,Yes,
-J4,1,UART 1x6,FTDI-pinout UART header 2.54 mm,,,THT 1x6 2.54 mm,,,0,DNP,Footprint only
-J5,1,GPIO 1x10,Spare GPIO header 2.54 mm,,,THT 1x10 2.54 mm,,,0,DNP,Footprint only
+J4,1,UART 1x6,FTDI-pinout UART header 2.54 mm,,,THT 1x6 2.54 mm,,,0,DNP,1 GND; 2 NC; 3 NC cable VCC; 4 PC11 RX; 5 PC10 TX; 6 NC. 3.3 V logic only
+J5,1,GPIO 1x10,Spare GPIO header 2.54 mm,,,THT 1x10 2.54 mm,,,0,DNP,1 GND; 2 3V3 output 10 mA max; 3-10 PB8 PB9 PA3 PA4 PA5 PA6 PC2 PC3
 Y1,1,8 MHz,Crystal 8 MHz 12 pF 3225,TAXM8M4RFDCET2T,TAITIEN,SMD3225-4P,C403948,Extended,0.15,Yes,MCU HSE for USB DFU
-Y2,1,25 MHz,Crystal 25 MHz 12 pF 3225,X322525MOB4SI,Yangxing,SMD3225-4P,C9006,Basic,0.10,Yes,PHY reference
+Y2,1,25 MHz CMOS,Oscillator 25 MHz 3.3 V +/-25 ppm,ASE-25.000MHZ-L-R-T,Abracon,SMD3225-4P oscillator,,Extended,,Yes,Supplier match required; +/-3 ppm first-year aging; pins 1 EN 2 GND 3 OUT 4 VDD
 D1,1,LED green,Power indicator,KT-0603G,Hubei KENTO,0603,C72043,Basic,0.01,Yes,Verify LCSC at final BOM
 D2,1,LED red,Heartbeat indicator,KT-0603R,Hubei KENTO,0603,C2286,Basic,0.01,Yes,
 "D3,D4,D5",3,LED RGB,RGB LED common anode 1.6 mm,E6C0606RGBC3UDA,Everlight,SMD-4P 1.6x1.6 mm,C375569,Extended,0.05,Yes,
@@ -18,7 +18,6 @@ D2,1,LED red,Heartbeat indicator,KT-0603R,Hubei KENTO,0603,C2286,Basic,0.01,Yes,
 SW5,1,Reset,Reset tactile switch,TS-1187A-B-A-B,XKB,SMD 5.1x5.1 mm,C318884,Basic,0.02,Yes,
 SW6,1,BOOT0,DFU entry tactile switch,TS-1187A-B-A-B,XKB,SMD 5.1x5.1 mm,C318884,Basic,0.02,Yes,
 FB1,1,600R,Ferrite bead 0603 for VDDA,BLM18PG601SN1D,Murata,0603,C1017,Basic,0.02,Yes,Verify LCSC at final BOM
-"R1,R2",2,5.1k,USB-C CC pull-downs,,,0603,,Basic,0.00,Yes,
 R3,1,12.1k 1%,PHY RBIAS,RCA0312K1FLF,,0603,C22356456,Extended,0.00,Yes,Must be 1%
 "R4,R5,R6,R7",4,49.9R 1%,Ethernet TX/RX termination,RC0603FR-0749R9L,Yageo,0603,C114625,Extended,0.00,Yes,Nucleo R50-R53
 "R8,R9,R10,R11",4,33R,RMII series CRS_DV RXD0 RXD1 REF_CLK,,,0603,,Basic,0.00,Yes,Nucleo R40 R42 R45 R48
@@ -28,23 +27,38 @@ R16,1,10k,PHY PHYAD0 pull-down (address 0),,,0603,,Basic,0.00,Yes,Nucleo R41
 R17,1,10k,PHY nINTSEL pull-down (REF_CLK out mode) on LED2 pin,,,0603,,Basic,0.00,Yes,Nucleo R66
 R18,1,10k,BOOT0 pull-down,,,0603,,Basic,0.00,Yes,
 R33,1,10k,BOOT1 (PB2) pull-down,,,0603,,Basic,0.00,Yes,Required for DFU entry (AN2606 Pattern 1)
-R34,1,0R,PA9 to VBUS sense jumper,,,0603,,Basic,0.00,Yes,Remove to free PA9
 "R19,R20",2,270R,Magjack link/activity LED series,,,0603,,Basic,0.00,Yes,Nucleo R65 R67
-"R21,R22,R23",3,150R,RGB red channel series,,,0603,,Basic,0.00,Yes,about 8 mA
-"R24,R25,R26,R27,R28,R29",6,47R,RGB green and blue channel series,,,0603,,Basic,0.00,Yes,about 7 mA
-R30,1,1k,Power LED series,,,0603,,Basic,0.00,Yes,
-R31,1,1k,Heartbeat LED series,,,0603,,Basic,0.00,Yes,
+"R21,R22,R23",3,1k 1%,RGB red channel series,,,0603,,Basic,0.00,Yes,Low-current RGB; <=3.64 mA per channel even with Vf=0 at 3.6 V
+"R24,R25,R26,R27,R28,R29",6,1k 1%,RGB green and blue channel series,,,0603,,Basic,0.00,Yes,Low-current RGB; <=3.64 mA per channel even with Vf=0 at 3.6 V
+R30,1,10k,Power LED series,,,0603,,Basic,0.00,Yes,Low-current indicator; USB suspend budget
+R31,1,10k,Heartbeat LED series,,,0603,,Basic,0.00,Yes,Low-current indicator; USB suspend budget
 "C1,C2,C3,C4,C5,C6,C27,C28",8,100nF,MCU VDD x6 and VDDA and VBAT decoupling,,,0603,,Basic,0.00,Yes,
 C7,1,4.7uF,MCU bulk,,,0603,,Basic,0.00,Yes,
 "C8,C9",2,2.2uF,MCU VCAP1 VCAP2,,,0603,,Basic,0.00,Yes,X7R per Nucleo
 C10,1,1uF,MCU VDDA,,,0603,,Basic,0.00,Yes,
 C11,1,100nF,NRST,,,0603,,Basic,0.00,Yes,
 "C12,C13",2,15pF,8 MHz crystal load,,,0603,,Basic,0.00,Yes,
-"C14,C15",2,15pF,25 MHz crystal load,,,0603,,Basic,0.00,Yes,
-"C16,C17,C18,C19",4,100nF,PHY supply decoupling,,,0603,,Basic,0.00,Yes,
+C14,1,100nF,25 MHz oscillator bypass,,,0603,,Basic,0.00,Yes,C15 removed; no PHY crystal load capacitors
+"C16,C17,C18,C19",4,100nF,PHY 3V3 pins x3 and analog filter bypass,,,0603,,Basic,0.00,Yes,No 3V3 connection to VDDCR
 C20,1,1uF,PHY VDDCR,,,0603,,Basic,0.00,Yes,
 C21,1,470pF,PHY VDDCR,,,0603,,Basic,0.00,Yes,Nucleo C42
 C22,1,10uF,PHY bulk,,,0603,,Basic,0.00,Yes,Nucleo C46
-"C24,C25",2,10uF,LDO input and output,,,0603,,Basic,0.00,Yes,
+C24,1,4.7uF,LDO input,,,0603,,Basic,0.00,Yes,10 V X7R +/-20%; effective >=1 uF at VBUS
+C25,1,10uF,LDO output,,,0603,,Basic,0.00,Yes,10 V X7R; effective >=2.2 uF at 3.3 V
 C26,1,100nF,LDO output,,,0603,,Basic,0.00,Yes,
-"H1,H2,H3,H4",4,M2.5,Mounting holes,,,,,,0,No,Not a purchased part
+"H1,H2",2,M2.5,Mounting holes,,,,,,0,No,Two M2.5 holes with 5 mm screw-head clearance; see placement study
+U6,1,TUSB320LAI,USB-C current detection,TUSB320LAIRWBR,TI,X2QFN-12 1.6x1.6,C132554,Extended,,Yes,
+U7,1,BQ24392,BC1.2 detection and USB data switch,BQ24392RSER,TI,UQFN-10 1.5x2,C128408,Extended,,Yes,
+U8,1,TPS22919,PHY switched power,TPS22919DCKR,TI,SC-70-6,C2149796,Extended,,Yes,
+U9,1,SN74CB3Q3245,PHY MCU-driven bus isolation,SN74CB3Q3245PWR,TI,TSSOP-20,C470961,Extended,,Yes,
+Q1,1,MMBT3904,BC charger logic level shift,MMBT3904,,SOT-23,,Extended,,Yes,Verify supplier; pin 1 B 2 E 3 C
+D6,1,BAT54A,Dual common-anode PHY reset coupling,BAT54A,,SOT-23,,Extended,,Yes,Verify supplier; common anode pin 3; cathodes 1 and 2
+FB2,1,600R,PHY analog and magnetics supply filter,BLM18PG601SN1D,Murata,0603,C1017,Basic,0.02,Yes,
+R35,1,33R,25 MHz oscillator output series,,,0603,,Basic,0.00,Yes,
+R36,1,887k 1%,TUSB320 VBUS detection resistor,,,0603,,Basic,0.00,Yes,
+"R37,R38,R40,R41,R42,R46,R47",7,10k,CC BC outputs and reset/PA10 pull-ups,,,0603,,Basic,0.00,Yes,R37/38 CC OUT1/2; R40 SW_OPEN; R41 CHG_AL_N; R42 Q1 collector; R46 PHY reset; R47 PA10
+R39,1,200k,CC OUT3 pull-up,,,0603,,Basic,0.00,Yes,
+R43,1,47k,Q1 base series,,,0603,,Basic,0.00,Yes,
+"R44,R45,R48",3,100k,Q1 base-emitter and PHY power/isolation default,,,0603,,Basic,0.00,Yes,R44 Q1 B-E; R45 PD4 pull-down; R48 U9 OE pull-up to +3V3_PHY
+"C29,C32,C33,C34",4,100nF,USB CC bus switch PHY reset and USB ESD bypass,,,0603,,Basic,0.00,Yes,C29 U6; C32 U9; C33 PHY_RESET_N; C34 USB ESD VBUS
+"C30,C31",2,1uF,Charger detector and load-switch input bypass,,,0603,,Basic,0.00,Yes,C30 U7 VBUS +/-20%; C31 U8 input

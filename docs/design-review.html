@@ -1,6 +1,4 @@
-<title>Pinger Board Design Review</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinger Board Design Review</title><style>
 :root{
   --bg:#F4F5F7; --surface:#FFFFFF; --ink:#1B1F24; --muted:#5C6570; --line:#D6DAE0;
   --accent:#B4622D; --accent-soft:#F6E9E0;
@@ -63,162 +61,23 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 a{color:var(--accent)}
 @media (max-width:480px){ .ask-list li{grid-template-columns:22px 1fr} }
 </style>
-
-<div class="wrap">
-<header>
-  <span class="eyebrow">Design review · rev 0.4</span>
-  <h1>Pinger Board Design Review</h1>
-  <p class="sub">A gum-pack sized STM32 board that sends ICMP pings with millisecond timing, powered over USB-C, reporting over Ethernet. This page is everything to check before schematic entry begins.</p>
-  <div class="meta">
-    <span>2026-09-16</span>
-    <span>Repo: <span class="mono">C:\work\Sandbox\KiCadTest</span></span>
-    <span>KiCad 10.0.6 · JLCPCB assembly</span>
-  </div>
-  <div class="legend">
-    <span class="chip ok">Decided</span> you chose it
-    <span class="chip ask">Confirmed</span> my recommendation, approved by you
-    <span class="chip warn">Open</span> deliberately left undecided
-  </div>
-</header>
-
-<section>
-  <span class="eyebrow">Start here</span>
-  <h2>Six recommendations, all confirmed 2026-09-16</h2>
-  <ul class="ask-list">
-    <li><span class="num">1</span><div><b>STM32F407VET6 in LQFP-100</b> instead of the Nucleo's LQFP-144 part.<div class="why">Same core, MAC and USB. 16 mm wide fits the gum-pack. Only three RMII transmit lines move from port G to port B.</div></div></li>
-    <li><span class="num">2</span><div><b>LAN8742A PHY</b>, the exact Nucleo chip, over the cheaper LAN8720A.<div class="why">Newer part, verbatim copy of the Nucleo wiring and strapping, 11k in stock at JLCPCB.</div></div></li>
-    <li><span class="num">3</span><div><b>8 MHz crystal on the MCU</b>, not 25 MHz.<div class="why">ST's bootloader note requires an external crystal for USB DFU and explicitly recommends 8 MHz for reliable detection.</div></div></li>
-    <li><span class="num">4</span><div><b>PHY reset tied to the MCU reset line</b>, as on the Nucleo, rather than a separate GPIO.<div class="why">One fewer pin and a proven arrangement. Firmware cannot reset the PHY alone, which is rarely needed.</div></div></li>
-    <li><span class="num">5</span><div><b>600 mA regulator</b> replacing the Nucleo's 150 mA part.<div class="why">MCU at 168 MHz with Ethernet plus PHY plus nine LED channels budgets to roughly 300 mA.</div></div></li>
-    <li><span class="num">6</span><div><b>Integrated magjack with built-in link and activity LEDs</b> instead of separate transformer and plain RJ45.<div class="why">Fewer parts, less board length, and it satisfies your "LEDs on the Ethernet plug" preference.</div></div></li>
-  </ul>
-</section>
-
-<section>
-  <span class="eyebrow">Features</span>
-  <h2>What the board does</h2>
-  <div class="tbl"><table>
-    <tr><th>Item</th><th>Decision</th><th>Status</th></tr>
-    <tr><td class="k">Purpose</td><td>Send ICMP echo requests with configurable target, interval, payload size and content. Measure replies to about 1 to 3 ms.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Packet crafting</td><td>ICMP only. No raw frames, spoofing, VLAN or malformed headers.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Results</td><td>UDP stream to a host PC, one datagram per ping. Web page possible later. USB serial and UART stay available as fallbacks.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Runtime control</td><td>Hardcoded, over Ethernet, or physical. Hardware keeps all three possible.</td><td><span class="chip warn">Open</span></td></tr>
-    <tr><td class="k">USB</td><td>USB-C receptacle. Power only for now. DFU firmware update via the ROM bootloader. Data lines wired so USB serial can be added in firmware.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">LEDs</td><td>Power. Heartbeat at 2 Hz. Link and activity in the jack. Three discrete RGB LEDs, nine PWM channels.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Buttons</td><td>Four general-purpose, plus reset and BOOT0 for entering DFU.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Debug</td><td>ARM 10-pin Cortex Debug header, 1.27 mm. ST-LINK, J-Link and Black Magic Probe. SWO wired for trace.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Expansion</td><td>Unpopulated 6-pin FTDI-pinout UART header. 8-pin spare GPIO header with I2C and ADC-capable pins.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Mechanical</td><td>About 20 to 25 mm by 70 mm. USB-C one end, RJ45 the other. M2.5 mounting holes. STEP export for a future 3D-printed case.</td><td><span class="chip ok">Decided</span></td></tr>
-    <tr><td class="k">Not included</td><td>Arduino headers, Morpho headers, on-board ST-LINK, USB-A plug, addressable LEDs.</td><td><span class="chip ok">Decided</span></td></tr>
-  </table></div>
-</section>
-
-<section>
-  <span class="eyebrow">Architecture</span>
-  <h2>How the blocks connect</h2>
-<pre class="mermaid">
-flowchart LR
-  USB[USB-C receptacle]
-  LDO[LDO 3.3 V<br/>600 mA]
-  MCU[STM32F407VET6<br/>LQFP-100]
-  PHY[LAN8742A<br/>RMII PHY]
-  JACK[Magjack RJ45<br/>link + activity LEDs]
-  X8[8 MHz crystal]
-  X25[25 MHz crystal]
-  RGB[3x RGB LEDs<br/>9 PWM]
-  HB[Heartbeat LED]
-  BTN[4 buttons<br/>+ reset, BOOT0]
-  SWD[Cortex Debug<br/>10-pin SWD]
-  UART[UART header<br/>FTDI 6-pin]
-  GPIO[Spare GPIO<br/>8-pin]
-  PWR[Power LED]
-
-  USB -- 5 V --> LDO
-  LDO -- 3.3 V --> MCU
-  LDO -- 3.3 V --> PHY
-  LDO --> PWR
-  USB -- D+ / D-  DFU --> MCU
-  X8 --> MCU
-  X25 --> PHY
-  MCU -- RMII 9 lines --> PHY
-  PHY -- 50 MHz REF_CLK --> MCU
-  PHY -- TX / RX pairs --> JACK
-  MCU --> RGB
-  MCU --> HB
-  BTN --> MCU
-  SWD <--> MCU
-  UART <--> MCU
-  GPIO <--> MCU
-</pre>
-  <div class="grid2">
-    <div class="box"><h3>Clocking</h3>
-      <ul>
-        <li>MCU: 8 MHz crystal. Required by the DFU bootloader, and 8 MHz is ST's recommended value.</li>
-        <li>PHY: own 25 MHz crystal. Generates the 50 MHz RMII clock and feeds it to the MCU. Ethernet timing is independent of the MCU clock.</li>
-        <li>No 32 kHz RTC crystal.</li>
-      </ul></div>
-    <div class="box"><h3>Power</h3>
-      <ul>
-        <li>USB-C with 5.1 k pull-downs on CC1 and CC2 so C-to-C cables deliver 5 V.</li>
-        <li>Single 3.3 V LDO, 600 mA class. Budget about 300 mA total.</li>
-        <li>MCU analog supply through a ferrite bead, per Nucleo.</li>
-      </ul></div>
-  </div>
-</section>
-
-<section>
-  <span class="eyebrow">Parts</span>
-  <h2>Main components and JLCPCB stock</h2>
-  <div class="tbl"><table>
-    <tr><th>Role</th><th>Part</th><th>LCSC</th><th>Stock</th><th>Price</th></tr>
-    <tr><td class="k">MCU</td><td>STM32F407VET6, LQFP-100</td><td class="n">C28730</td><td class="n">2,043</td><td class="n">$4.08</td></tr>
-    <tr><td class="k">Ethernet PHY</td><td>LAN8742A-CZ-TR, QFN-24</td><td class="n">C621424</td><td class="n">11,292</td><td class="n">$1.60</td></tr>
-    <tr><td class="k">3.3 V regulator</td><td>AP2112K-3.3, SOT-23-5, 600 mA</td><td class="n">C51118</td><td class="n">79,480</td><td class="n">$0.16</td></tr>
-    <tr><td class="k">USB-C</td><td>HRO TYPE-C-31-M-12, 16-pin</td><td class="n">C165948</td><td class="n">89,797</td><td class="n">$0.19</td></tr>
-    <tr><td class="k">Magjack</td><td>HanRun HR911105A, RJ45 with magnetics and LEDs</td><td class="n">C12074</td><td class="n">56,644</td><td class="n">$1.51</td></tr>
-    <tr><td class="k">ESD, USB</td><td>USBLC6-2SC6</td><td class="n">C7519</td><td class="n">36,380</td><td class="n">$0.16</td></tr>
-    <tr><td class="k">ESD, Ethernet</td><td>USBLC6-4SC6</td><td class="n">C111212</td><td class="n">19,079</td><td class="n">$0.27</td></tr>
-    <tr><td class="k">MCU crystal</td><td>8 MHz, 3225, 12 pF</td><td class="n">C403948</td><td class="n">106,940</td><td class="n">$0.15</td></tr>
-    <tr><td class="k">PHY crystal</td><td>25 MHz, 3225, 12 pF, JLCPCB basic</td><td class="n">C9006</td><td class="n">236,320</td><td class="n">$0.10</td></tr>
-    <tr><td class="k">RGB LED ×3</td><td>1.6 mm common-anode RGB</td><td class="n">C375569</td><td class="n">26,684</td><td class="n">$0.05</td></tr>
-    <tr><td class="k">Buttons ×6</td><td>TS-1187A 5.1 mm tactile, JLCPCB basic</td><td class="n">C318884</td><td class="n">1.68 M</td><td class="n">$0.02</td></tr>
-    <tr><td class="k">SWD header</td><td>Samtec FTSH-105, 2×5 1.27 mm keyed</td><td class="n">C2932107</td><td class="n">12,156</td><td class="n">$1.35</td></tr>
-    <tr><td class="k">Indicator LEDs, bead, precision resistors, passives</td><td>0603 basics; RBIAS 12.1 k 1%, 49.9 R 1% terminations</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
-  </table></div>
-  <p class="diag" style="font-size:13px">Stock checked 2026-09-16. Semiconductor total is about $8 per board before passives. Only the 25 MHz crystal and buttons are JLCPCB basic parts. Every other line carries a small extended-part fee, which is normal for a real board. UART and spare GPIO headers are unpopulated footprints.</p>
-</section>
-
-<section>
-  <span class="eyebrow">Pin map</span>
-  <h2>MCU pin assignment, all pin numbers verified against the datasheet</h2>
-  <div class="tbl"><table>
-    <tr><th>Function</th><th>Pins</th><th>Note</th></tr>
-    <tr><td class="k">RMII to PHY</td><td class="n">PA1 PA2 PA7 PC1 PC4 PC5 PB11 PB12 PB13</td><td>REF_CLK, MDIO, CRS_DV, MDC, RXD0, RXD1, TX_EN, TXD0, TXD1. Only the last three differ from the Nucleo.</td></tr>
-    <tr><td class="k">USB</td><td class="n">PA11 PA12</td><td>Fixed by the ROM bootloader. No external pull-up.</td></tr>
-    <tr><td class="k">SWD</td><td class="n">PA13 PA14 PB3 NRST</td><td>SWDIO, SWCLK, SWO, reset.</td></tr>
-    <tr><td class="k">Boot / clock</td><td class="n">BOOT0 PB2 PH0 PH1</td><td>BOOT0 pull-down with button, BOOT1 (PB2) pull-down. 8 MHz crystal.</td></tr>
-    <tr><td class="k">UART header</td><td class="n">PC10 PC11</td><td>USART3. Also a ROM bootloader serial port, a second no-programmer flashing path.</td></tr>
-    <tr><td class="k">USB VBUS sense</td><td class="n">PA9</td><td>To 5 V VBUS through a 0 Ω jumper. Lets the USB core detect the cable.</td></tr>
-    <tr><td class="k">RGB LEDs</td><td class="n">PC6 PC7 PC8 PC9 PB6 PB7 PE9 PE11 PE13</td><td>TIM3 ×4, TIM4 ×2, TIM1 ×3. All hardware PWM.</td></tr>
-    <tr><td class="k">Heartbeat</td><td class="n">PD12</td><td>Plain GPIO.</td></tr>
-    <tr><td class="k">Buttons</td><td class="n">PD8 PD9 PD10 PD11</td><td>To ground, internal pull-ups.</td></tr>
-    <tr><td class="k">Spare header</td><td class="n">PB8 PB9 PA3 PA4 PA5 PA6 PC2 PC3</td><td>I2C1 on PB8/PB9. The rest are ADC-capable.</td></tr>
-  </table></div>
-</section>
-
-<section>
-  <span class="eyebrow">Plan</span>
-  <h2>What happens next</h2>
-  <ol class="steps">
-    <li>Requirements, architecture, and pin map documented. Reference material collected. <span class="chip ok">Done</span></li>
-    <li>Your review of the six recommendations. <span class="chip ok">Done</span></li>
-    <li>Second parts round against JLCPCB stock. <span class="chip ok">Done</span></li>
-    <li>Magjack datasheet verified, pre-capture audit of boot pins, VBUS sensing, PHY straps, decoupling. <span class="chip ok">Done</span></li>
-    <li class="now">Schematic entry in KiCad, copied section by section from the Nucleo MB1137 sheets.</li>
-    <li>PCB layout in the gum-pack outline, DRC clean, 3D render and STEP export.</li>
-    <li>Gerbers, BOM and placement files in JLCPCB format.</li>
-  </ol>
-</section>
-
-<footer>Full detail lives in the repo under <span class="mono">docs/requirements.md</span>, <span class="mono">docs/architecture.md</span>, <span class="mono">docs/parts-research.md</span> and <span class="mono">docs/reference/</span>.</footer>
-</div>
+<div class="wrap"><header><span class="eyebrow">Design review · rev 0.5 · 2026-09-16</span>
+<h1>Pinger board: capture baseline</h1><p class="sub">USB-powered STM32 Ethernet ping tester. Independent review corrections incorporated; schematic and prototype verification follow.</p></header>
+<section><h2>What changed</h2><div class="box"><ul>
+<li>PHY VDDCR is a separate 1.2 V regulator output.</li><li>PA9 is unconnected; the direct 5 V jumper is removed.</li>
+<li>25 MHz CMOS oscillator replaces the PHY crystal; 8 MHz MCU crystal retained.</li>
+<li>AP7361C exposed-pad LDO, 84 MHz MCU baseline, 350 mA board ceiling, four layers.</li>
+<li>PB6/PB7 physical pins corrected to 92/93; green jack LED anode is pin 9.</li>
+<li>Automatic USB-C and legacy charger detection. PHY stays off until adequate current is available. No power-mode jumper.</li>
+<li>1 k per RGB channel, 10 k status-LED resistors, fully defined headers and reset/isolation circuit.</li></ul></div></section>
+<section><h2>Features retained</h2><p>STM32F407VET6, LAN8742A, 10/100 magjack, USB ROM DFU, Cortex Debug SWD, four user buttons, three RGB LEDs, power and heartbeat indicators, UART, and eight spare GPIO on a 10-pin header. UDP results report each ping. Runtime button meanings and an optional web page remain firmware choices.</p></section>
+<section><h2>Power and connections</h2><div class="grid2"><div class="box"><h3>Automatic operation</h3><p>TUSB320 detects Type-C current. BQ24392 identifies charging ports and connects USB data automatically. A default-current PC port must configure the USB device before Ethernet starts. Unknown supplies remain at low power.</p></div><div class="box"><h3>PHY power</h3><p>TPS22919 switches the Ethernet rail. SN74CB3Q3245 isolates MCU-driven signals. Diode reset coupling preserves MCU reset behavior. Oscillator enable follows the PHY rail.</p></div></div></section>
+<section><h2>Selected components</h2><div class="tbl"><table><tr><th>Ref</th><th>Role/value</th><th>Selected part</th><th>LCSC</th></tr><tr><td>U1</td><td>STM32F407VET6</td><td>STM32F407VET6</td><td>C28730</td></tr><tr><td>U2</td><td>LAN8742A</td><td>LAN8742A-CZ-TR</td><td>C621424</td></tr><tr><td>U3</td><td>AP7361C-3.3</td><td>AP7361C-33FGE-7</td><td>C151007</td></tr><tr><td>U4</td><td>USBLC6-2SC6</td><td>USBLC6-2SC6</td><td>C7519</td></tr><tr><td>U5</td><td>USBLC6-4SC6</td><td>USBLC6-4SC6</td><td>C111212</td></tr><tr><td>J1</td><td>USB-C 16P</td><td>TYPE-C-31-M-12</td><td>C165948</td></tr><tr><td>J2</td><td>HR911105A</td><td>HR911105A</td><td>C12074</td></tr><tr><td>J3</td><td>Cortex Debug 2x5</td><td>FTSH-105-01-L-DV-K-P-TR</td><td>C2932107</td></tr><tr><td>J4</td><td>UART 1x6</td><td>FTDI-pinout UART header 2.54 mm</td><td>Release check</td></tr><tr><td>J5</td><td>GPIO 1x10</td><td>Spare GPIO header 2.54 mm</td><td>Release check</td></tr><tr><td>Y1</td><td>8 MHz</td><td>TAXM8M4RFDCET2T</td><td>C403948</td></tr><tr><td>Y2</td><td>25 MHz CMOS</td><td>ASE-25.000MHZ-L-R-T</td><td>Release check</td></tr><tr><td>U6</td><td>TUSB320LAI</td><td>TUSB320LAIRWBR</td><td>C132554</td></tr><tr><td>U7</td><td>BQ24392</td><td>BQ24392RSER</td><td>C128408</td></tr><tr><td>U8</td><td>TPS22919</td><td>TPS22919DCKR</td><td>C2149796</td></tr><tr><td>U9</td><td>SN74CB3Q3245</td><td>SN74CB3Q3245PWR</td><td>C470961</td></tr><tr><td>Q1</td><td>MMBT3904</td><td>MMBT3904</td><td>Release check</td></tr><tr><td>D6</td><td>BAT54A</td><td>BAT54A</td><td>Release check</td></tr></table></div><p>Prices and stock require BOM-release confirmation. The workbook shows a known-cost subtotal and counts unpriced lines.</p></section>
+<section><h2>Capture references</h2><ul>
+<li><a href="requirements.md">Requirements</a></li><li><a href="architecture.md">MCU and PHY wiring</a></li>
+<li><a href="power-and-bringup.md">Exact power, USB, reset, header and startup wiring</a></li>
+<li><a href="firmware-contract.md">Firmware limits and timing acceptance</a></li>
+<li><a href="placement-study.svg">25 × 70 mm placement envelope</a> (not a routed PCB)</li>
+<li><a href="pre-capture-review.md">Review history and resolution table</a></li>
+</ul></section><section><h2>Remaining implementation checks</h2><p>Capture with verified symbols and footprints, run ERC, route and check DRC, then measure USB current/inrush, power-off isolation, clock quality, Ethernet timing and regulator temperature. The current documents define those checks; they do not claim measured compliance.</p></section>
+<footer>Authoritative wiring: architecture.md and power-and-bringup.md. No KiCad schematic or PCB has been created yet.</footer></div></html>

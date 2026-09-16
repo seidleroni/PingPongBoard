@@ -9,3 +9,18 @@
 | hr911105a-datasheet.pdf | HanRun via handsontec.com reseller copy | Magjack pinout, internal schematic, dimensions |
 
 Not stored (large or well known): RM0090 reference manual, UM1974 Nucleo-144 user manual.
+
+## Review-closure references (retrieved 2026-09-16)
+
+| File | Manufacturer source | Use |
+|---|---|---|
+| ap7361c-datasheet.pdf | https://www.diodes.com/datasheet/download/AP7361C.pdf | DFN regulator wiring, caps and thermal reference |
+| ase-oscillator-datasheet.pdf | https://abracon.com/Oscillators/ASEseries.pdf | 25 MHz oscillator pinout, stability and supply |
+| tusb320lai-datasheet.pdf | https://www.ti.com/lit/ds/symlink/tusb320lai.pdf | Automatic USB-C sink/current detection |
+| bq24392-datasheet.pdf | https://www.ti.com/lit/ds/symlink/bq24392.pdf | BC1.2 detection and autonomous USB data path |
+| tps22919-datasheet.pdf | https://www.ti.com/lit/ds/symlink/tps22919.pdf | PHY load switch |
+| sn74cb3q3245-datasheet.pdf | https://www.ti.com/lit/ds/symlink/sn74cb3q3245.pdf | PHY bus isolation and timing |
+
+SN74CB3Q3245 revision C omits the legacy pinout figure; PW pin mapping was checked
+against the manufacturer's revision B viewer at
+https://www.ti.com.cn/document-viewer/cn/SN74CB3Q3245/datasheet .

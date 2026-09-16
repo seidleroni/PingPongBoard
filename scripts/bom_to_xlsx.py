@@ -48,11 +48,11 @@ for c in range(1, len(cols) + 1):
 r = HR
 for i, p in enumerate(rows, 1):
     r += 1
-    price = float(p["UnitPrice"] or 0)
+    price = float(p["UnitPrice"]) if p["UnitPrice"] else None
     ws.append([i, int(p["Qty"]), p["Ref"], p["Value"], p["Description"], p["MPN"],
                p["Manufacturer"], p["Package"], p["LCSC"], p["Class"], price, None,
                p["Populate"], p["Notes"]])
-    ws.cell(row=r, column=12).value = f'=IF(M{r}="Yes",B{r}*K{r},0)'
+    ws.cell(row=r, column=12).value = f'=IF(M{r}="Yes",IF(ISNUMBER(K{r}),B{r}*K{r},""),0)'
     for c in (11, 12):
         ws.cell(row=r, column=c).number_format = '"$"#,##0.00'
     for c in range(1, len(cols) + 1):
@@ -62,15 +62,17 @@ for i, p in enumerate(rows, 1):
             ws.cell(row=r, column=c).fill = dnp_fill
     elif "Verify" in p["Notes"] or "confirmed" in p["Notes"]:
         ws.cell(row=r, column=14).fill = verify_fill
+    for c in list(range(3, 11)) + [14]:
+        ws.cell(row=r, column=c).alignment = Alignment(wrap_text=True, vertical="top")
 last = r
 
 summary = [
     ("Populated line items", f'=COUNTIF(M{HR + 1}:M{last},"Yes")', None),
     ("Populated placements", f'=SUMIF(M{HR + 1}:M{last},"Yes",B{HR + 1}:B{last})', None),
     ("Extended-part line items", f'=COUNTIFS(J{HR + 1}:J{last},"Extended",M{HR + 1}:M{last},"Yes")', None),
-    ("Component cost per board", f"=SUM(L{HR + 1}:L{last})", '"$"#,##0.00'),
-    ("Note", "Excludes PCB, assembly, and JLCPCB extended-part setup fees. "
-             "Passives priced at $0 are below one cent.", None),
+    ("Known component subtotal", f"=SUM(L{HR + 1}:L{last})", '"$"#,##0.00'),
+    ("Unpriced BOM lines", f"=COUNTBLANK(K{HR + 1}:K{last})", None),
+    ("Note", "Excludes PCB, assembly, setup fees, and unpriced components.", None),
 ]
 r += 1
 for label, value, fmt in summary:

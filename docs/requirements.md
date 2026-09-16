@@ -28,19 +28,21 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H2 | MCU: STM32F407VET6, LQFP-100 (LCSC C28730). RMII TX lines use the port-B alternate mapping (PB11 TX_EN, PB12 TXD0, PB13 TXD1) instead of Nucleo's port G. | DECIDED |
 | H3 | PHY: LAN8742A-CZ-TR, QFN-24 (LCSC C621424). Successor to LAN8720A; exact Nucleo part. | DECIDED |
 | H4 | Ethernet: 10/100 RJ45 with integrated magnetics (magjack). | DECIDED |
-| H5 | USB provides power only for now. Hardware must allow USB CDC serial later (D+/D- already wired for DFU, so nothing extra). | DECIDED |
-| H5a | USB-C receptacle (USB 2.0, 16-pin or 24-pin), 5.1 k pull-downs on CC1/CC2 so C-to-C cables supply 5 V. USB-A plug was considered and rejected. | DECIDED |
+| H5 | USB provides power and automatic source identification. Application USB enumeration is required from first firmware for PC-port power authorization; CDC serial reporting may be added later. ROM DFU remains supported. | DECIDED |
+| H5a | USB-C receptacle with TUSB320LAI internal CC pull-downs/current detection and BQ24392 charger detection. Automatic PC/adapter operation; no selector jumper. 5 V sink only. | DECIDED |
 | H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button or jumper with pull-down, reset button. | DECIDED |
 | H7 | SWD debug header: standard ARM 10-pin Cortex Debug connector, 2x5 1.27 mm (SWDIO, SWCLK, SWO, NRST, VTref, GND). Supports ST-LINK V2/V3, J-Link, Black Magic Probe for programming and live debugging. | DECIDED |
 | H8 | Spare GPIO broken out to a small header so buttons/switches/other control can be added later (supports F4). | DECIDED |
 | H9 | No Arduino headers, no Morpho headers, no on-board ST-LINK. | DECIDED |
+| H10 | Four-layer PCB; AP7361C-33FGE-7 regulator with thermal pad; 84 MHz normal MCU clock; <=350 mA continuous board load; local enclosure ambient 0-40 C. | DECIDED |
+| H11 | PHY supply switched off until USB power is authorized, with MCU-interface isolation; automatic suspend/resume. | DECIDED |
 
 ## Mechanical
 
 | # | Requirement | Status |
 |---|-------------|--------|
 | M1 | "Pack of gum" form factor: roughly 20-25 mm wide, ~70 mm long, USB at one end, RJ45 at the other. Best effort. | DECIDED |
-| M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, at least 2, preferably 4 at corners), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
+| M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, 2 required; 4 only if placement permits), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
 
 ## Manufacturing
 
@@ -53,7 +55,12 @@ timing and payload, powered from USB. Intended for network timing tests.
 
 2026-09-16: user confirmed all six recommendation-based decisions in design review rev 0.1: F407VET6 LQFP-100, LAN8742A, 8 MHz MCU crystal, PHY nRST tied to NRST, 600 mA LDO, integrated magjack with LEDs.
 
+2026-09-16 independent review closure: replaces the original 600 mA SOT-23 regulator
+with a 1 A thermally enhanced DFN; PHY reset still follows MCU reset via diode coupling,
+and a 25 MHz CMOS oscillator replaces the PHY crystal. User requested all review fixes
+and automatic power-source selection without a jumper.
+
 ## Open questions log
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
-- Power budget / regulator (5 V USB to 3.3 V).
+- No open regulator/source-selection decision. Capture and bring-up acceptance criteria are in power-and-bringup.md.
