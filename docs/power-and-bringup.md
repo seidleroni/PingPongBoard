@@ -38,7 +38,7 @@ The MCU remains an STM32F407VET6. Increasing its clock requires revisiting this 
 
 These are design allocations, not measured or manufacturer-guaranteed aggregate maxima.
 The PHY allocation includes magnetics: DS00001989A Table 5-5 gives 10BASE-T traffic
-current 139 mA including magnetics, materially higher than the old 60 mA estimate.
+current of 139 mA including magnetics.
 Confirm the complete board stays below 350 mA in both link speeds and all LED states.
 If allocations fail, reduce loads or revise the supply; do not waive the limit.
 

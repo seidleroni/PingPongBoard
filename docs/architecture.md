@@ -94,7 +94,7 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 | Function | Pin | LQFP-100 # | AF | Notes |
 |----------|-----|-----------|----|-------|
 | ETH_RMII_REF_CLK | PA1 | 24 | AF11 | 50 MHz from PHY pin 14, 33 R series |
-| ETH_MDIO | PA2 | 25 | AF11 | 1k5 pull-up to 3V3 (Nucleo R46) |
+| ETH_MDIO | PA2 | 25 | AF11 | 1k5 pull-up to +3V3_PHY on the PHY side of U9 |
 | ETH_MDC | PC1 | 16 | AF11 | |
 | ETH_RMII_CRS_DV | PA7 | 32 | AF11 | 33 R series |
 | ETH_RMII_RXD0 | PC4 | 33 | AF11 | 33 R series |

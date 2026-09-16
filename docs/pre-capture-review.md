@@ -1,8 +1,12 @@
 # Capture readiness
 
-The design is specified for schematic capture. There is no KiCad schematic or PCB
-in the project yet. ERC, routing, final footprint fit, and measured performance
-remain unverified.
+The KiCad 10 schematic is in [hardware/pinger](../hardware/pinger/README.md), with
+an eight-page hierarchy and a block diagram on page 1. KiCad ERC reports zero
+errors and warnings, without added exclusions. Exported connectivity passes the
+pin-level contract checks. The schematic PDF is visually checked.
+
+No PCB is laid out. Exact footprints, routing, measured USB behavior, timing and
+thermal performance remain unverified. The project README lists unassigned footprints.
 
 ## Design sources
 

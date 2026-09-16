@@ -12,3 +12,5 @@ Markdown, HTML, diagrams, and other design documentation on every future edit.
 Preserve source citations and source revision/retrieval metadata when needed to
 identify technical evidence. Distinguish specified behavior from implemented or
 measured behavior; retain unresolved checks and current limitations.
+
+Use `uv` for all Python work, including running scripts and managing Python dependencies.

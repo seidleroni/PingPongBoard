@@ -1,6 +1,11 @@
 # KiCadTest
 
-KiCad 10 board project, scripted from Python.
+USB-powered STM32 Ethernet ping tester.
+
+Open [hardware/pinger/pinger.kicad_pro](hardware/pinger/pinger.kicad_pro) in KiCad 10.
+The [schematic PDF](hardware/pinger/pinger.pdf) contains the block diagram and seven
+hierarchical circuit sheets. See the [project notes](hardware/pinger/README.md) for
+validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
 ## Setup
 

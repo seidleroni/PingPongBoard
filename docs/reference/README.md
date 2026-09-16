@@ -24,3 +24,9 @@ Not stored (large or well known): RM0090 reference manual, UM1974 Nucleo-144 use
 SN74CB3Q3245 revision C omits the legacy pinout figure; PW pin mapping was checked
 against the manufacturer's revision B viewer at
 https://www.ti.com.cn/document-viewer/cn/SN74CB3Q3245/datasheet .
+
+## RGB LED
+
+- `e6c0606rgbc3uda-datasheet.pdf`: EKINGLUX V2.2 manufacturer drawing,
+  [distributor mirror](https://static.chipdip.ru/lib/428/DOC014428860.pdf).
+  Page 8 identifies pins 1 blue cathode, 2 common anode, 3 green cathode, 4 red cathode.

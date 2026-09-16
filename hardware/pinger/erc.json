@@ -1,0 +1,71 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-16T12:23:28",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869",
+            "violations": []
+        },
+        {
+            "path": "/USB-C / source detection / USB data/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/f59257fb-a737-5ff8-9349-02a7885b7bea",
+            "violations": []
+        },
+        {
+            "path": "/Power rails / PHY switch / reset/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/589f1670-321c-5881-a41b-c1cb294e8027",
+            "violations": []
+        },
+        {
+            "path": "/STM32F407 / clocks / decoupling/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/3e27a465-4b6e-580d-ba2d-7e0d28095323",
+            "violations": []
+        },
+        {
+            "path": "/Ethernet PHY / RMII isolation/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/092bf1ea-cdc5-5bde-aa03-982b6c02afb1",
+            "violations": []
+        },
+        {
+            "path": "/Magjack / termination / ESD/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/2f5db5fc-3b47-525c-a483-640eae646f03",
+            "violations": []
+        },
+        {
+            "path": "/Buttons / RGB / status indicators/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/7c460cc9-8913-5d9e-bdc4-29ffd0f1687b",
+            "violations": []
+        },
+        {
+            "path": "/Debug / UART / GPIO / mounting/",
+            "uuid_path": "/cd80c985-073f-5d23-8e33-9f94ee2d8869/af3ad9b5-ffae-5d22-ba10-6bb01c0bc023",
+            "violations": []
+        }
+    ],
+    "source": "pinger.kicad_sch"
+}

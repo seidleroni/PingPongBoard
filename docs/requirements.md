@@ -18,7 +18,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | F4 | Runtime control method: hardcoded in firmware, over Ethernet, or physical controls. Do not close off any of these in hardware. | OPEN |
 | F6 | 4 general-purpose push buttons, function assigned in firmware later. | DECIDED |
 | F5 | LEDs: (a) power LED on 3.3 V; (b) heartbeat LED driven by MCU at ~2 Hz; (c) Ethernet link/activity LEDs, driven by PHY, preferably integrated in the RJ45 jack, elsewhere on board is acceptable; (d) 3 general-purpose multicolor LEDs. | DECIDED |
-| F5a | Multicolor LEDs are discrete RGB (common-anode or common-cathode, 3 GPIO each, 9 total, PWM-capable pins). | DECIDED |
+| F5a | Multicolor LEDs are discrete RGB (common-anode, 3 GPIO each, 9 total, PWM-capable pins). | DECIDED |
 
 ## Hardware architecture
 
@@ -30,7 +30,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H4 | Ethernet: 10/100 RJ45 with integrated magnetics (magjack). | DECIDED |
 | H5 | USB provides power and automatic source identification. Application USB enumeration is required from first firmware for PC-port power authorization; CDC serial reporting may be added later. ROM DFU remains supported. | DECIDED |
 | H5a | USB-C receptacle with TUSB320LAI internal CC pull-downs/current detection and BQ24392 charger detection. Automatic PC/adapter operation; no selector jumper. 5 V sink only. | DECIDED |
-| H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button or jumper with pull-down, reset button. | DECIDED |
+| H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button with pull-down, reset button. | DECIDED |
 | H7 | SWD debug header: standard ARM 10-pin Cortex Debug connector, 2x5 1.27 mm (SWDIO, SWCLK, SWO, NRST, VTref, GND). Supports ST-LINK V2/V3, J-Link, Black Magic Probe for programming and live debugging. | DECIDED |
 | H8 | Spare GPIO broken out to a small header so buttons/switches/other control can be added later (supports F4). | DECIDED |
 | H9 | No Arduino headers, no Morpho headers, no on-board ST-LINK. | DECIDED |
