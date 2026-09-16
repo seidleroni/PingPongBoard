@@ -9,6 +9,7 @@ Sheet 'JLCPCB' : assembly upload format (Comment, Designator, Footprint, LCSC Pa
 import csv
 import datetime
 import sys
+import math
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -29,8 +30,7 @@ border = Border(bottom=Side(style="thin", color="D6DAE0"))
 ws["A1"] = "Pinger board - preliminary BOM"
 ws["A1"].font = Font(bold=True, size=14)
 ws["A2"] = (
-    f"Generated {datetime.date.today()} from {src}. Preliminary: reference designators "
-    "and passives will be regenerated from the KiCad schematic."
+    f"Generated {datetime.date.today()}. References, values and footprints match the schematic; supplier selections and prices remain preliminary."
 )
 ws["A2"].font = Font(italic=True, color="5C6570")
 
@@ -96,9 +96,27 @@ for c in range(1, 5):
     cell.font = hdr_font
 for p in rows:
     if p["Populate"] == "Yes":
-        js.append([p["Value"], p["Ref"], p["Package"], p["LCSC"]])
-for i, w in enumerate([16, 30, 22, 14], 1):
+        js.append([p["Value"], p["Ref"], p["Footprint"], p["LCSC"]])
+for i, w in enumerate([25, 30, 72, 14], 1):
     js.column_dimensions[get_column_letter(i)].width = w
 
+# Explicit heights keep wrapped BOM notes and exact footprint names readable in viewers.
+for row in ws.iter_rows(min_row=HR+1, max_row=last):
+    lines = max(math.ceil(len(str(c.value or "")) / max(5, widths[c.column-1]-2))
+                for c in row if c.column in list(range(3,11))+[14])
+    ws.row_dimensions[row[0].row].height = max(30, 16*(lines+1))
+for row in js.iter_rows(min_row=2):
+    for c in row:
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    lines = max(math.ceil(len(str(c.value or ""))/width) for c,width in zip(row,[23,28,70,12]))
+    js.row_dimensions[row[0].row].height = max(30,16*(lines+1))
+js.freeze_panes = "A2"
+js.auto_filter.ref = f"A1:D{js.max_row}"
+# Summary labels span otherwise empty columns; formulas remain in column L.
+for rr in range(last+2,last+8):
+    label = ws.cell(rr,10).value
+    ws.cell(rr,10).value = None
+    ws.cell(rr,8,label).font = Font(bold=True)
+    ws.row_dimensions[rr].height = 30
 wb.save(dst)
 print(f"wrote {dst}: {len(rows)} lines")
