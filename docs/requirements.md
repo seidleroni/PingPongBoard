@@ -31,7 +31,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H5 | USB provides power only for now. Hardware must allow USB CDC serial later (D+/D- already wired for DFU, so nothing extra). | DECIDED |
 | H5a | USB-C receptacle (USB 2.0, 16-pin or 24-pin), 5.1 k pull-downs on CC1/CC2 so C-to-C cables supply 5 V. USB-A plug was considered and rejected. | DECIDED |
 | H6 | USB DFU firmware update supported: USB D+/D- to MCU native USB pins, 8 MHz HSE crystal, BOOT0 button or jumper with pull-down, reset button. | DECIDED |
-| H7 | 4-pin SWD debug header. | DECIDED |
+| H7 | SWD debug header: standard ARM 10-pin Cortex Debug connector, 2x5 1.27 mm (SWDIO, SWCLK, SWO, NRST, VTref, GND). Supports ST-LINK V2/V3, J-Link, Black Magic Probe for programming and live debugging. | DECIDED |
 | H8 | Spare GPIO broken out to a small header so buttons/switches/other control can be added later (supports F4). | DECIDED |
 | H9 | No Arduino headers, no Morpho headers, no on-board ST-LINK. | DECIDED |
 
