@@ -60,8 +60,10 @@ flowchart LR
 
 The Nucleo's LD3985 (150 mA) is too small; use a 600 mA class LDO in SOT-23-5 or SOT-89.
 MCU VDDA fed through a ferrite bead from +3V3 per Nucleo. VCAP1/VCAP2 each get 2.2 uF.
-Decoupling: 100 nF per VDD pin plus 4.7 uF bulk; PHY per its datasheet (100 nF each supply
-pin, 1 uF on VDDCR, 470 pF... follow Nucleo C40-C50 exactly).
+Decoupling, MCU (LQFP-100 has VDD on pins 11, 19, 28, 50, 75, 100; VDDA 22; VBAT 6; VREF+ 21):
+100 nF on each of the six VDD pins, 100 nF + 1 uF on VDDA, 100 nF on VBAT (tied to VDD), 4.7 uF bulk,
+2.2 uF on each VCAP, VREF+ tied to VDDA. PHY per Nucleo C40-C50: 100 nF on each supply pin,
+1 uF + 470 pF on VDDCR, 10 uF bulk.
 
 ## MCU pin assignment (STM32F407VET6, LQFP-100)
 
@@ -87,14 +89,26 @@ RMII on the F407V uses port B for the three TX lines. All other RMII pins match 
 | NRST | NRST | 14 | | Cortex Debug pin 10; reset button; 100 nF |
 | BOOT0 | BOOT0 | 94 | | 10k pull-down, button to 3V3 for DFU |
 | HSE in/out | PH0/PH1 | 12/13 | | 8 MHz crystal |
-| UART TX | PA9 | 68 | AF7 | USART1; also the ROM bootloader UART, a free second DFU-like path |
-| UART RX | PA10 | 69 | AF7 | USART1 |
+| UART TX | PC10 | 78 | AF7 | USART3; also a ROM bootloader UART (AN2606 lists USART3 on PC10/PC11) |
+| UART RX | PC11 | 79 | AF7 | USART3 |
+| OTG_FS_VBUS | PA9 | 68 | | To USB VBUS (5 V, pin is 5 V tolerant) through a 0 R solder-jumper resistor, so the USB core can VBUS-sense. Cut the jumper to free PA9. PA10 left spare. |
+| BOOT1 | PB2 | 37 | | 10k pull-down. AN2606 Pattern 1 needs BOOT0=1 AND BOOT1=0 to enter the bootloader. |
 | RGB1 R/G/B | PC6/PC7/PC8 | 63/64/65 | AF2 | TIM3_CH1/2/3 |
 | RGB2 R/G/B | PC9/PB6/PB7 | 66/58/59 | AF2 | TIM3_CH4, TIM4_CH1/2 |
 | RGB3 R/G/B | PE9/PE11/PE13 | 40/42/44 | AF1 | TIM1_CH1/2/3 |
 | Heartbeat LED | PD12 | 59 | | plain GPIO |
 | Button 1-4 | PD8/PD9/PD10/PD11 | 55-58 | | to GND, internal pull-ups, RC debounce optional |
 | Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PC2, PC3 | 95, 96, 26, 29, 30, 31, 17, 18 | | I2C1 on PB8/PB9, ADC-capable PA3-PA6/PC2/PC3 |
+
+## Pre-capture audit (2026-09-16)
+
+Items found and fixed before schematic entry:
+1. BOOT1 (PB2) needs a pull-down or DFU entry is undefined. Added 10k.
+2. PA9 is OTG_FS_VBUS. Wired to VBUS via 0 R jumper so VBUS sensing works if the ROM bootloader or firmware wants it. UART header moved to USART3 PC10/PC11, which the ROM bootloader also supports.
+3. PHYAD0 strap is a pull-down (address 0), not a pull-up. Corrected.
+4. MCU decoupling count corrected: 8 x 100 nF, not 6.
+
+Deferred to layout: 2-layer vs 4-layer stack (recommend 4-layer for a solid ground under RMII and the 50 MHz clock; JLCPCB 4-layer is a few dollars more at this size).
 
 All LQFP-100 pin numbers verified against DS8626 Table 7 on 2026-09-16.
 
@@ -105,7 +119,7 @@ All LQFP-100 pin numbers verified against DS8626 Table 7 on 2026-09-16.
 | 4/5 | XTAL2/XTAL1 | 25 MHz crystal, 2x 30 pF (Nucleo X4, C43, C45) |
 | 7 | RXD1/MODE1 | to PC5 via 33 R; 10k pull-up (strap: all modes enabled, auto-neg) |
 | 8 | RXD0/MODE0 | to PC4 via 33 R; 10k pull-up |
-| 10 | RXER/PHYAD0 | 10k pull-up (PHY address 1) |
+| 10 | RXER/PHYAD0 | 10k pull-DOWN, PHY address 0 (verified: Nucleo R41 is on the GND net; ST's LAN8742 driver defaults to address 0) |
 | 11 | CRS_DV/MODE2 | to PA7 via 33 R; 10k pull-up |
 | 12 | MDIO | to PA2; 1k5 pull-up |
 | 13 | MDC | to PC1 |

@@ -23,15 +23,18 @@ R3,1,12.1k 1%,PHY RBIAS,RCA0312K1FLF,,0603,C22356456,Extended,0.00,Yes,Must be 1
 "R4,R5,R6,R7",4,49.9R 1%,Ethernet TX/RX termination,RC0603FR-0749R9L,Yageo,0603,C114625,Extended,0.00,Yes,Nucleo R50-R53
 "R8,R9,R10,R11",4,33R,RMII series CRS_DV RXD0 RXD1 REF_CLK,,,0603,,Basic,0.00,Yes,Nucleo R40 R42 R45 R48
 R12,1,1.5k,MDIO pull-up,,,0603,,Basic,0.00,Yes,Nucleo R46
-"R13,R14,R15,R16,R32",5,10k,PHY MODE straps and PHYAD0 pull-ups and REFCLKO pull-up,,,0603,,Basic,0.00,Yes,Nucleo R39 R41 R43 R44 R47
+"R13,R14,R15,R32",4,10k,PHY MODE0/1/2 pull-ups and REFCLKO pull-up,,,0603,,Basic,0.00,Yes,Nucleo R39 R43 R44 R47
+R16,1,10k,PHY PHYAD0 pull-down (address 0),,,0603,,Basic,0.00,Yes,Nucleo R41
 R17,1,10k,PHY nINTSEL pull-down (REF_CLK out mode) on LED2 pin,,,0603,,Basic,0.00,Yes,Nucleo R66
 R18,1,10k,BOOT0 pull-down,,,0603,,Basic,0.00,Yes,
+R33,1,10k,BOOT1 (PB2) pull-down,,,0603,,Basic,0.00,Yes,Required for DFU entry (AN2606 Pattern 1)
+R34,1,0R,PA9 to VBUS sense jumper,,,0603,,Basic,0.00,Yes,Remove to free PA9
 "R19,R20",2,270R,Magjack link/activity LED series,,,0603,,Basic,0.00,Yes,Nucleo R65 R67
 "R21,R22,R23",3,150R,RGB red channel series,,,0603,,Basic,0.00,Yes,about 8 mA
 "R24,R25,R26,R27,R28,R29",6,47R,RGB green and blue channel series,,,0603,,Basic,0.00,Yes,about 7 mA
 R30,1,1k,Power LED series,,,0603,,Basic,0.00,Yes,
 R31,1,1k,Heartbeat LED series,,,0603,,Basic,0.00,Yes,
-"C1,C2,C3,C4,C5,C6",6,100nF,MCU VDD and VDDA decoupling,,,0603,,Basic,0.00,Yes,
+"C1,C2,C3,C4,C5,C6,C27,C28",8,100nF,MCU VDD x6 and VDDA and VBAT decoupling,,,0603,,Basic,0.00,Yes,
 C7,1,4.7uF,MCU bulk,,,0603,,Basic,0.00,Yes,
 "C8,C9",2,2.2uF,MCU VCAP1 VCAP2,,,0603,,Basic,0.00,Yes,X7R per Nucleo
 C10,1,1uF,MCU VDDA,,,0603,,Basic,0.00,Yes,

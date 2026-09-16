@@ -66,7 +66,7 @@ a{color:var(--accent)}
 
 <div class="wrap">
 <header>
-  <span class="eyebrow">Design review · rev 0.3</span>
+  <span class="eyebrow">Design review · rev 0.4</span>
   <h1>Pinger Board Design Review</h1>
   <p class="sub">A gum-pack sized STM32 board that sends ICMP pings with millisecond timing, powered over USB-C, reporting over Ethernet. This page is everything to check before schematic entry begins.</p>
   <div class="meta">
@@ -196,8 +196,9 @@ flowchart LR
     <tr><td class="k">RMII to PHY</td><td class="n">PA1 PA2 PA7 PC1 PC4 PC5 PB11 PB12 PB13</td><td>REF_CLK, MDIO, CRS_DV, MDC, RXD0, RXD1, TX_EN, TXD0, TXD1. Only the last three differ from the Nucleo.</td></tr>
     <tr><td class="k">USB</td><td class="n">PA11 PA12</td><td>Fixed by the ROM bootloader. No external pull-up.</td></tr>
     <tr><td class="k">SWD</td><td class="n">PA13 PA14 PB3 NRST</td><td>SWDIO, SWCLK, SWO, reset.</td></tr>
-    <tr><td class="k">Boot / clock</td><td class="n">BOOT0 PH0 PH1</td><td>BOOT0 pull-down with button. 8 MHz crystal.</td></tr>
-    <tr><td class="k">UART header</td><td class="n">PA9 PA10</td><td>USART1. Also the ROM bootloader's serial port, a second no-programmer flashing path.</td></tr>
+    <tr><td class="k">Boot / clock</td><td class="n">BOOT0 PB2 PH0 PH1</td><td>BOOT0 pull-down with button, BOOT1 (PB2) pull-down. 8 MHz crystal.</td></tr>
+    <tr><td class="k">UART header</td><td class="n">PC10 PC11</td><td>USART3. Also a ROM bootloader serial port, a second no-programmer flashing path.</td></tr>
+    <tr><td class="k">USB VBUS sense</td><td class="n">PA9</td><td>To 5 V VBUS through a 0 Ω jumper. Lets the USB core detect the cable.</td></tr>
     <tr><td class="k">RGB LEDs</td><td class="n">PC6 PC7 PC8 PC9 PB6 PB7 PE9 PE11 PE13</td><td>TIM3 ×4, TIM4 ×2, TIM1 ×3. All hardware PWM.</td></tr>
     <tr><td class="k">Heartbeat</td><td class="n">PD12</td><td>Plain GPIO.</td></tr>
     <tr><td class="k">Buttons</td><td class="n">PD8 PD9 PD10 PD11</td><td>To ground, internal pull-ups.</td></tr>
@@ -212,6 +213,7 @@ flowchart LR
     <li>Requirements, architecture, and pin map documented. Reference material collected. <span class="chip ok">Done</span></li>
     <li>Your review of the six recommendations. <span class="chip ok">Done</span></li>
     <li>Second parts round against JLCPCB stock. <span class="chip ok">Done</span></li>
+    <li>Magjack datasheet verified, pre-capture audit of boot pins, VBUS sensing, PHY straps, decoupling. <span class="chip ok">Done</span></li>
     <li class="now">Schematic entry in KiCad, copied section by section from the Nucleo MB1137 sheets.</li>
     <li>PCB layout in the gum-pack outline, DRC clean, 3D render and STEP export.</li>
     <li>Gerbers, BOM and placement files in JLCPCB format.</li>
