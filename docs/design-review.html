@@ -41,10 +41,10 @@ tr:last-child td{border-bottom:0}
 .tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px}
 td.k{font-weight:500;white-space:nowrap}
 td.n{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:13px;font-variant-numeric:tabular-nums}
-.ask-list{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ask);border-radius:4px}
+.ask-list{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:4px}
 .ask-list li{list-style:none;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .ask-list li:last-child{border-bottom:0}
-.ask-list .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--ask);font-weight:500;padding-top:2px}
+.ask-list .num{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;color:var(--ok);font-weight:500;padding-top:2px}
 .ask-list b{font-weight:600}
 .ask-list .why{color:var(--muted);font-size:14px;margin-top:2px}
 ul.ask-list{margin:0;padding:0}
@@ -53,6 +53,7 @@ ul.ask-list{margin:0;padding:0}
 .box h3{font-size:14px;font-weight:600}
 .box p, .box li{font-size:14px;color:var(--muted)}
 .box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+pre.mermaid{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto}
 pre{margin:0;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:14px 16px;font:12.5px/1.45 "IBM Plex Mono",ui-monospace,Consolas,monospace;color:var(--ink)}
 .diag{color:var(--muted)} .diag b{color:var(--ink);font-weight:500} .diag i{color:var(--accent);font-style:normal}
 ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
@@ -65,7 +66,7 @@ a{color:var(--accent)}
 
 <div class="wrap">
 <header>
-  <span class="eyebrow">Design review · rev 0.1</span>
+  <span class="eyebrow">Design review · rev 0.2</span>
   <h1>Pinger Board Design Review</h1>
   <p class="sub">A gum-pack sized STM32 board that sends ICMP pings with millisecond timing, powered over USB-C, reporting over Ethernet. This page is everything to check before schematic entry begins.</p>
   <div class="meta">
@@ -75,14 +76,14 @@ a{color:var(--accent)}
   </div>
   <div class="legend">
     <span class="chip ok">Decided</span> you chose it
-    <span class="chip ask">Confirm</span> my recommendation, needs your yes
+    <span class="chip ask">Confirmed</span> my recommendation, approved by you
     <span class="chip warn">Open</span> deliberately left undecided
   </div>
 </header>
 
 <section>
   <span class="eyebrow">Start here</span>
-  <h2>Six things that need your confirmation</h2>
+  <h2>Six recommendations, all confirmed 2026-09-16</h2>
   <ul class="ask-list">
     <li><span class="num">1</span><div><b>STM32F407VET6 in LQFP-100</b> instead of the Nucleo's LQFP-144 part.<div class="why">Same core, MAC and USB. 16 mm wide fits the gum-pack. Only three RMII transmit lines move from port G to port B.</div></div></li>
     <li><span class="num">2</span><div><b>LAN8742A PHY</b>, the exact Nucleo chip, over the cheaper LAN8720A.<div class="why">Newer part, verbatim copy of the Nucleo wiring and strapping, 11k in stock at JLCPCB.</div></div></li>
@@ -115,12 +116,40 @@ a{color:var(--accent)}
 <section>
   <span class="eyebrow">Architecture</span>
   <h2>How the blocks connect</h2>
-<pre class="diag">USB-C ──<b>5 V</b>──▶ <b>LDO 3.3 V</b> ──┬──▶ <b>STM32F407VET6</b> ──<i>RMII, 9 lines</i>──▶ <b>LAN8742A</b> ──▶ <b>Magjack RJ45</b>
-  │                        │     │  │  │  │                          ▲  ▲
-  └── D+ / D− (DFU) ───────┼─────┘  │  │  └─ 3× RGB LED, 9 PWM     25 MHz  50 MHz REF_CLK
-                           │   SWD ─┘  │  └─── heartbeat LED, 4 buttons  xtal   back to MCU
-                        power LED     └───── UART header, spare GPIO header
-   8 MHz xtal ─▶ MCU HSE (needed for USB DFU)</pre>
+<pre class="mermaid">
+flowchart LR
+  USB[USB-C receptacle]
+  LDO[LDO 3.3 V<br/>600 mA]
+  MCU[STM32F407VET6<br/>LQFP-100]
+  PHY[LAN8742A<br/>RMII PHY]
+  JACK[Magjack RJ45<br/>link + activity LEDs]
+  X8[8 MHz crystal]
+  X25[25 MHz crystal]
+  RGB[3x RGB LEDs<br/>9 PWM]
+  HB[Heartbeat LED]
+  BTN[4 buttons<br/>+ reset, BOOT0]
+  SWD[Cortex Debug<br/>10-pin SWD]
+  UART[UART header<br/>FTDI 6-pin]
+  GPIO[Spare GPIO<br/>8-pin]
+  PWR[Power LED]
+
+  USB -- 5 V --> LDO
+  LDO -- 3.3 V --> MCU
+  LDO -- 3.3 V --> PHY
+  LDO --> PWR
+  USB -- D+ / D-  DFU --> MCU
+  X8 --> MCU
+  X25 --> PHY
+  MCU -- RMII 9 lines --> PHY
+  PHY -- 50 MHz REF_CLK --> MCU
+  PHY -- TX / RX pairs --> JACK
+  MCU --> RGB
+  MCU --> HB
+  BTN --> MCU
+  SWD <--> MCU
+  UART <--> MCU
+  GPIO <--> MCU
+</pre>
   <div class="grid2">
     <div class="box"><h3>Clocking</h3>
       <ul>
@@ -171,8 +200,8 @@ a{color:var(--accent)}
   <h2>What happens next</h2>
   <ol class="steps">
     <li>Requirements, architecture, and pin map documented. Reference material collected. <span class="chip ok">Done</span></li>
-    <li class="now">Your review of the six confirmation items above.</li>
-    <li>Second parts round against JLCPCB stock: LDO, USB-C receptacle, magjack, crystals, ESD, LEDs, buttons, headers.</li>
+    <li>Your review of the six recommendations. <span class="chip ok">Done</span></li>
+    <li class="now">Second parts round against JLCPCB stock: LDO, USB-C receptacle, magjack, crystals, ESD, LEDs, buttons, headers.</li>
     <li>Schematic entry in KiCad, copied section by section from the Nucleo MB1137 sheets.</li>
     <li>PCB layout in the gum-pack outline, DRC clean, 3D render and STEP export.</li>
     <li>Gerbers, BOM and placement files in JLCPCB format.</li>

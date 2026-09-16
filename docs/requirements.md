@@ -49,6 +49,10 @@ timing and payload, powered from USB. Intended for network timing tests.
 | P1 | Fabricated and assembled by JLCPCB. Prefer parts in JLCPCB stock. | DECIDED |
 | P2 | Cost is not a primary driver. | DECIDED |
 
+## Confirmations
+
+2026-09-16: user confirmed all six recommendation-based decisions in design review rev 0.1: F407VET6 LQFP-100, LAN8742A, 8 MHz MCU crystal, PHY nRST tied to NRST, 600 mA LDO, integrated magjack with LEDs.
+
 ## Open questions log
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).

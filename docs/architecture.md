@@ -5,13 +5,39 @@ Derived from the NUCLEO-F429ZI schematic (MB1137 rev B-01), the STM32F407 datash
 
 ## Block diagram
 
-```
- USB-C ──5V──> LDO 3.3V ──┬──> STM32F407VET6 (LQFP-100) ──RMII (9 lines)──> LAN8742A ──> magjack RJ45
-   │                      │          │  │  │  │                                 ▲
-   └──D+/D- (DFU/CDC)─────┼──────────┘  │  │  │                              25 MHz xtal
-                          │         SWD │  │  └── 3x RGB LED (9 PWM)         REF_CLK 50 MHz out
-                          │       10pin │  └── heartbeat LED + 4 buttons
-                          └── power LED └── UART hdr (FTDI 6-pin) + spare GPIO hdr
+```mermaid
+flowchart LR
+  USB[USB-C receptacle]
+  LDO[LDO 3.3 V 600 mA]
+  MCU[STM32F407VET6 LQFP-100]
+  PHY[LAN8742A RMII PHY]
+  JACK[Magjack RJ45 link + activity LEDs]
+  X8[8 MHz crystal]
+  X25[25 MHz crystal]
+  RGB[3x RGB LEDs 9 PWM]
+  HB[Heartbeat LED]
+  BTN[4 buttons + reset, BOOT0]
+  SWD[Cortex Debug 10-pin SWD]
+  UART[UART header FTDI 6-pin]
+  GPIO[Spare GPIO 8-pin]
+  PWR[Power LED]
+
+  USB -- 5 V --> LDO
+  LDO -- 3.3 V --> MCU
+  LDO -- 3.3 V --> PHY
+  LDO --> PWR
+  USB -- D+ / D-  DFU --> MCU
+  X8 --> MCU
+  X25 --> PHY
+  MCU -- RMII 9 lines --> PHY
+  PHY -- 50 MHz REF_CLK --> MCU
+  PHY -- TX / RX pairs --> JACK
+  MCU --> RGB
+  MCU --> HB
+  BTN --> MCU
+  SWD <--> MCU
+  UART <--> MCU
+  GPIO <--> MCU
 ```
 
 ## Clocking
