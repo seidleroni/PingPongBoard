@@ -61,16 +61,16 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
 a{color:var(--accent)}
 @media (max-width:480px){ .ask-list li{grid-template-columns:22px 1fr} }
 </style>
-<div class="wrap"><header><span class="eyebrow">Design review · rev 0.5 · 2026-09-16</span>
-<h1>Pinger board: capture baseline</h1><p class="sub">USB-powered STM32 Ethernet ping tester. Independent review corrections incorporated; schematic and prototype verification follow.</p></header>
-<section><h2>What changed</h2><div class="box"><ul>
-<li>PHY VDDCR is a separate 1.2 V regulator output.</li><li>PA9 is unconnected; the direct 5 V jumper is removed.</li>
-<li>25 MHz CMOS oscillator replaces the PHY crystal; 8 MHz MCU crystal retained.</li>
+<div class="wrap"><header><span class="eyebrow">Current design</span>
+<h1>Pinger board: capture baseline</h1><p class="sub">USB-powered STM32 Ethernet ping tester. Design specifications for schematic capture and prototype verification.</p></header>
+<section><h2>Electrical design</h2><div class="box"><ul>
+<li>PHY VDDCR is a separate 1.2 V regulator output.</li><li>PA9 is unconnected in this bus-powered design.</li>
+<li>25 MHz CMOS oscillator for the PHY; 8 MHz crystal for the MCU.</li>
 <li>AP7361C exposed-pad LDO, 84 MHz MCU baseline, 350 mA board ceiling, four layers.</li>
-<li>PB6/PB7 physical pins corrected to 92/93; green jack LED anode is pin 9.</li>
+<li>PB6/PB7 physical pins are 92/93; green jack LED anode is pin 9.</li>
 <li>Automatic USB-C and legacy charger detection. PHY stays off until adequate current is available. No power-mode jumper.</li>
 <li>1 k per RGB channel, 10 k status-LED resistors, fully defined headers and reset/isolation circuit.</li></ul></div></section>
-<section><h2>Features retained</h2><p>STM32F407VET6, LAN8742A, 10/100 magjack, USB ROM DFU, Cortex Debug SWD, four user buttons, three RGB LEDs, power and heartbeat indicators, UART, and eight spare GPIO on a 10-pin header. UDP results report each ping. Runtime button meanings and an optional web page remain firmware choices.</p></section>
+<section><h2>Features</h2><p>STM32F407VET6, LAN8742A, 10/100 magjack, USB ROM DFU, Cortex Debug SWD, four user buttons, three RGB LEDs, power and heartbeat indicators, UART, and eight spare GPIO on a 10-pin header. UDP results report each ping. Runtime button meanings and an optional web page remain firmware choices.</p></section>
 <section><h2>Power and connections</h2><div class="grid2"><div class="box"><h3>Automatic operation</h3><p>TUSB320 detects Type-C current. BQ24392 identifies charging ports and connects USB data automatically. A default-current PC port must configure the USB device before Ethernet starts. Unknown supplies remain at low power.</p></div><div class="box"><h3>PHY power</h3><p>TPS22919 switches the Ethernet rail. SN74CB3Q3245 isolates MCU-driven signals. Diode reset coupling preserves MCU reset behavior. Oscillator enable follows the PHY rail.</p></div></div></section>
 <section><h2>Selected components</h2><div class="tbl"><table><tr><th>Ref</th><th>Role/value</th><th>Selected part</th><th>LCSC</th></tr><tr><td>U1</td><td>STM32F407VET6</td><td>STM32F407VET6</td><td>C28730</td></tr><tr><td>U2</td><td>LAN8742A</td><td>LAN8742A-CZ-TR</td><td>C621424</td></tr><tr><td>U3</td><td>AP7361C-3.3</td><td>AP7361C-33FGE-7</td><td>C151007</td></tr><tr><td>U4</td><td>USBLC6-2SC6</td><td>USBLC6-2SC6</td><td>C7519</td></tr><tr><td>U5</td><td>USBLC6-4SC6</td><td>USBLC6-4SC6</td><td>C111212</td></tr><tr><td>J1</td><td>USB-C 16P</td><td>TYPE-C-31-M-12</td><td>C165948</td></tr><tr><td>J2</td><td>HR911105A</td><td>HR911105A</td><td>C12074</td></tr><tr><td>J3</td><td>Cortex Debug 2x5</td><td>FTSH-105-01-L-DV-K-P-TR</td><td>C2932107</td></tr><tr><td>J4</td><td>UART 1x6</td><td>FTDI-pinout UART header 2.54 mm</td><td>Release check</td></tr><tr><td>J5</td><td>GPIO 1x10</td><td>Spare GPIO header 2.54 mm</td><td>Release check</td></tr><tr><td>Y1</td><td>8 MHz</td><td>TAXM8M4RFDCET2T</td><td>C403948</td></tr><tr><td>Y2</td><td>25 MHz CMOS</td><td>ASE-25.000MHZ-L-R-T</td><td>Release check</td></tr><tr><td>U6</td><td>TUSB320LAI</td><td>TUSB320LAIRWBR</td><td>C132554</td></tr><tr><td>U7</td><td>BQ24392</td><td>BQ24392RSER</td><td>C128408</td></tr><tr><td>U8</td><td>TPS22919</td><td>TPS22919DCKR</td><td>C2149796</td></tr><tr><td>U9</td><td>SN74CB3Q3245</td><td>SN74CB3Q3245PWR</td><td>C470961</td></tr><tr><td>Q1</td><td>MMBT3904</td><td>MMBT3904</td><td>Release check</td></tr><tr><td>D6</td><td>BAT54A</td><td>BAT54A</td><td>Release check</td></tr></table></div><p>Prices and stock require BOM-release confirmation. The workbook shows a known-cost subtotal and counts unpriced lines.</p></section>
 <section><h2>Capture references</h2><ul>
@@ -78,6 +78,6 @@ a{color:var(--accent)}
 <li><a href="power-and-bringup.md">Exact power, USB, reset, header and startup wiring</a></li>
 <li><a href="firmware-contract.md">Firmware limits and timing acceptance</a></li>
 <li><a href="placement-study.svg">25 x 100 mm placement envelope - UART/GPIO on top</a> (not a routed PCB)</li>
-<li><a href="pre-capture-review.md">Review history and resolution table</a></li>
+<li><a href="pre-capture-review.md">Capture readiness and verification</a></li>
 </ul></section><section><h2>Remaining implementation checks</h2><p>Capture with verified symbols and footprints, run ERC, route and check DRC, then measure USB current/inrush, power-off isolation, clock quality, Ethernet timing and regulator temperature. The current documents define those checks; they do not claim measured compliance.</p></section>
 <footer>Authoritative wiring: architecture.md and power-and-bringup.md. No KiCad schematic or PCB has been created yet.</footer></div></html>

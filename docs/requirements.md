@@ -41,7 +41,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 
 | # | Requirement | Status |
 |---|-------------|--------|
-| M1 | Slim form factor, USB at one end and RJ45 at the other. Revised placement target 25 x 100 mm to put UART and GPIO headers on top; extra length or modest width is acceptable for access and routing. | DECIDED |
+| M1 | Slim form factor, USB at one end and RJ45 at the other. Placement target 25 x 100 mm to put UART and GPIO headers on top; extra length or modest width is acceptable for access and routing. | DECIDED |
 | M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, 2 required; 4 only if placement permits), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
 | M3 | UART J4 and GPIO J5 mount on top, with pin 1 toward the USB end and room for mating connectors. SWD remains underneath. Case must clear through-hole tails below the PCB. | DECIDED |
 
@@ -52,16 +52,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | P1 | Fabricated and assembled by JLCPCB. Prefer parts in JLCPCB stock. | DECIDED |
 | P2 | Cost is not a primary driver. | DECIDED |
 
-## Confirmations
-
-2026-09-16: user confirmed all six recommendation-based decisions in design review rev 0.1: F407VET6 LQFP-100, LAN8742A, 8 MHz MCU crystal, PHY nRST tied to NRST, 600 mA LDO, integrated magjack with LEDs.
-
-2026-09-16 independent review closure: replaces the original 600 mA SOT-23 regulator
-with a 1 A thermally enhanced DFN; PHY reset still follows MCU reset via diode coupling,
-and a 25 MHz CMOS oscillator replaces the PHY crystal. User requested all review fixes
-and automatic power-source selection without a jumper.
-
-## Open questions log
+## Open decisions
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
-- No open regulator/source-selection decision. Capture and bring-up acceptance criteria are in power-and-bringup.md.
+- Capture and bring-up acceptance criteria are in power-and-bringup.md.

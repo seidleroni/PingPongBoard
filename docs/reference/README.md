@@ -10,7 +10,7 @@
 
 Not stored (large or well known): RM0090 reference manual, UM1974 Nucleo-144 user manual.
 
-## Review-closure references (retrieved 2026-09-16)
+## Power and interface references (retrieved 2026-09-16)
 
 | File | Manufacturer source | Use |
 |---|---|---|

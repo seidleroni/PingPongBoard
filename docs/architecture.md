@@ -61,8 +61,7 @@ flowchart LR
   45-55% duty cycle, 13 mA maximum at 25 MHz. Pin 4 to +3V3 with C14
   100 nF bypass, pin 2 GND, pin 1 enable tied to +3V3_PHY, pin 3 output through
   R35 33 ohms to PHY XTAL1/CLKIN pin 5. XTAL2 pin 4 NC. No crystal load caps
-  or crystal drive-limiting resistor. This replaces the unqualified YXC crystal
-  and resolves the conflicting 15/30 pF circuits. Keep clock load <=15 pF.
+  or crystal drive-limiting resistor. Keep clock load <=15 pF.
 - MCU operating clock is 84 MHz with a separate 48 MHz USB PLL output;
   see power-and-bringup.md for PLL settings and current limits.
 - No 32.768 kHz LSE crystal. RTC not needed.
@@ -77,7 +76,7 @@ flowchart LR
 | +3V3_ETH_A | FB2 from +3V3_PHY | PHY analog, terminations, magjack center taps | Included above |
 | PHY_VDDCR | PHY internal regulator | PHY core only, 1.2 V | No external supply |
 
-U3 replaces the thermally marginal AP2112K. Full power, automatic USB detection,
+Power, automatic USB detection,
 reset/isolation wiring, thermal calculations and startup/suspend limits are specified in
 [power-and-bringup.md](power-and-bringup.md), which is required for capture.
 MCU VDDA fed through a ferrite bead from +3V3 per Nucleo. VCAP1/VCAP2 each get 2.2 uF.
@@ -123,20 +122,11 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 | Button 1-4 | PD8/PD9/PD10/PD11 | 55-58 | | to GND, internal pull-ups, RC debounce optional |
 | Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PC2, PC3 | 95, 96, 26, 29, 30, 31, 17, 18 | | I2C1 on PB8/PB9, ADC-capable PA3-PA6/PC2/PC3 |
 
-## Pre-capture audit (2026-09-16)
+## Power-control interface
 
-Current closure: [pre-capture-review.md](pre-capture-review.md).
+Capture checks: [pre-capture-review.md](pre-capture-review.md).
 
-Items found and fixed before schematic entry:
-1. BOOT1 (PB2) needs a pull-down or DFU entry is undefined. Added 10k.
-2. UART uses USART3 PC10/PC11. The earlier direct PA9/VBUS jumper has been removed; PA9 is NC in this bus-powered design.
-3. PHYAD0 strap is a pull-down (address 0), not a pull-up. Corrected.
-4. MCU decoupling count corrected: 8 x 100 nF, not 6.
-
-Four layers selected. Pin numbers corrected for LQFP-100; USB source detection,
-PHY power isolation and thermal requirements are now part of the capture baseline.
-
-Added control pins (all GPIO): PD0/PD1/PD2 = CC OUT1/OUT2/OUT3 (81/82/83);
+Control pins (all GPIO): PD0/PD1/PD2 = CC OUT1/OUT2/OUT3 (81/82/83);
 PD3 = SW_OPEN (84); PD4 = PHY power enable (85); PD5 = PHY reset hold (86);
 PD6 = CHG_AL_N (87); PD7 = BC_CHARGER_N (88); PE0 = PHY bus /OE (97).
 PD4 has a hardware pull-down. PD5 and PE0 must be open-drain outputs.
@@ -186,5 +176,5 @@ Internal to the jack: two 1CT:1CT transformers with common-mode chokes, the Bob 
 | 9 / 10 | Green LED | 9 anode to PHY LED2 (pin 2), 10 cathode via 270 R to GND |
 | 12 / 11 | Yellow LED | 12 to PHY LED1 (pin 3), 11 via 270 R to GND |
 
-Consequence: the Nucleo's discrete R54-R57 (75 R) and C51 (1 nF 2 kV) are not needed. Removed from BOM.
+The magjack provides its own Bob Smith termination; no external 75 R/1 nF termination network is fitted.
 

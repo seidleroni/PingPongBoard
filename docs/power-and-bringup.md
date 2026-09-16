@@ -59,7 +59,7 @@ PHY bulk capacitance is charged only after permission through U8's controlled ri
 ## USB automatic detection wiring
 
 U6 TUSB320LAIRWBR (C132554) supplies CC pull-downs, including dead-battery attach.
-**Remove R1/R2; do not put external 5.1 k resistors in parallel with its internal Rd.**
+**Use the internal Rd only; do not put external 5.1 k resistors in parallel.**
 
 | U6 pin | Wiring |
 |---|---|
@@ -101,7 +101,7 @@ Do not wire CHG_DET directly to an MCU pin. Q1 SOT-23 pins: 1 base, 2 emitter, 3
 
 Tie both receptacle D+ contacts together and both D- contacts together close to J1.
 USBLC6-2SC6 VBUS clamp goes to VBUS with its local 100 nF bypass, ground to GND.
-PA9 is **NC**; remove R34. USB is exclusively bus-powered, native VBUS sensing is
+PA9 is **NC**. USB is exclusively bus-powered, native VBUS sensing is
 disabled in application firmware, and AN2606 section 34 ROM DFU requires PA11/PA12
 and HSE, without a PA9 connection. Add 10 k pull-up on unused PA10 to avoid noise
 being mistaken for USART1 activity during ROM interface selection.
@@ -199,7 +199,7 @@ Use the specified keyed missing-pin-7 connector orientation, square pad at pin 1
   cable housings, finger access, and case openings before freezing placement. SWD
   retains underside access; keep components clear of header solder pads underneath
   and provide case clearance for through-hole pin tails. See placement-study.svg.
-  Check RMII timing/routing across the added header area and keep a continuous
+  Check RMII timing/routing across the header area and keep a continuous
   ground reference; the envelope study does not establish routing feasibility.
   This envelope study is not a routed layout or final drill drawing.
 - Solid ground reference under RMII and USB. USB 90 ohm differential; Ethernet
