@@ -24,7 +24,7 @@ timing and payload, powered from USB. Intended for network timing tests.
 | # | Requirement | Status |
 |---|-------------|--------|
 | H1 | STM32 MCU with built-in Ethernet MAC, external RMII PHY. Follow Nucleo-144 reference design. | DECIDED |
-| H2 | Specific MCU part number. Candidates in parts-research.md. Size goal pushes toward LQFP-100. | OPEN |
+| H2 | MCU: STM32F407VET6, LQFP-100 (LCSC C28730). RMII TX lines use the port-B alternate mapping (PB11 TX_EN, PB12 TXD0, PB13 TXD1) instead of Nucleo's port G. | DECIDED |
 | H3 | PHY: LAN8742A (Nucleo part) preferred. | LEANING |
 | H4 | Ethernet: 10/100 RJ45 with integrated magnetics (magjack). | DECIDED |
 | H5 | USB provides power only. No USB serial console. | DECIDED |
@@ -51,5 +51,4 @@ timing and payload, powered from USB. Intended for network timing tests.
 ## Open questions log
 
 - F4: runtime control method (hardcoded vs Ethernet vs physical).
-- H2: final MCU package/part.
 - Power budget / regulator (5 V USB to 3.3 V).
