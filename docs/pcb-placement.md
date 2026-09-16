@@ -24,13 +24,16 @@ the DNP UART/GPIO headers. Exact enclosure-qualified STEP models remain open.
 | RMII switch U9 / PHY U2 | Top, anchors (14, 73.5) / (14, 81) |
 | UART J4 | Top, pin 1 at (23, 54); DNP |
 | GPIO J5 | Top, pin 1 at (5, 51); DNP |
-| SWD J3 | Underside, anchor (14, 52) |
+| SWD J3 | Top, anchor (14, 55); pin 1 toward USB |
 | Regulator U3 | Underside, anchor (21, 17) |
 | Holes H1-H4 | (3, 3), (25, 3), (3, 85), (25, 85); 2.8 mm NPTH |
 
 UART and GPIO pin 1 face the USB end. Their provisional mating envelopes are
 x=19.5..26.5, y=50.75..69.95 for UART and x=1.5..8.5, y=47.93..76.93 for GPIO.
-These envelopes appear on the drawing layer. Both faces reserve a 5 mm diameter
+SWD reserves x=9.5..18.5, y=49.5..60.5 (9 x 11 mm) between the headers.
+The SWD envelope has 1 mm lateral clearance to each adjacent mating envelope.
+These provisional envelopes appear on the drawing layer; cable strain relief and
+bend space require checking against the selected debug cable. Both faces reserve a 5 mm diameter
 screw-head envelope. Exact cable housings, washers, case bosses, button travel,
 through-hole pin tails and connector openings still need enclosure verification.
 J3 requires a compatible unblocked ten-contact cable; pin 7 is electrically NC.

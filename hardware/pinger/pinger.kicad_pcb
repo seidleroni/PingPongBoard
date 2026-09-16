@@ -8171,7 +8171,17 @@
 			(uuid "3b73f11c-4fbe-476f-8046-be36e63f8df4")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
@@ -8313,6 +8323,213 @@
 		)
 		(embedded_fonts no)
 		(model "kicad-embed://C_0603_1608Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Pinger:Samtec_FTSH-105-01-L-DV-K-P-TR"
+		(layer "F.Cu")
+		(uuid "b4852fa9-5296-4005-9e5f-2ea47589863f")
+		(at 14 55)
+		(descr "Samtec FTSH DV PCB layout Rev H; all 10 contacts, no locating posts; pin7 NC; underside mounting requires flip")
+		(property "Reference" "J3"
+			(at 0 0 180)
+			(layer "F.Fab")
+			(uuid "22a475dc-0da2-4c5a-93f1-c211b48e81c6")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "Cortex Debug 10-pin"
+			(at 0 4.15 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fb831fd-7653-4175-927d-ba90222b0c0c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85f7309f-331e-41a8-8f34-70cc84c95ec2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 180)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cd4b85d2-0133-43b9-aee8-7d3b376d3f94")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FTSH-105-01-L-DV-K-P-TR"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "83e63409-667a-4ea8-aba0-fc0ab986bf5b")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samtec"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "302ba7d5-a089-4db2-979e-c662ba4fb9b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C2932107"
+			(at 0 0 180)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "214c997f-3e71-424f-a0a3-5be8bea85bf9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(path "/cd80c985-073f-5d23-8e33-9f94ee2d8869/af3ad9b5-ffae-5d22-ba10-6bb01c0bc023/de88132d-bffc-5b6f-976b-adc10b7f1c2c")
+		(sheetname "/Debug / UART / GPIO / mounting/")
+		(sheetfile "headers.kicad_sch")
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center -3.9 -2.54)
+			(end -3.78 -2.54)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill yes)
+			(layer "F.SilkS")
+			(uuid "39aaded9-5ad3-45c2-9041-062dc9a732b5")
+		)
+		(fp_rect
+			(start -3.7 -3.45)
+			(end 3.7 3.45)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "b2ffba3a-f0b0-4bf6-97e1-c244a3c24062")
+		)
+		(fp_rect
+			(start -1.715 -3.175)
+			(end 1.715 3.175)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "431b8b6b-cb11-4591-9e46-1d2c8d82c8ef")
+		)
+		(pad "1" smd rect
+			(at -2.035 -2.54)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/+3V3")
+			(uuid "679f1b74-2a57-4460-b986-e3b5fe1dbd8f")
+		)
+		(pad "2" smd rect
+			(at 2.035 -2.54)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/SWDIO")
+			(uuid "57dd7de0-b77f-4bb1-b084-5b3e9e3557b1")
+		)
+		(pad "3" smd rect
+			(at -2.035 -1.27)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/GND")
+			(uuid "c7f368be-afb7-4602-840f-17b5b9bfee9a")
+		)
+		(pad "4" smd rect
+			(at 2.035 -1.27)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/SWCLK")
+			(uuid "f82002dc-ca0f-4112-ba40-4815241c0502")
+		)
+		(pad "5" smd rect
+			(at -2.035 0)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/GND")
+			(uuid "0b6b58d3-a6d3-4567-8880-92e33220d887")
+		)
+		(pad "6" smd rect
+			(at 2.035 0)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/SWO")
+			(uuid "fc28f564-8208-4189-9fe8-e985e084d23a")
+		)
+		(pad "7" smd rect
+			(at -2.035 1.27)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J3-Pin_7-Pad7)")
+			(uuid "71f7bda8-5791-46c2-979b-a3099e8b0771")
+		)
+		(pad "8" smd rect
+			(at 2.035 1.27)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "unconnected-(J3-Pin_8-Pad8)")
+			(uuid "ab59e47b-11b9-4860-9057-20e106560af5")
+		)
+		(pad "9" smd rect
+			(at -2.035 2.54)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask")
+			(net "/GND")
+			(uuid "95d94be4-65ce-4126-bb78-78dac57f7309")
+		)
+		(pad "10" smd rect
+			(at 2.035 2.54)
+			(size 2.79 0.74)
+			(layers "F.Cu" "F.Mask" "F.Paste")
+			(net "/NRST")
+			(uuid "598ce073-12e5-4302-811f-de4a0e2be4a6")
+		)
+		(embedded_fonts no)
+		(model "${KIPRJMOD}/3dmodels/FTSH105_preview.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10446,7 +10663,17 @@
 			(uuid "a1f2c18d-7507-449e-a3d3-8672128e7c4a")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm"
 		(layer "F.Cu")
@@ -12103,7 +12330,17 @@
 			(uuid "453ce62c-3f9f-42b5-bae4-3d8e6aa8dae1")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+		(model "${KIPRJMOD}/3dmodels/RGB1606_preview.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -19312,211 +19549,17 @@
 			(uuid "a9cca1fc-1551-4984-bf33-0e9ab8c60261")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/AP7361C_preview.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
-	)
-	(footprint "Pinger:Samtec_FTSH-105-01-L-DV-K-P-TR"
-		(layer "B.Cu")
-		(uuid "b4852fa9-5296-4005-9e5f-2ea47589863f")
-		(at 14 52)
-		(descr "Samtec FTSH DV PCB layout Rev H; all 10 contacts, no locating posts; pin7 NC; underside mounting requires flip")
-		(property "Reference" "J3"
-			(at 0 0 0)
-			(layer "B.Fab")
-			(uuid "22a475dc-0da2-4c5a-93f1-c211b48e81c6")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
+		(model "${KIPRJMOD}/3dmodels/AP7361C_preview.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
-		(property "Value" "Cortex Debug 10-pin"
-			(at 0 -4.15 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "5fb831fd-7653-4175-927d-ba90222b0c0c")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "85f7309f-331e-41a8-8f34-70cc84c95ec2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "B.Fab")
-			(hide yes)
-			(uuid "cd4b85d2-0133-43b9-aee8-7d3b376d3f94")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify mirror)
-			)
-		)
-		(property "MPN" "FTSH-105-01-L-DV-K-P-TR"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "83e63409-667a-4ea8-aba0-fc0ab986bf5b")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "Manufacturer" "Samtec"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "302ba7d5-a089-4db2-979e-c662ba4fb9b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(property "LCSC" "C2932107"
-			(at 0 0 180)
-			(layer "B.SilkS")
-			(hide yes)
-			(uuid "214c997f-3e71-424f-a0a3-5be8bea85bf9")
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(path "/cd80c985-073f-5d23-8e33-9f94ee2d8869/af3ad9b5-ffae-5d22-ba10-6bb01c0bc023/de88132d-bffc-5b6f-976b-adc10b7f1c2c")
-		(sheetname "/Debug / UART / GPIO / mounting/")
-		(sheetfile "headers.kicad_sch")
-		(attr smd)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center -3.9 2.54)
-			(end -3.78 2.54)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill yes)
-			(layer "B.SilkS")
-			(uuid "39aaded9-5ad3-45c2-9041-062dc9a732b5")
-		)
-		(fp_rect
-			(start -3.7 3.45)
-			(end 3.7 -3.45)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.CrtYd")
-			(uuid "b2ffba3a-f0b0-4bf6-97e1-c244a3c24062")
-		)
-		(fp_rect
-			(start -1.715 3.175)
-			(end 1.715 -3.175)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "B.Fab")
-			(uuid "431b8b6b-cb11-4591-9e46-1d2c8d82c8ef")
-		)
-		(pad "1" smd rect
-			(at -2.035 2.54)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/+3V3")
-			(uuid "679f1b74-2a57-4460-b986-e3b5fe1dbd8f")
-		)
-		(pad "2" smd rect
-			(at 2.035 2.54)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/SWDIO")
-			(uuid "57dd7de0-b77f-4bb1-b084-5b3e9e3557b1")
-		)
-		(pad "3" smd rect
-			(at -2.035 1.27)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/GND")
-			(uuid "c7f368be-afb7-4602-840f-17b5b9bfee9a")
-		)
-		(pad "4" smd rect
-			(at 2.035 1.27)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/SWCLK")
-			(uuid "f82002dc-ca0f-4112-ba40-4815241c0502")
-		)
-		(pad "5" smd rect
-			(at -2.035 0)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/GND")
-			(uuid "0b6b58d3-a6d3-4567-8880-92e33220d887")
-		)
-		(pad "6" smd rect
-			(at 2.035 0)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/SWO")
-			(uuid "fc28f564-8208-4189-9fe8-e985e084d23a")
-		)
-		(pad "7" smd rect
-			(at -2.035 -1.27)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(J3-Pin_7-Pad7)")
-			(uuid "71f7bda8-5791-46c2-979b-a3099e8b0771")
-		)
-		(pad "8" smd rect
-			(at 2.035 -1.27)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "unconnected-(J3-Pin_8-Pad8)")
-			(uuid "ab59e47b-11b9-4860-9057-20e106560af5")
-		)
-		(pad "9" smd rect
-			(at -2.035 -2.54)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask")
-			(net "/GND")
-			(uuid "95d94be4-65ce-4126-bb78-78dac57f7309")
-		)
-		(pad "10" smd rect
-			(at 2.035 -2.54)
-			(size 2.79 0.74)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/NRST")
-			(uuid "598ce073-12e5-4302-811f-de4a0e2be4a6")
-		)
-		(embedded_fonts no)
-		(model "${KIPRJMOD}/3dmodels/FTSH105_preview.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "B.Cu")
@@ -23413,6 +23456,17 @@
 		(uuid "07331a2a-19b8-401f-bc81-c10d3341f966")
 	)
 	(gr_rect
+		(start 9.5 49.5)
+		(end 18.5 60.5)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "b4fd4948-6ae4-437b-893e-ffa5f6005053")
+	)
+	(gr_rect
 		(start 19.5 50.75)
 		(end 26.5 69.95)
 		(stroke
@@ -23618,15 +23672,25 @@
 		)
 	)
 	(gr_text "SWD"
-		(at 14 57 0)
-		(layer "B.SilkS")
+		(at 14 61.8 0)
+		(layer "F.SilkS")
 		(uuid "7f651088-bd98-43fa-b600-a75dcca05350")
 		(effects
 			(font
 				(size 0.9 0.9)
 				(thickness 0.13)
 			)
-			(justify mirror)
+		)
+	)
+	(gr_text "J3 mating envelope"
+		(at 14 49 0)
+		(layer "Dwgs.User")
+		(uuid "075d5e08-91b9-4619-868f-353ddb34fc70")
+		(effects
+			(font
+				(size 0.65 0.65)
+				(thickness 0.1)
+			)
 		)
 	)
 	(gr_text "J5 mating envelope"

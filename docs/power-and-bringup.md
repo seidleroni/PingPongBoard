@@ -260,7 +260,7 @@ J3 Cortex Debug: 1 VTref (+3V3 sense only), 2 SWDIO, 3 GND, 4 SWCLK,
 5 GND, 6 SWO, 7 NC (contact present), 8 NC, 9 GND/GNDDetect, 10 NRST.
 Samtec FTSH-105-01-L-DV-K-P-TR keys the housing; it has no -007 contact omission
 and no -A locating posts. Use a compatible cable without a blocked pin-7 cavity.
-VTref is sense-only. Verify cable orientation and access from the underside.
+VTref is sense-only. Verify cable orientation and access from the top.
 
 ## Capture/layout and prototype checks
 
@@ -268,7 +268,7 @@ VTref is sense-only. Verify cable orientation and access from the underside.
   Placement is 28 x 110 mm with four M2.5 holes at (3, 3), (25, 3),
   (3, 85) and (25, 85) mm from the USB-end left corner. Hole drill is 2.8 mm;
   reserve 5 mm screw-head clearance on both faces. UART J4 and GPIO J5 mount on
-  top between MCU and Ethernet, with pin 1 toward USB. SWD is underneath.
+  top between MCU and Ethernet, with pin 1 toward USB. SWD is on top between the headers.
   The native PCB contains component placement and no routed copper.
   See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
   validation results and routing constraints. Exact cable housings, washers,

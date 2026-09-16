@@ -29,7 +29,7 @@ for c in manifest['components']:
     assert abs((fp.GetOrientationDegrees()-r+180)%360-180)<1e-5,ref
     for pad in fp.Pads():
         assert pad.GetNetname()==expected.get((ref,pad.GetNumber()),''),(ref,pad.GetNumber(),pad.GetNetname())
-assert not fps['J4'].IsFlipped() and not fps['J5'].IsFlipped() and fps['J3'].IsFlipped()
+assert not fps['J4'].IsFlipped() and not fps['J5'].IsFlipped() and not fps['J3'].IsFlipped()
 assert fps['J4'].IsDNP() and fps['J5'].IsDNP()
 def rect(fp):
     b=fp.GetBoundingBox(False,False)
@@ -50,7 +50,7 @@ for ref,xy in zip(['H1','H2','H3','H4'],[(3,3),(25,3),(3,85),(25,85)]):
         clearance=math.hypot(max(a-x,0,x-c),max(b-y,0,y-d))-2.5
         assert clearance>=0,(ref,other,clearance)
         minimum=min(minimum,clearance)
-for owner,envelope in [('J4',(19.5,50.75,26.5,69.95)),('J5',(1.5,47.93,8.5,76.93))]:
+for owner,envelope in [('J3',(9.5,49.5,18.5,60.5)),('J4',(19.5,50.75,26.5,69.95)),('J5',(1.5,47.93,8.5,76.93))]:
     a,b,c,d=envelope
     for ref,fp in fps.items():
         if ref==owner or fp.IsFlipped():continue

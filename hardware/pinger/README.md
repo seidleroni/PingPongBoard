@@ -13,7 +13,7 @@ its circuit. `pinger.pdf` contains all eight pages.
 | 5 | LAN8742A, oscillator, RMII isolation and straps |
 | 6 | Magjack, MDI terminations, ESD and PHY decoupling |
 | 7 | RGB LEDs, status LEDs, four user buttons, reset and BOOT0 |
-| 8 | SWD, top-side UART/GPIO headers and mounting holes |
+| 8 | Top-side SWD/UART/GPIO headers and mounting holes |
 
 Matching labels connect wires within a sheet. Hierarchical ports carry connections
 between sheets through page 1; there are no hidden cross-sheet signal connections.

@@ -26,7 +26,7 @@ specifies packaging**. This exact part has neither a -007 contact omission nor
 -A alignment posts. Pin 7 is electrically NC but physically present. The mating
 debug cable must have an unblocked pin-7 cavity and compatible housing. Confirm
 that cable before ordering; a blocked Cortex Debug cable cannot simply be forced on.
-Place J3 on the bottom by flipping the footprint in KiCad; do not manually mirror pad numbers.
+Place J3 on top at zero rotation, with the odd-numbered row on the left and pin 1 toward USB; do not mirror pad numbers.
 
 U3 has four exposed-pad stencil apertures with approximately 65% paste coverage.
 Thermal vias, via tenting/filling and final stencil reduction belong to PCB/assembly
