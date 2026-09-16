@@ -109,7 +109,7 @@ All LQFP-100 pin numbers verified against DS8626 Table 7 on 2026-09-16.
 | 11 | CRS_DV/MODE2 | to PA7 via 33 R; 10k pull-up |
 | 12 | MDIO | to PA2; 1k5 pull-up |
 | 13 | MDC | to PC1 |
-| 14 | nINT/REFCLKO | 50 MHz out to PA1 via 33 R |
+| 14 | nINT/REFCLKO | 50 MHz out to PA1 via 33 R; 10k pull-up (Nucleo R47) |
 | 15 | nRST | NRST |
 | 16 | TXEN | PB11 |
 | 17 | TXD0 | PB12 |
@@ -117,10 +117,26 @@ All LQFP-100 pin numbers verified against DS8626 Table 7 on 2026-09-16.
 | 20/21 | TXN/TXP | to magjack TD-/TD+, 50 R x2 to center-tap cap |
 | 22/23 | RXN/RXP | to magjack RD-/RD+, 50 R x2 to center-tap cap |
 | 24 | RBIAS | 12.1k 1% to GND |
-| 2 | LED2/nINTSEL | 10k pull-down selects REF_CLK Out mode; LED via 270 R |
-| 3 | LED1/REGOFF | LED via 270 R (floating = internal regulator on) |
+| 2 | LED2/nINTSEL | 10k pull-down selects REF_CLK Out mode; jack green LED anode here, cathode via 270 R to GND (Nucleo R66, R65) |
+| 3 | LED1/REGOFF | Jack yellow LED anode here, cathode via 270 R to GND (Nucleo R67); no pull-up so internal regulator stays on |
 | 1,6,9,19 | VDD2A, VDDCR, VDDIO, VDD1A | +3V3 with 100 nF each; VDDCR also 1 uF + 470 pF |
 | 25 | GND_EP | GND |
 
-Ethernet connector: integrated magjack with LEDs (e.g. HanRun HR911105A class) replaces the
-Nucleo's separate transformer + plain RJ45. ESD on the differential pairs (USBLC6-4SC6) kept.
+## Magjack (HanRun HR911105A), verified against datasheet 2026-09-16
+
+Internal to the jack: two 1CT:1CT transformers with common-mode chokes, the Bob Smith network
+(4 x 75 R to a 1000 pF 2 kV cap on chassis), green and yellow LEDs. Body 16.0 x 21.4 mm, 13.5 mm tall.
+
+| Jack pin | Signal | Connection |
+|----------|--------|------------|
+| P1 / P2 | TD+ / TD- | PHY TXP (21) / TXN (20), through USBLC6-4SC6; 49.9 R each to +3V3 |
+| P4 | TD center tap | +3V3 (Nucleo ties CT to the PHY analog supply) |
+| P3 / P6 | RD+ / RD- | PHY RXP (23) / RXN (22), through USBLC6-4SC6; 49.9 R each to +3V3 |
+| P5 | RD center tap | +3V3 |
+| P7 | NC | - |
+| P8 | Chassis GND | GND (datasheet: connect to PCB ground) |
+| 9 / 10 | Green LED | 10 to PHY LED2 (pin 2), 9 via 270 R to GND |
+| 12 / 11 | Yellow LED | 12 to PHY LED1 (pin 3), 11 via 270 R to GND |
+
+Consequence: the Nucleo's discrete R54-R57 (75 R) and C51 (1 nF 2 kV) are not needed. Removed from BOM.
+

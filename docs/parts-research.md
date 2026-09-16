@@ -33,7 +33,7 @@ No KiCad source; schematic must be re-drawn from the PDF.
 |------|------|------|-------|-------|-------|-------|
 | 3.3 V LDO | AP2112K-3.3TRG1, SOT-23-5, 600 mA | C51118 | 79,480 | $0.16 | no | Replaces Nucleo LD3985 (150 mA) |
 | USB-C receptacle | HRO TYPE-C-31-M-12, 16-pin USB 2.0 | C165948 | 89,797 | $0.19 | no | Most common JLCPCB USB-C |
-| Magjack | HanRun HR911105A, RJ45 + magnetics + 2 LEDs | C12074 | 56,644 | $1.51 | no | Through-hole; replaces Nucleo transformer + RJ45 |
+| Magjack | HanRun HR911105A, RJ45 + magnetics + 2 LEDs | C12074 | 56,644 | $1.51 | no | Through-hole; includes Bob Smith termination internally (datasheet in reference/) |
 | USB ESD | USBLC6-2SC6 (ST) | C7519 | 36,380 | $0.16 | no | Clones at C2687116 ($0.05) if preferred |
 | Ethernet ESD | USBLC6-4SC6 (ST) | C111212 | 19,079 | $0.27 | no | Same as Nucleo U10 |
 | MCU crystal 8 MHz | TAXM8M4RFDCET2T, 3225, 12 pF | C403948 | 106,940 | $0.15 | no | Load caps 2x 15 pF |

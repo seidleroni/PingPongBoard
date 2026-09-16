@@ -7,5 +7,6 @@ requires-python = ">=3.11"
 dependencies = [
     "cryptography>=50.0.1",
     "openpyxl>=3.1.5",
+    "pymupdf>=1.28.2",
     "pypdf>=6.19.0",
 ]
