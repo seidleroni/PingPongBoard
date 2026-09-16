@@ -17,6 +17,10 @@ thermal and USB compliance measurements remain prototype acceptance work, not co
 | 6 Jack LED | Green pin 9 anode, pin 10 cathode |
 | 7 USB power | Automatic CC and BC1.2 detection plus USB configuration; PHY power gating and isolation; no selector jumper |
 
+Mechanical update after review: UART J4 and GPIO J5 move to the top; the placement
+envelope grows from 25 x 70 mm to 25 x 100 mm. The original mechanical finding below
+retains the dimensions reviewed at that time. See placement-study.svg for the revision.
+
 Additional closure: LED currents reduced; headers fully specified; four layers and a
 two-hole placement envelope selected; timing/network/memory acceptance documented.
 Parts procurement IDs/prices still require normal BOM-release confirmation; hardware

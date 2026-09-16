@@ -41,8 +41,9 @@ timing and payload, powered from USB. Intended for network timing tests.
 
 | # | Requirement | Status |
 |---|-------------|--------|
-| M1 | "Pack of gum" form factor: roughly 20-25 mm wide, ~70 mm long, USB at one end, RJ45 at the other. Best effort. | DECIDED |
+| M1 | Slim form factor, USB at one end and RJ45 at the other. Revised placement target 25 x 100 mm to put UART and GPIO headers on top; extra length or modest width is acceptable for access and routing. | DECIDED |
 | M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, 2 required; 4 only if placement permits), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
+| M3 | UART J4 and GPIO J5 mount on top, with pin 1 toward the USB end and room for mating connectors. SWD remains underneath. Case must clear through-hole tails below the PCB. | DECIDED |
 
 ## Manufacturing
 

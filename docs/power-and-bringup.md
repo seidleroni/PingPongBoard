@@ -191,8 +191,16 @@ Use the specified keyed missing-pin-7 connector orientation, square pad at pin 1
 ## Capture/layout and prototype checks
 
 - Four-layer PCB: signals/components, uninterrupted GND, power/slow signals, signals/components.
-  Target 25 x 70 mm with two M2.5 mounting holes, 5 mm screw-head keep-outs, and
-  underside access for unpopulated UART/GPIO and SWD. See placement-study.svg.
+  Target 25 x 100 mm with two M2.5 mounting holes at (2.8, 76) and (22.2, 76) mm
+  from the USB-end left corner, with 5 mm screw-head keep-outs. UART J4 and GPIO J5
+  mount on top, between MCU and Ethernet, with pin 1 toward USB. Reserve 7 x 19.2 mm
+  for the UART mating connector and 7 x 29 mm for GPIO, centered at (19, 55) and
+  (6, 55) mm respectively. These are provisional access envelopes; verify selected
+  cable housings, finger access, and case openings before freezing placement. SWD
+  retains underside access; keep components clear of header solder pads underneath
+  and provide case clearance for through-hole pin tails. See placement-study.svg.
+  Check RMII timing/routing across the added header area and keep a continuous
+  ground reference; the envelope study does not establish routing feasibility.
   This envelope study is not a routed layout or final drill drawing.
 - Solid ground reference under RMII and USB. USB 90 ohm differential; Ethernet
   MDI 100 ohm differential. Termination/center-tap supply is filtered as above.
