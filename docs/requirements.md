@@ -34,15 +34,15 @@ timing and payload, powered from USB. Intended for network timing tests.
 | H7 | SWD debug header: standard ARM 10-pin Cortex Debug connector, 2x5 1.27 mm (SWDIO, SWCLK, SWO, NRST, VTref, GND). Supports ST-LINK V2/V3, J-Link, Black Magic Probe for programming and live debugging. | DECIDED |
 | H8 | Spare GPIO broken out to a small header so buttons/switches/other control can be added later (supports F4). | DECIDED |
 | H9 | No Arduino headers, no Morpho headers, no on-board ST-LINK. | DECIDED |
-| H10 | Four-layer PCB; AP7361C-33FGE-7 regulator with thermal pad; 84 MHz normal MCU clock; <=350 mA continuous board load; local enclosure ambient 0-40 C. | DECIDED |
-| H11 | PHY supply switched off until USB power is authorized, with MCU-interface isolation; automatic suspend/resume. | DECIDED |
+| H10 | Four-layer PCB; AP7361C-33FGE-7 regulator with thermal pad; 168 MHz normal MCU clock; <=450 mA continuous board load; local enclosure ambient 0-40 C. | DECIDED |
+| H11 | PHY supply switched off until USB power is authorized, with MCU-interface isolation; automatic suspend/resume required and subject to prototype qualification. | DECIDED |
 
 ## Mechanical
 
 | # | Requirement | Status |
 |---|-------------|--------|
 | M1 | Slim form factor, USB at one end and RJ45 at the other. Placement target 25 x 100 mm to put UART and GPIO headers on top; extra length or modest width is acceptable for access and routing. | DECIDED |
-| M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, 2 required; 4 only if placement permits), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
+| M2 | A 3D-printed case will be made later. Provide mounting holes (M2.5, four required), keep connectors flush with board edges, and export a STEP model of the finished board for case design. | DECIDED |
 | M3 | UART J4 and GPIO J5 mount on top, with pin 1 toward the USB end and room for mating connectors. SWD remains underneath. Case must clear through-hole tails below the PCB. | DECIDED |
 
 ## Manufacturing

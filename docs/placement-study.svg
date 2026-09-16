@@ -2,22 +2,22 @@
   <style>text{font-family:Arial,sans-serif;fill:#182635}.label{font-size:10px;text-anchor:middle;dominant-baseline:middle}</style>
   <rect width="900" height="980" fill="#f4f5f7" />
   <text x="35" y="35" font-size="23">25 x 100 mm placement feasibility study</text>
-  <text x="35" y="60" font-size="13">Envelope study only. Reserve remaining space for passives and routing; verify actual footprints during capture.</text>
+  <text x="35" y="60" font-size="13">Envelope study only. Reserve remaining space for passives and routing; check actual courtyards and cable access during PCB placement.</text>
   <text x="80" y="93" font-size="17">Top</text>
   <rect x="80" y="110" width="200" height="800" rx="8" fill="#e0eee6" stroke="#355e49" stroke-width="2" />
   <rect x="142.0" y="110.0" width="76.0" height="41.6" fill="#fff" stroke="#516b7a" />
   <text class="label" x="180.0" y="130.8">USB-C</text>
-  <rect x="90.0" y="168.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="84.0" y="168.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="112" y="190">SW1</text>
-  <rect x="158.0" y="168.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="152.0" y="168.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="180.0" y="190">SW2</text>
-  <rect x="226.0" y="168.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="220.0" y="168.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="248" y="190">RESET</text>
-  <rect x="90.0" y="232.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="84.0" y="232.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="112" y="254">SW3</text>
-  <rect x="158.0" y="232.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="152.0" y="232.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="180.0" y="254">SW4</text>
-  <rect x="226.0" y="232.0" width="44.0" height="44.0" fill="#fff" stroke="#516b7a" />
+  <rect x="220.0" y="232.0" width="56.0" height="44.0" fill="#fff" stroke="#516b7a" />
   <text class="label" x="248" y="254">BOOT</text>
   <rect x="112.8" y="278.8" width="14.4" height="14.4" fill="#fff" stroke="#516b7a" />
   <text class="label" x="120" y="286">RGB1</text>
@@ -59,11 +59,12 @@
   <circle cx="442.4" cy="718.0" r="11.2" fill="#f4f5f7" stroke="#be6028" />
   <circle cx="597.6" cy="718.0" r="20" fill="none" stroke="#be6028" stroke-dasharray="3 2" />
   <circle cx="597.6" cy="718.0" r="11.2" fill="#f4f5f7" stroke="#be6028" />
-  <text x="665" y="130" font-size="14">Two M2.5 holes</text>
-  <text x="665" y="150" font-size="12">2.8 mm drill assumed</text>
+  <text x="665" y="130" font-size="14">Four M2.5 holes</text>
+  <text x="665" y="150" font-size="12">2.8 mm NPTH drill</text>
   <text x="665" y="170" font-size="12">5 mm screw keep-out</text>
   <text x="665" y="210" font-size="12">Coordinates in mm:</text>
-  <text x="665" y="230" font-size="12">(2.8, 76), (22.2, 76)</text>
+  <text x="665" y="230" font-size="12">(2.8, 2.8), (22.2, 2.8)</text>
+  <text x="665" y="250" font-size="12">(2.8, 76), (22.2, 76)</text>
   <text x="665" y="270" font-size="12">4-layer stack</text>
   <text x="665" y="290" font-size="12">LDO thermal vias to GND</text>
   <text x="35" y="950" font-size="12">UART/GPIO plug in from top. SWD stays underneath. Reserve case clearance below through-hole pins.</text>
@@ -84,4 +85,12 @@
   <text x="665" y="482" font-size="12">and finger access before layout</text>
   <text x="665" y="545" font-size="12">Length: 100 mm</text>
   <text x="665" y="565" font-size="12">Width: 25 mm</text>
+<circle cx="102.4" cy="132.4" r="20" fill="none" stroke="#be6028" stroke-dasharray="3 2" />
+<circle cx="102.4" cy="132.4" r="11.2" fill="#f4f5f7" stroke="#be6028" />
+<circle cx="257.6" cy="132.4" r="20" fill="none" stroke="#be6028" stroke-dasharray="3 2" />
+<circle cx="257.6" cy="132.4" r="11.2" fill="#f4f5f7" stroke="#be6028" />
+<circle cx="442.4" cy="132.4" r="20" fill="none" stroke="#be6028" stroke-dasharray="3 2" />
+<circle cx="442.4" cy="132.4" r="11.2" fill="#f4f5f7" stroke="#be6028" />
+<circle cx="597.6" cy="132.4" r="20" fill="none" stroke="#be6028" stroke-dasharray="3 2" />
+<circle cx="597.6" cy="132.4" r="11.2" fill="#f4f5f7" stroke="#be6028" />
 </svg>

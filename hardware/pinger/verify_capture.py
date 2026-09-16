@@ -49,7 +49,21 @@ together(('U1', '71'), ('U7', '3'))
 together(('U8', '5'), ('U8', '6'), ('U9', '20'), ('U2', '9'))
 together(('U1', '85'), ('U8', '3'), ('R45', '1'))
 together(('U1', '97'), ('U9', '19'), ('R48', '2'))
-together(('D6', '3'), ('U2', '15'), ('R46', '2'), ('C33', '1'))
+together(('U1', '86'), ('U2', '15'), ('R46', '1'))
+together(('R46', '2'), ('U3', '4'))
+assert actual['U1', '14'] != actual['U2', '15'], 'MCU and PHY reset must be separate'
+together(('U7', '10'), ('R43', '1'))
+together(('R43', '2'), ('R44', '1'), ('U1', '88'))
+together(('R44', '2'), ('U3', '4'))
+parts = {c['ref']: c for c in components}
+assert not {'Q1', 'R42', 'D6', 'C33'} & parts.keys()
+assert len(parts) == 108 and {'H1', 'H2', 'H3', 'H4'} <= parts.keys()
+for ref, value in {'R43': '20k', 'R44': '33k', 'R46': '10k',
+                   'R30': '4.7k', 'R31': '1k',
+                   **{f'R{i}': '470' for i in range(21, 30)}}.items():
+    assert parts[ref]['value'] == value, (ref, value)
+assert parts['U1']['pins']['88'] == 'BC_CHARGER'
+together(('J2', 'SH'), ('J2', '8'), ('U3', '4'))
 together(('U1', '92'), ('R26', '1'))
 together(('U1', '93'), ('R27', '1'))
 for ref in ['D3', 'D4', 'D5']:
@@ -58,6 +72,8 @@ for n, pin in [('UART_RX','4'), ('UART_TX','5')]:
     assert ('J4', pin) in expected[n]
 assert all(actual['J4', p].startswith('unconnected-') for p in ['2', '3', '6'])
 
+project = json.loads((base / 'pinger.kicad_pro').read_text())
+assert not project['erc']['erc_exclusions'], 'ERC exclusions are not permitted'
 report = json.loads((base / 'erc.json').read_text())
 violations = [v for sheet in report['sheets'] for v in sheet['violations']]
 assert not violations, violations
@@ -103,3 +119,17 @@ print(f'PASS: values and footprint assignments; {checked} footprints match all s
 print('UNASSIGNED footprints: ' + ', '.join(missing) if missing else 'All footprints assigned.')
 if args.require_footprints:
     assert not missing, ('PCB layout prerequisite: assign and verify footprints', missing)
+
+# Engineering BOM groups must account for every physical reference exactly once.
+import csv
+bom_refs = set()
+for row in csv.DictReader((base.parents[1] / 'bom/parts-preliminary.csv').open(encoding='utf-8')):
+    refs = row['Ref'].split(',')
+    assert len(refs) == int(row['Qty']), ('BOM quantity', row['Ref'])
+    for ref in refs:
+        assert ref not in bom_refs, ('duplicate BOM reference', ref)
+        bom_refs.add(ref)
+        assert row['Value'] == parts[ref]['value'], ('BOM value', ref)
+        assert row['Footprint'] == parts[ref]['footprint'], ('BOM footprint', ref)
+assert bom_refs == parts.keys(), 'BOM reference set differs from schematic'
+print('PASS: BOM references, quantities, values and footprints match the capture.')

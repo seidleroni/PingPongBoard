@@ -1,6 +1,6 @@
 # Power, interfaces, and bring-up contract
 
-Capture baseline, 2026-09-16. Automatic source selection; no jumper or user setting.
+Automatic source selection; no jumper or user setting. Firmware and prototype qualification are pending.
 This document supplements the MCU/PHY wiring in architecture.md.
 
 ## Rails and operating envelope
@@ -24,32 +24,71 @@ This document supplements the MCU/PHY wiring in architecture.md.
 - PHY VDDCR is a separate 1.2 V regulator-output net, with 1 uF + 470 pF to ground.
   Never connect it to either 3.3 V rail. REGOFF stays low.
 
-Normal firmware clock is **84 MHz**, not 168 MHz: HSE 8 MHz, PLLM=8, PLLN=336,
-PLLP=4, PLLQ=7; AHB=84 MHz, APB1=42 MHz, APB2=84 MHz, USB=48 MHz.
-The MCU remains an STM32F407VET6. Increasing its clock requires revisiting this budget.
+Normal HCLK is **168 MHz**: HSE 8 MHz, PLLM=8, PLLN=336,
+PLLP=2, PLLQ=7; AHB=168 MHz, APB1=42 MHz, APB2=84 MHz, USB=48 MHz.
+Before power authorization, divide AHB by two for 84 MHz HCLK. Set APB dividers,
+voltage scaling and flash latency safely before increasing HCLK; USB remains 48 MHz.
 
-| Consumer | Design allocation |
+The 168 MHz selection is a firmware operating target, not a requirement to run
+at that speed during startup or suspend. Before power authorization, HCLK is
+84 MHz using the same PLL with AHB divided by two; peripheral dividers are changed
+in a safe order when increasing HCLK. The USB clock remains 48 MHz.
+
+| Load | Engineering allocation at 3.3 V |
 |---|---:|
-| MCU core + enabled peripherals at 84 MHz, excluding LED sinks | 100 mA |
-| PHY including magnetics, 10/100 operation | 170 mA |
-| 25 MHz oscillator | 13 mA |
-| RGB, status, jack LEDs, USB controllers, isolator, pull-ups, header | 67 mA |
-| Total continuous input/load ceiling | 350 mA |
+| MCU at 168 MHz, including clock/analog allowance, excluding LED sinks | 120 mA |
+| PHY including magnetics | 170 mA |
+| Oscillator | 13 mA |
+| All nine RGB channels, conservative resistor-only bound | 69.63 mA |
+| Two magjack LEDs | 12 mA |
+| GPIO header output allowance | 10 mA |
+| Bus switch | 2 mA |
+| USB detectors and miscellaneous pull resistors | 5 mA |
+| Power and heartbeat LEDs, conservative resistor-only bound | 4.41 mA |
+| Allocated total | **406.04 mA** |
+| Continuous board limit | **450 mA** |
+| Remaining allowance | **43.96 mA** |
 
-These are design allocations, not measured or manufacturer-guaranteed aggregate maxima.
-The PHY allocation includes magnetics: DS00001989A Table 5-5 gives 10BASE-T traffic
-current of 139 mA including magnetics.
-Confirm the complete board stays below 350 mA in both link speeds and all LED states.
-If allocations fail, reduce loads or revise the supply; do not waive the limit.
+Allocations are not measured aggregate maxima. ST's 168 MHz run-current tables
+and the PHY's traffic-current tables support an illustrative normal operating
+estimate of **240-300 mA**, depending on traffic, firmware and LEDs. The PHY alone
+has a typical 139 mA figure including magnetics for 10BASE-T traffic. Characterize
+both link speeds; 100 Mbps is not automatically the highest-current case.
+[STM32 DS8626 tables 20-21](reference/stm32f407ve-datasheet.pdf),
+[LAN8742A table 5-5](reference/lan8742a-datasheet.pdf).
 
-Thermal design: allow VBUS up to 5.5 V and +3V3 down to 3.2 V, so U3 dissipation
-is bounded at about 0.805 W plus quiescent loss. At the DFN datasheet reference
-70 C/W this is about 56 C rise. Specify an effective board thermal resistance
-<=90 C/W and local enclosure ambient <=40 C, giving approximately 113 C junction,
-below the 125 C design target. The 70 C/W reference used a 2 x 2 inch board and
-cannot be assumed for this smaller PCB. Use four layers, an uninterrupted ground
-plane, soldered exposed pad, and thermal vias into ground copper. Verify the thermal
-target on the actual layout and prototype before fabrication release/production.
+Each 470 ohm RGB resistor limits its pin to 7.74 mA even for a zero-voltage LED at
+3.6 V. MCU ground current is allocated below 206 mA, including those sinks,
+heartbeat and 12 mA of interface allowance, below the 240 mA absolute maximum.
+Actual RGB current is lower; visibility and color balance require a sample-board
+check with the intended enclosure. An LED current limit is not a daylight
+brightness guarantee.
+
+Startup/unconfigured operation has a **90 mA design target and 100 mA acceptance
+limit**, with PHY, RGB and heartbeat off. This includes the header allowance and
+requires measurements in application startup and ROM DFU. Application firmware
+requests 450 mA (`bMaxPower=225` in USB 2.0 units), enabling Ethernet only after
+configuration or a valid independent charger/CC indication. The bootloader has
+its own USB descriptor; it never enables the PHY.
+
+## Regulator thermal limits
+
+The AP7361C DFN requires an effective board thermal resistance target of
+**75 C/W or better**, with local ambient no higher than 40 C. This is a layout
+target, not a property established for a 25 x 100 mm board.
+
+| Operating point | Estimated regulator loss | Junction estimate at 40 C ambient and 75 C/W |
+|---|---:|---:|
+| 240 mA, 5 V input, 3.3 V output | 0.408 W | 71 C |
+| 300 mA, 5 V input, 3.3 V output | 0.510 W | 78 C |
+| 450 mA, 5 V input, 3.3 V output | 0.765 W | 97 C |
+| 450 mA, 5.5 V input, 3.2 V output | 1.035 W | 118 C |
+
+These calculations include 80 uA regulator quiescent current. The design target
+is junction temperature below 125 C. Copper area, vias, soldering and enclosure
+temperature determine whether the target is met. If the layout cannot support it,
+the power stage needs another review, potentially using a buck regulator; the
+thermal limit must not simply be waived. [AP7361C datasheet](reference/ap7361c-datasheet.pdf).
 
 Direct VBUS capacitance: C24 4.7 uF +/-20%, BQ24392 bypass 1 uF +/-20%, and USB ESD
 clamp bypass 100 nF +/-20%: <=6.96 uF before small parasitics. Downstream charging
@@ -93,11 +132,23 @@ connects D+/D- to the MCU for data ports, including ROM DFU without firmware ass
 | 7 DP_CON | USB-C D+ via USB ESD shunt protection |
 | 8 DM_CON | USB-C D- via USB ESD shunt protection |
 | 9 VBUS | VBUS, 1 uF bypass |
-| 10 CHG_DET | 47 k to Q1 MMBT3904 base; 100 k base-emitter; emitter GND |
+| 10 CHG_DET | R43 20 k 1% to BC_CHARGER / PD7; R44 33 k 1% from that node to GND |
 
-Q1 collector = BC_CHARGER_N to PD7, 10 k pull-up to +3V3. This inverts and
-level-shifts the VBUS-level CHG_DET output, including during MCU power-up.
-Do not wire CHG_DET directly to an MCU pin. Q1 SOT-23 pins: 1 base, 2 emitter, 3 collector.
+PD7 is a five-volt-tolerant digital input with **both internal pulls disabled**.
+The 20 k/33 k divider uses ST's design-specified FT input threshold,
+`VIH = 0.45*VDD + 0.3`, rather than assuming every input needs `0.7*VDD`.
+At 1% resistor tolerance, 3 uA leakage and the BQ24392's 3.5 V minimum high output:
+
+| Check | Calculated voltage | Required limit |
+|---|---:|---:|
+| Minimum high | 2.125 V | >=1.920 V at VDD=3.6 V |
+| Maximum low | 0.289 V | <=0.920 V at VDD=3.2 V |
+| Maximum input, including VDD=0 and VBUS=5.5 V | 3.488 V | <4.0 V powered-off FT input limit |
+
+Classification uses `BC_CHARGER=high` together with `CHG_AL_N=low`; the divider
+does not by itself authorize power. The calculation assumes the specified 5 V
+source range and no negative injection on adjacent MCU pins. See BQ24392 section
+6.5 and STM32 DS8626 tables 11 and 48.
 
 Tie both receptacle D+ contacts together and both D- contacts together close to J1.
 USBLC6-2SC6 VBUS clamp goes to VBUS with its local 100 nF bypass, ground to GND.
@@ -126,30 +177,35 @@ to PE0, **open-drain only**. Ioff isolates data ports when the switched supply i
 Place MDIO pull-up on the PHY side. PHY RXD0/RXD1/CRS_DV/REFCLKO go directly
 to MCU inputs via their 33 ohm source resistors. No MCU pull-ups on these nets.
 
-PHY_RESET_N has a 10 k pull-up to +3V3_PHY and 100 nF to ground. D6 BAT54A
-common-anode dual Schottky: common anode pin 3 to PHY_RESET_N, cathode pin 1
-to MCU NRST and cathode pin 2 to PD5. PD5 is open-drain PHY reset hold.
-This preserves propagation of MCU/SWD/button reset to PHY while allowing its rail
-to be off without feeding 3.3 V through the reset line. MCU NRST keeps its own 100 nF.
+PHY_RESET_N connects PD5 (U1 pin 86) directly to U2 pin 15, with R46 10 k
+to GND. PD5 is push-pull: low asserts reset, high releases it. MCU reset returns
+PD5 to an input so the pull-down asserts PHY reset. NRST has its own 100 nF and
+is electrically separate from PHY_RESET_N. ROM DFU leaves the PHY unpowered/reset.
 
 Startup sequence after power permission:
-1. Set PE0 high-impedance (/OE pulled high), PD5 low, and TX/MDC/MDIO to safe inputs.
-2. Set PD4 high. Wait at least 25 ms for the switched rail, oscillator startup,
-   and PHY reset timing. No RMII clock is assumed before this point.
-3. Release PD5; wait at least 1 ms before management access. Enable U9 by PE0 low,
-   initialize MDIO/MDC, confirm PHY address 0 and ID, and initialize MAC/RMII.
-4. On power revocation, stop DMA/transmission, isolate U9 by releasing PE0,
-   make interface pins inputs without pull-ups, assert PD5, then set PD4 low.
-   Disable RGB/heartbeat and unneeded clocks before entering USB suspend/STOP.
+1. Leave PE0 high-impedance (/OE pulled high), drive PD5 low, and make TX/MDC/MDIO safe inputs.
+2. Set PD4 high. Wait at least 30 ms after the switched supply settles, covering
+   oscillator startup and the PHY's 25 ms supply-to-reset-release interval.
+3. Drive PD5 high. Keep U9 disabled through strap sampling; wait at least 1 ms,
+   then enable U9 by PE0 low, initialize MDIO/MDC, confirm PHY address 0 and ID,
+   and initialize MAC/RMII. No RMII clock is assumed before reset release.
+4. On power revocation, stop DMA/transmission, release PE0 to isolate U9, make
+   interface pins inputs without pulls, drive PD5 low, then set PD4 low.
+   Disable RGB/heartbeat and unneeded clocks before default-current USB suspend/Stop.
+
+AN2606 initializes CAN2 TX on PB13 and USART3 RX on PB11 during ROM execution.
+These share the PHY interface; U9 provides powered-off isolation independently
+of application firmware. Include its resistance/capacitance and routed loads in
+RMII timing verification; the quoted 0.20 ns ideal-source RC delay is not timing signoff.
 
 ## Automatic operating policy
 
 | Source state | Allowed behavior |
 |---|---|
 | Startup, detection incomplete, unknown adapter | PHY off, LEDs off except low-current power indicator; USB input <=100 mA |
-| Attached CC advertising 1.5 A or 3 A, no accessory | Permit <=350 mA operation automatically |
-| BC_CHARGER_N low AND CHG_AL_N low | Recognized charging source; permit <=350 mA operation automatically |
-| Default-current data port, SW_OPEN low | Enumerate USB device; declare bMaxPower=175 (350 mA); enable PHY only after SET_CONFIGURATION |
+| Attached CC advertising 1.5 A or 3 A, no accessory | Permit <=450 mA operation automatically |
+| BC_CHARGER high AND CHG_AL_N low | Recognized charging source; permit <=450 mA operation automatically |
+| Default-current data port, SW_OPEN low | Enumerate USB device; declare bMaxPower=225 (450 mA); enable PHY only after SET_CONFIGURATION |
 | Default-current port unconfigured/reset/deconfigured | Revoke Ethernet permission and return to <=100 mA |
 | USB suspend on default-current SDP | PHY off and USB input <=2.5 mA; USB wake enabled, no remote-wake claim |
 | CC/charger capability lost | Revoke elevated current immediately; re-evaluate from safe state |
@@ -166,15 +222,31 @@ can still be added later. Reserve a legitimate VID/PID before distribution; do n
 the ROM bootloader's VID/PID for application firmware. ROM DFU and blank MCU startup
 leave PD4 low and therefore PHY off, independently of application power management.
 
+## Suspend qualification
+
+**Suspend current is not yet proven.** STM32 Stop current is typically 0.28 mA in
+its lowest listed configuration, but its maxima are 1.1 mA at 25 C and 8 mA at
+85 C. The complete-board 2.5 mA suspend requirement cannot be guaranteed from
+these values across temperature. For an SDP/default-current case, an illustrative
+sum is about 1.8 mA: MCU 0.28, status pull-ups about 0.99, CC controller 0.07,
+charger detector about 0.08, LDO 0.06, power LED about 0.28 and small leakage.
+These are typical estimates, not acceptance evidence; exact source states alter
+the sum. Verify the complete board across the specified 0-40 C
+local ambient range, including self-heating. Automatic USB resume and ROM DFU
+suspend also need tests. J5's 3.3 V output remains on the main rail: the suspend
+estimate assumes no external header load. Attached peripherals must fit the
+complete suspend budget; the 10 mA active allowance does not apply in suspend.
+[STM32 DS8626 table 23](reference/stm32f407ve-datasheet.pdf).
+
 ## Indicators and external headers
 
-Each RGB channel has **1 k 1%** in series, common anode to +3V3, active-low PWM.
-At 3.6 V even a zero-forward-voltage load is limited to 3.64 mA/channel; all nine
-sink <=32.73 mA. With 100 mA MCU allocation and heartbeat <=0.364 mA, total MCU
-ground current remains below 134 mA plus small interface currents, versus 240 mA
-absolute maximum. Typical LED current is lower; tune PWM color balance in firmware.
-Power and heartbeat series resistors are 10 k. Verify visibility at bring-up rather
-than increasing current without updating the budget. All user buttons connect to GND.
+R21-R29 are **470 ohms, 1%** per RGB channel, common anodes to +3V3,
+active-low PWM. Each pin has a conservative 7.74 mA resistor-only bound at 3.6 V;
+nine channels total 69.63 mA. MCU ground-current allocation is 205.27 mA versus
+the 240 mA absolute maximum, including 120 mA MCU, heartbeat and 12 mA interface allowance.
+R30 power LED is 4.7 k 1%; R31 heartbeat is 1 k 1%. Verify visibility and PWM color
+balance with the intended enclosure. RGB and heartbeat stay off before authorization
+and during default-current suspend. All user buttons connect to GND.
 
 J4, 1x6 FTDI cable ordering, numbered from square pad: 1 GND; 2 NC (CTS);
 3 NC (cable VCC); 4 PC11 (adapter TX to board RX); 5 PC10 (board TX to adapter RX);
@@ -185,14 +257,17 @@ J5, 1x10: 1 GND; 2 +3V3 OUT (10 mA max); 3 PB8; 4 PB9; 5 PA3;
 board, and must be disconnected/quiescent during ROM DFU (some pins are boot interfaces).
 
 J3 Cortex Debug: 1 VTref (+3V3 sense only), 2 SWDIO, 3 GND, 4 SWCLK,
-5 GND, 6 SWO, 7 key/no pin, 8 NC, 9 GND/GNDDetect, 10 NRST.
-Use the specified keyed missing-pin-7 connector orientation, square pad at pin 1.
+5 GND, 6 SWO, 7 NC (contact present), 8 NC, 9 GND/GNDDetect, 10 NRST.
+Samtec FTSH-105-01-L-DV-K-P-TR keys the housing; it has no -007 contact omission
+and no -A locating posts. Use a compatible cable without a blocked pin-7 cavity.
+VTref is sense-only. Verify cable orientation and access from the underside.
 
 ## Capture/layout and prototype checks
 
 - Four-layer PCB: signals/components, uninterrupted GND, power/slow signals, signals/components.
-  Target 25 x 100 mm with two M2.5 mounting holes at (2.8, 76) and (22.2, 76) mm
-  from the USB-end left corner, with 5 mm screw-head keep-outs. UART J4 and GPIO J5
+  Target 25 x 100 mm with four M2.5 holes at (2.8, 2.8), (22.2, 2.8),
+  (2.8, 76) and (22.2, 76) mm
+  from the USB-end left corner, with 5 mm screw-head clearance on both faces. UART J4 and GPIO J5
   mount on top, between MCU and Ethernet, with pin 1 toward USB. Reserve 7 x 19.2 mm
   for the UART mating connector and 7 x 29 mm for GPIO, centered at (19, 55) and
   (6, 55) mm respectively. These are provisional access envelopes; verify selected
@@ -206,12 +281,15 @@ Use the specified keyed missing-pin-7 connector orientation, square pad at pin 1
   MDI 100 ohm differential. Termination/center-tap supply is filtered as above.
   No copper across the magjack's cable-side isolation region. Jack P8 and metal shell
   join board ground at the connector per the selected jack drawing; USB shell joins GND.
-- Resolve all connector footprints/pin-1 orientations against manufacturer drawings,
-  especially HR911105A, USB-C, and the two DFN/QFN packages. Confirm THT assembly for J2.
+- Footprint geometry and pin mapping are recorded in [footprint-review.md](footprint-review.md).
+  Confirm final supplier parts, stencil/thermal-via implementation and THT assembly for J2.
+  Preliminary screw-envelope clearance is only 0.36 mm to nearby component envelopes;
+  board-edge clearance is 0.3 mm. Verify actual courtyards, washers and case bosses;
+  modest board enlargement is permitted.
 - Probe +3V3, +3V3_PHY, VDDCR, reset, 25/50 MHz clocks, and USB current.
   Test C-to-C in both orientations, A-to-C SDP/CDP, recognized DCP, unknown charger,
   unplug/replug, suspend/resume, reset, and blank-flash ROM DFU.
-- Verify <=100 mA unconfigured, <=2.5 mA SDP suspend, <=350 mA full operation,
+- Verify <=100 mA unconfigured, <=2.5 mA SDP suspend, <=450 mA full operation,
   acceptable inrush, and thermal target at 40 C local ambient. Verify no PHY back-power
   with its rail off while ROM DFU or application USB is active.
 - Check RMII setup/hold including switch resistance/capacitance and routing.
@@ -223,3 +301,5 @@ Sources: [AP7361C](reference/ap7361c-datasheet.pdf),
 [TPS22919](reference/tps22919-datasheet.pdf), [SN74CB3Q3245](reference/sn74cb3q3245-datasheet.pdf),
 [LAN8742A](reference/lan8742a-datasheet.pdf), [AN2606](reference/an2606-bootloader.pdf),
 and [ST AN4879](https://www.st.com/resource/en/application_note/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf).
+
+Calculations: `uv run python docs/verify_design_limits.py` from the repository root.

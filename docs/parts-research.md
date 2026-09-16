@@ -28,19 +28,19 @@ No KiCad source; schematic must be re-drawn from the PDF.
 | Magjack | HanRun HR911105A, RJ45 + magnetics + 2 LEDs | C12074 | Through-hole; includes Bob Smith termination internally (datasheet in reference/) |
 | USB ESD | USBLC6-2SC6 (ST) | C7519 | USB data-line protection |
 | Ethernet ESD | USBLC6-4SC6 (ST) | C111212 | Same as Nucleo U10 |
-| MCU crystal 8 MHz | TAXM8M4RFDCET2T, 3225, 12 pF | C403948 | Load caps 2x 15 pF |
+| MCU crystal 8 MHz | Yajingxin TAXM8M4RFDCET2T, 3225, 12 pF | C403948 | Load caps 2x 15 pF |
 | PHY oscillator 25 MHz | Abracon ASE-25.000MHZ-L-R-T, 3.3 V CMOS, 3225 | supplier match pending | +/-25 ppm overall, +/-3 ppm first-year aging; no load caps; 33 ohm output series |
-| RGB LED x3 | E6C0606RGBC3UDA, 1.6x1.6 mm, common anode | C375569 | 1 k series per channel; common anode, active-low PWM; <=3.64 mA/channel worst-case bound |
+| RGB LED x3 | E6C0606RGBC3UDA, 1.6x1.6 mm, common anode | C375569 | 470 ohms 1% per channel; EKINGLUX; active-low PWM; <=7.74 mA/channel conservative bound |
 | Power LED | KT-0603G green 0603 | C72043 |  |
 | Heartbeat LED | KT-0603R red 0603 | C2286 |  |
 | Buttons x6 | TS-1187A-B-A-B, 5.1 mm SMD tactile | C318884 | 4 user + reset + BOOT0 |
-| SWD header | Samtec FTSH-105-01-L-DV-K-P-TR, 2x5 1.27 mm keyed | C2932107 | Canonical ARM Cortex Debug connector |
+| SWD header | Samtec FTSH-105-01-L-DV-K-P-TR, 2x5 1.27 mm keyed | C2932107 | All 10 contacts; pin 7 NC; keyed housing, no locating posts; verify unblocked cable |
 | UART header | 1x6 2.54 mm, unpopulated | - | Top-side footprint only |
 | Spare GPIO header | 1x10 2.54 mm (8 IO + 3V3 + GND), unpopulated | - | Top-side footprint only |
 | RBIAS 12.1 k 1% | RCA0312K1FLF 0603 | C22356456 | PHY bias, must be 1% |
 | 49.9 R 1% x4 | RC0603FR-0749R9L | C114625 | Ethernet TX/RX terminations (Nucleo uses 50 R) |
 | Ferrite bead | BLM18PG601SN1D 600 R 0603 | C1017 | MCU VDDA filter |
-| Passives | 0603 resistors 33 R, 270 R, 1 k, 1k5, 10 k, 47 k, 100 k, 200 k, 887 k; caps 15 pF, 100 nF, 470 pF, 1 uF, 2.2 uF, 4.7 uF, 10 uF | basic | Pick exact LCSC at BOM export |
+| Passives | 0603 resistors 33 R, 270 R, 470 R, 1 k, 1k5, 4.7 k, 10 k, 20 k, 33 k, 100 k, 200 k, 887 k; caps 15 pF, 100 nF, 470 pF, 1 uF, 2.2 uF, 4.7 uF, 10 uF | basic | Pick exact LCSC at BOM export |
 
 
 Items marked "verify" require supplier qualification at BOM release.
@@ -57,8 +57,7 @@ oscillator, so its output-load rating is not a crystal load-capacitor requiremen
 | Legacy charger/data switch | BQ24392RSER | C128408 | BC1.2 detection; automatic USB pass-through for DFU |
 | PHY supply switch | TPS22919DCKR | C2149796 | Controlled rise and output discharge |
 | PHY bus isolation | SN74CB3Q3245PWR | C470961 | Bidirectional FET switch; Ioff; avoids buffer timing penalty |
-| Reset coupling | BAT54A | verify manufacturer/LCSC | Common-anode SOT-23; pin 3 common anode |
-| Charger logic level shift | MMBT3904 | verify manufacturer/LCSC | SOT-23; 1 B / 2 E / 3 C |
+| Charger status divider | 20 k / 33 k, 1% | select at BOM release | R43/R44; PD7 active-high, pulls disabled |
 | PHY analog filter | BLM18PG601SN1D | C1017 | FB2, additional to MCU VDDA bead |
 
 Exact wiring, resistor values and operating budgets are in power-and-bringup.md.

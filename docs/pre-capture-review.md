@@ -5,8 +5,9 @@ an eight-page hierarchy and a block diagram on page 1. KiCad ERC reports zero
 errors and warnings, without added exclusions. Exported connectivity passes the
 pin-level contract checks. The schematic PDF is visually checked.
 
-No PCB is laid out. Exact footprints, routing, measured USB behavior, timing and
-thermal performance remain unverified. The project README lists unassigned footprints.
+No PCB is laid out. All 108 references have footprints and pass complete pin-to-pad checks.
+Land-pattern evidence is in [footprint-review.md](footprint-review.md). Routing, measured USB
+behavior, timing and thermal performance remain unverified.
 
 ## Design sources
 
@@ -22,8 +23,8 @@ thermal performance remain unverified. The project README lists unassigned footp
 
 ## Required verification
 
-- Verify symbols, package pin numbers, connector orientation, and exact supplier
-  footprints during capture; run ERC. Keep VDDCR on its isolated 1.2 V output net.
+- Preserve checked symbol/footprint pin mappings when placing parts; run ERC after edits.
+  Keep VDDCR on its isolated 1.2 V output net. Check final procurement against the land patterns.
 - Confirm supplier IDs, stock, prices, and substitutions at BOM release. Unpriced
   components are excluded from the workbook's known-cost subtotal.
 - Check mating cable housings, finger access, screw clearances, header pin tails,

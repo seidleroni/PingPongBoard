@@ -1,6 +1,6 @@
 # Initial firmware and acceptance scope
 
-Capture baseline 2026-09-16. Firmware is not yet implemented.
+Firmware is not yet implemented.
 
 - IPv4 ICMP echo, Ethernet 10/100 auto-negotiation, MTU 1500. Payload 0-1472 bytes;
   do not fragment. Runtime target, payload bytes, interval, and timeout are configurable.
@@ -26,7 +26,7 @@ Capture baseline 2026-09-16. Firmware is not yet implemented.
   payload and outstanding-probe ranges. Test with result UDP traffic enabled, 10 and
   100 Mbps links, loss, late replies, and link changes. Do not assess timing from the
   host's arrival time of UDP result messages.
-- Default core clock 84 MHz and USB 48 MHz per power-and-bringup.md. Clock changes,
+- Normal HCLK 168 MHz, preauthorization HCLK 84 MHz, and USB 48 MHz per power-and-bringup.md. Clock changes,
   heavy web services, larger payloads, faster traffic, or more outstanding probes need
   fresh memory, timing and power checks before enabling them.
 - Ethernet DMA descriptors and packet buffers must be in DMA-accessible main SRAM,
@@ -42,4 +42,13 @@ Capture baseline 2026-09-16. Firmware is not yet implemented.
   receive overflow recovery and link reinitialization; do not assume Nucleo defaults
   establish correctness for a custom pin map.
 - Runtime button meanings and a web page remain optional decisions. They do not change
-  the hardware baseline: four user buttons, nine PWM LED channels, UART and GPIO remain.
+  the hardware specification: four user buttons, nine PWM LED channels, UART and GPIO remain.
+
+Power interface: PD7 `BC_CHARGER` is active high, with both internal pulls off;
+combine it with PD6 `USB_CHG_AL_N` low for charger permission. PD5 is push-pull
+`PHY_RESET_N`, initially low. Hold it low until at least 30 ms after PHY supply
+settles, drive it high, and keep U9 disabled for another 1 ms. PE0 /OE is open-drain.
+Application USB requests 450 mA (`bMaxPower=225`). Startup target is 90 mA with a
+100 mA acceptance limit. Default-current suspend requires <=2.5 mA for the complete
+board; MCU Stop, automatic resume and ROM DFU suspend must be qualified at 0-40 C.
+J5's main-rail output is not switched off; attached loads must fit the suspend budget.

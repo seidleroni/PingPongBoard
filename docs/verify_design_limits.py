@@ -1,19 +1,22 @@
-"""Reproduce the unapproved architecture proposal's estimates; no circuit edits.
+"""Check the captured design allocations, divider and provisional mechanical envelopes.
 
-Run with uv run python docs/reviews/evaluate_architecture_proposal.py.
+Run with uv run python docs/verify_design_limits.py.
 Numbers labelled allocations are engineering assumptions, not measured maxima.
 """
 from pathlib import Path
 import json
 
-root = Path(__file__).resolve().parents[2]
+root = Path(__file__).resolve().parents[1]
 capture = json.loads((root / 'hardware/pinger/capture-manifest.json').read_text())
 parts = {c['ref']: c for c in capture['components']}
-assert parts['U1']['pins']['86'] == 'PHY_RESET_HOLD_N'
-assert parts['U1']['pins']['88'] == 'BC_CHARGER_N'
-omitted = {'Q1', 'R42', 'D6', 'C33'}
-assert omitted <= parts.keys()
-candidate_count = len(parts) - len(omitted) + 2  # H3, H4
+assert parts['U1']['pins']['86'] == 'PHY_RESET_N'
+assert parts['U1']['pins']['88'] == 'BC_CHARGER'
+assert not {'Q1', 'R42', 'D6', 'C33'} & parts.keys()
+assert {'H1', 'H2', 'H3', 'H4'} <= parts.keys()
+assert len(parts) == 108
+for ref, value in {'R43': '20k', 'R44': '33k', 'R46': '10k', 'R30': '4.7k',
+                   'R31': '1k', **{f'R{i}': '470' for i in range(21,30)}}.items():
+    assert parts[ref]['value'] == value, ref
 
 # All LED bounds allow Vf = 0 and use 3.6 V / resistor minimum.
 v_high = 3.6
@@ -69,8 +72,8 @@ assert thermal[-1]['junction_c_at_40c_and_75c_per_w'] < 125
 holes = [(2.8, 2.8), (22.2, 2.8), (2.8, 76), (22.2, 76)]
 envelopes = {
     'USB': (7.75, 0, 17.25, 5.2),
-    'SW1': (1.25, 7.25, 6.75, 12.75),
-    'Reset': (18.25, 7.25, 23.75, 12.75),
+    'SW1': (0.5, 7.25, 7.5, 12.75),
+    'Reset': (17.5, 7.25, 24.5, 12.75),
     'U6 underside': (2.75, 5.75, 5.25, 8.25),
     'U7 underside': (18.75, 5.5, 21.25, 8.5),
     'PHY': (9.25, 70.75, 15.75, 77.25),
@@ -91,8 +94,8 @@ for x,y in holes:
         minimum_clearance = min(minimum_clearance, clearance)
 
 print(json.dumps({
-    'status': 'PROPOSAL ONLY; electrical and mechanical qualification remains open',
-    'candidate_reference_count_including_DNP_and_holes': candidate_count,
+    'status': 'DESIGN ALLOCATIONS; prototype and routed-layout qualification remains open',
+    'reference_count_including_DNP_and_holes': len(parts),
     'allocations_ma': {k: round(v,3) for k,v in allocations_ma.items()},
     'allocated_ma': round(allocated,3), 'ceiling_ma': ceiling_ma,
     'unallocated_margin_ma': round(ceiling_ma-allocated,3),

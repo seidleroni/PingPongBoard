@@ -62,7 +62,7 @@ flowchart LR
   100 nF bypass, pin 2 GND, pin 1 enable tied to +3V3_PHY, pin 3 output through
   R35 33 ohms to PHY XTAL1/CLKIN pin 5. XTAL2 pin 4 NC. No crystal load caps
   or crystal drive-limiting resistor. Keep clock load <=15 pF.
-- MCU operating clock is 84 MHz with a separate 48 MHz USB PLL output;
+- MCU normal HCLK is 168 MHz; preauthorization HCLK is 84 MHz; USB remains 48 MHz;
   see power-and-bringup.md for PLL settings and current limits.
 - No 32.768 kHz LSE crystal. RTC not needed.
 
@@ -70,8 +70,8 @@ flowchart LR
 
 | Rail | Source | Consumers | Est. current |
 |------|--------|-----------|--------------|
-| VBUS 5 V | USB-C, TUSB320 internal Rd and automatic detection | LDO, BQ24392 | <=350 mA configured/authorized |
-| +3V3 | AP7361C-33FGE-7, 1 A rated DFN with thermal pad | MCU, indicators, USB detection, oscillator, switched Ethernet | 350 mA design ceiling |
+| VBUS 5 V | USB-C, TUSB320 internal Rd and automatic detection | LDO, BQ24392 | <=450 mA configured/authorized |
+| +3V3 | AP7361C-33FGE-7, 1 A rated DFN with thermal pad | MCU, indicators, USB detection, oscillator, switched Ethernet | 450 mA design ceiling |
 | +3V3_PHY | TPS22919 load switch | PHY VDDIO, isolation and straps | Off until power permitted |
 | +3V3_ETH_A | FB2 from +3V3_PHY | PHY analog, terminations, magjack center taps | Included above |
 | PHY_VDDCR | PHY internal regulator | PHY core only, 1.2 V | No external supply |
@@ -102,7 +102,7 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 | ETH_RMII_TX_EN | PB11 | 48 | AF11 | Nucleo: PG11 |
 | ETH_RMII_TXD0 | PB12 | 51 | AF11 | Nucleo: PG13 |
 | ETH_RMII_TXD1 | PB13 | 52 | AF11 | same as Nucleo |
-| PHY reset | NRST + PD5 | 14 / 86 | | D6 diode reset coupling; separate PHY_RESET_N; see power-and-bringup.md |
+| PHY reset | PD5 | 86 | GPIO | PHY_RESET_N directly to U2 pin 15; R46 10k pull-down; push-pull low asserts, high releases |
 | USB_DM | PA11 | 70 | AF10 | DFU bootloader fixed pins |
 | USB_DP | PA12 | 71 | AF10 | no external pull-up needed |
 | SWDIO | PA13 | 72 | | Cortex Debug pin 2 |
@@ -127,9 +127,9 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 Capture checks: [pre-capture-review.md](pre-capture-review.md).
 
 Control pins (all GPIO): PD0/PD1/PD2 = CC OUT1/OUT2/OUT3 (81/82/83);
-PD3 = SW_OPEN (84); PD4 = PHY power enable (85); PD5 = PHY reset hold (86);
-PD6 = CHG_AL_N (87); PD7 = BC_CHARGER_N (88); PE0 = PHY bus /OE (97).
-PD4 has a hardware pull-down. PD5 and PE0 must be open-drain outputs.
+PD3 = SW_OPEN (84); PD4 = PHY power enable (85); PD5 = PHY_RESET_N (86);
+PD6 = CHG_AL_N (87); PD7 = BC_CHARGER (88), active-high input with internal pulls disabled; PE0 = PHY bus /OE (97).
+PD4 has a 100k pull-down. PD5 is push-pull with a 10k reset pull-down. PE0 is open-drain only.
 These assignments do not overlap the user buttons, LEDs, or expansion header.
 
 ## PHY (LAN8742A) connections, adapted from Nucleo sheet 5
@@ -146,7 +146,7 @@ All PHY pull-ups go to +3V3_PHY (MDIO on PHY side of U9).
 | 12 | MDIO | to PA2; 1k5 pull-up |
 | 13 | MDC | to PC1 |
 | 14 | nINT/REFCLKO | 50 MHz out to PA1 via 33 R; 10k pull-up (Nucleo R47) |
-| 15 | nRST | PHY_RESET_N, diode-coupled to NRST and PD5 |
+| 15 | nRST | PHY_RESET_N directly to PD5 with 10k pull-down |
 | 16 | TXEN | PB11 |
 | 17 | TXD0 | PB12 |
 | 18 | TXD1 | PB13 |
@@ -172,6 +172,7 @@ Internal to the jack: two 1CT:1CT transformers with common-mode chokes, the Bob 
 | P3 / P6 | RD+ / RD- | PHY RXP (23) / RXN (22), through USBLC6-4SC6; 49.9 R each to +3V3_ETH_A |
 | P5 | RD center tap | +3V3_ETH_A |
 | P7 | NC | - |
+| SH | Shield | Both physical shield tabs to GND |
 | P8 | Chassis GND | GND (datasheet: connect to PCB ground) |
 | 9 / 10 | Green LED | 9 anode to PHY LED2 (pin 2), 10 cathode via 270 R to GND |
 | 12 / 11 | Yellow LED | 12 to PHY LED1 (pin 3), 11 via 270 R to GND |
