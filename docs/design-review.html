@@ -66,7 +66,7 @@ a{color:var(--accent)}
 
 <div class="wrap">
 <header>
-  <span class="eyebrow">Design review · rev 0.2</span>
+  <span class="eyebrow">Design review · rev 0.3</span>
   <h1>Pinger Board Design Review</h1>
   <p class="sub">A gum-pack sized STM32 board that sends ICMP pings with millisecond timing, powered over USB-C, reporting over Ethernet. This page is everything to check before schematic entry begins.</p>
   <div class="meta">
@@ -173,9 +173,19 @@ flowchart LR
     <tr><th>Role</th><th>Part</th><th>LCSC</th><th>Stock</th><th>Price</th></tr>
     <tr><td class="k">MCU</td><td>STM32F407VET6, LQFP-100</td><td class="n">C28730</td><td class="n">2,043</td><td class="n">$4.08</td></tr>
     <tr><td class="k">Ethernet PHY</td><td>LAN8742A-CZ-TR, QFN-24</td><td class="n">C621424</td><td class="n">11,292</td><td class="n">$1.60</td></tr>
-    <tr><td class="k">LDO, USB-C, magjack, crystals, ESD, LEDs, buttons</td><td>To be selected against stock in the next parts round</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+    <tr><td class="k">3.3 V regulator</td><td>AP2112K-3.3, SOT-23-5, 600 mA</td><td class="n">C51118</td><td class="n">79,480</td><td class="n">$0.16</td></tr>
+    <tr><td class="k">USB-C</td><td>HRO TYPE-C-31-M-12, 16-pin</td><td class="n">C165948</td><td class="n">89,797</td><td class="n">$0.19</td></tr>
+    <tr><td class="k">Magjack</td><td>HanRun HR911105A, RJ45 with magnetics and LEDs</td><td class="n">C12074</td><td class="n">56,644</td><td class="n">$1.51</td></tr>
+    <tr><td class="k">ESD, USB</td><td>USBLC6-2SC6</td><td class="n">C7519</td><td class="n">36,380</td><td class="n">$0.16</td></tr>
+    <tr><td class="k">ESD, Ethernet</td><td>USBLC6-4SC6</td><td class="n">C111212</td><td class="n">19,079</td><td class="n">$0.27</td></tr>
+    <tr><td class="k">MCU crystal</td><td>8 MHz, 3225, 12 pF</td><td class="n">C403948</td><td class="n">106,940</td><td class="n">$0.15</td></tr>
+    <tr><td class="k">PHY crystal</td><td>25 MHz, 3225, 12 pF, JLCPCB basic</td><td class="n">C9006</td><td class="n">236,320</td><td class="n">$0.10</td></tr>
+    <tr><td class="k">RGB LED ×3</td><td>1.6 mm common-anode RGB</td><td class="n">C375569</td><td class="n">26,684</td><td class="n">$0.05</td></tr>
+    <tr><td class="k">Buttons ×6</td><td>TS-1187A 5.1 mm tactile, JLCPCB basic</td><td class="n">C318884</td><td class="n">1.68 M</td><td class="n">$0.02</td></tr>
+    <tr><td class="k">SWD header</td><td>Samtec FTSH-105, 2×5 1.27 mm keyed</td><td class="n">C2932107</td><td class="n">12,156</td><td class="n">$1.35</td></tr>
+    <tr><td class="k">Indicator LEDs, bead, precision resistors, passives</td><td>0603 basics; RBIAS 12.1 k 1%, 49.9 R 1% terminations</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
   </table></div>
-  <p class="diag" style="font-size:13px">Stock checked 2026-09-16. Neither part is a JLCPCB basic part, so each carries a small extended-part fee. Cost was not a driver.</p>
+  <p class="diag" style="font-size:13px">Stock checked 2026-09-16. Semiconductor total is about $8 per board before passives. Only the 25 MHz crystal and buttons are JLCPCB basic parts. Every other line carries a small extended-part fee, which is normal for a real board. UART and spare GPIO headers are unpopulated footprints.</p>
 </section>
 
 <section>
@@ -201,8 +211,8 @@ flowchart LR
   <ol class="steps">
     <li>Requirements, architecture, and pin map documented. Reference material collected. <span class="chip ok">Done</span></li>
     <li>Your review of the six recommendations. <span class="chip ok">Done</span></li>
-    <li class="now">Second parts round against JLCPCB stock: LDO, USB-C receptacle, magjack, crystals, ESD, LEDs, buttons, headers.</li>
-    <li>Schematic entry in KiCad, copied section by section from the Nucleo MB1137 sheets.</li>
+    <li>Second parts round against JLCPCB stock. <span class="chip ok">Done</span></li>
+    <li class="now">Schematic entry in KiCad, copied section by section from the Nucleo MB1137 sheets.</li>
     <li>PCB layout in the gum-pack outline, DRC clean, 3D render and STEP export.</li>
     <li>Gerbers, BOM and placement files in JLCPCB format.</li>
   </ol>
