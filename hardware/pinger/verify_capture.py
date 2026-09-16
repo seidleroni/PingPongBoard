@@ -64,3 +64,42 @@ assert not violations, violations
 assert len(root.find('design').findall('sheet')) == 8
 print(f'PASS: 8 sheets, {len(components)} components, {len(expected)} named nets; '
       'complete pin partitions and critical circuits; ERC zero violations.')
+
+# Compare exported component metadata and the complete symbol pin set to pads.
+# Pad-number agreement does not validate land-pattern dimensions or orientation.
+import argparse
+import os
+import re
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--footprint-root', type=Path, default=Path(os.environ.get(
+    'KICAD10_FOOTPRINT_DIR', 'C:/Program Files/KiCad/10.0/share/kicad/footprints')))
+parser.add_argument('--require-footprints', action='store_true',
+                    help='Fail unless every physical reference has a footprint.')
+args = parser.parse_args()
+exported = {c.get('ref'): c for c in root.find('components')}
+libparts = {(p.get('lib'), p.get('part')): p for p in root.find('libparts')}
+missing = []
+checked = 0
+for c in components:
+    item = exported[c['ref']]
+    assert item.findtext('value') == c['value'], ('value mismatch', c['ref'])
+    footprint = item.findtext('footprint') or ''
+    assert footprint == c['footprint'], ('footprint mismatch', c['ref'])
+    if not footprint:
+        missing.append(c['ref'])
+        continue
+    library, name = footprint.split(':', 1)
+    folder = base / 'Pinger.pretty' if library == 'Pinger' else args.footprint_root / (library + '.pretty')
+    path = folder / (name + '.kicad_mod')
+    assert path.is_file(), ('footprint not found; set --footprint-root', path)
+    pads = set(re.findall(r'\(pad\s+"([^"\n]+)"', path.read_text(encoding='utf-8')))
+    source = item.find('libsource')
+    part = libparts[source.get('lib'), source.get('part')]
+    pins = {pin.get('num') for pin in part.findall('pins/pin')}
+    assert pads == pins, ('symbol/footprint pad mismatch', c['ref'], pads ^ pins)
+    checked += 1
+print(f'PASS: values and footprint assignments; {checked} footprints match all symbol pins.')
+print('UNASSIGNED footprints: ' + ', '.join(missing) if missing else 'All footprints assigned.')
+if args.require_footprints:
+    assert not missing, ('PCB layout prerequisite: assign and verify footprints', missing)

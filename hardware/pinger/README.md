@@ -26,6 +26,9 @@ KiCad 10.0.6 ERC with zero errors and warnings; no ERC exclusions are added.
 `verify_capture.py` checks KiCad's exported `netlist.xml` against the pin-level
 contract in `capture-manifest.json`, including opens, shorts, unexpected pins,
 VDDCR isolation, USB, PHY power/reset, RGB mapping and UART power isolation.
+It also checks values, footprint assignments and all symbol pin numbers against
+the pads of the 95 assigned footprints, including unused pins. Pad-number agreement
+does not establish correct dimensions, orientation or manufacturer land patterns.
 
 After editing the circuit, regenerate `netlist.xml` (`kicadxml` format) and
 `erc.json` with KiCad, update the connectivity contract when intended wiring
@@ -34,6 +37,10 @@ changes, then run from this directory:
 ```text
 uv run python verify_capture.py
 ```
+
+Use `--footprint-root` to specify the KiCad footprint library directory on other
+systems. `--require-footprints` additionally enforces complete footprint assignment;
+the present 15 unassigned references prevent that PCB-layout gate from passing.
 
 The PDF is visually checked. These checks do not establish measured USB compliance,
 signal integrity, timing accuracy, thermal performance, or manufacturing readiness.
@@ -60,6 +67,19 @@ Select and verify the exact manufacturer land patterns before PCB layout.
 Assigned standard footprints also require manufacturer drawing verification.
 The local mounting-hole footprint has a 2.8 mm NPTH and a 5 mm screw-head envelope
 on both sides. Hole coordinates remain a PCB placement task.
+
+Before routing, complete the land-pattern review (including U3 exposed pad 9,
+J2 shield pads 13/14, RGB polarity and connector pin-1 orientation), validate
+the top-side UART/GPIO access envelopes, and reconcile the manufacturing BOM
+against the schematic. The preliminary BOM identifies the RGB manufacturer as
+Everlight; the specified E6C0606RGBC3UDA manufacturer is EKINGLUX.
+
+During layout, place bypass capacitors at their IC pins even when shown on another
+sheet, provide the regulator ground copper and thermal vias, preserve the magjack
+cable-side isolation region, and apply USB/MDI differential-pair and RMII clock
+routing constraints. Prototype acceptance includes USB enumeration/current limits,
+suspend current, inrush, PHY-off back-power, clock/reset timing and regulator
+temperature at 40 C local ambient. See the acceptance limits in the documents below.
 
 Circuit specifications and acceptance limits are in `../../docs/architecture.md`,
 `../../docs/power-and-bringup.md` and `../../docs/firmware-contract.md`.
