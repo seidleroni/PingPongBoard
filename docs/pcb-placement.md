@@ -57,6 +57,8 @@ the exported schematic, actual coordinates and faces, screw envelopes, mating
 envelopes, and MCU bypass proximity. It runs with KiCad's Python environment as
 described in the repository README. Stored reports must be regenerated after edits.
 
+JLCPCB is the selected manufacturer. [Manufacturing constraints](manufacturing.md)
+define the working stackup target and outstanding fabrication checks.
 Routing requires a specified fabrication stackup and impedance calculation.
 Intended layer roles are top signals/components, continuous GND, power/slow
 signals, and bottom signals/components. Default trace/pair dimensions in the
