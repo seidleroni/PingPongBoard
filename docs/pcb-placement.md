@@ -16,9 +16,12 @@ Footprint anchors are not necessarily body centres.
 [Top 3D preview](paddle-top.png) | [Angled 3D preview](paddle-3d.png) |
 [Underside 3D preview](paddle-bottom.png)
 
-The top silkscreen carries the Echo Rally mark: two paddles, a round ball and
-outgoing/return arrows. The native single-colour drawing uses at least 0.3 mm
-strokes. Check final silkscreen reproduction at fabrication release.
+The handle's top silkscreen groups the bold PING PONG name above the Echo Rally
+mark, toward the USB connector. The name is approximately 21 mm wide, with
+2.4 mm text size and 0.45 mm strokes. The mark uses two paddles, a round ball and
+outgoing/return arrows, with 0.55 mm outlines, a 0.6 mm ball stroke and 1.15 mm
+handles. Both clear the board edges, mounting holes and USB connector.
+Check final silkscreen reproduction at fabrication release.
 
 For 3D inspection, open the PCB and press Alt+3. All component references have
 model assignments. The [3D model notes](../hardware/ping-pong/3dmodels/README.md)
