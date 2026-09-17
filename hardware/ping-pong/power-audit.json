@@ -1,0 +1,33 @@
+{
+  "board_sha256": "302560f962cadd8987ea9ae2d8069c60c16d2995b3fd4a8b1ed3545e34d7bd50",
+  "drc_sha256": "e6fc511a14faacf82a66a6c14ded7e8cb549fd8e88c24903610131f7e83a1f9f",
+  "connected_pad_counts": {
+    "VBUS": 12,
+    "+3V3": 41,
+    "+3V3_PHY": 14,
+    "VDDA": 5,
+    "VCAP1": 2,
+    "VCAP2": 2,
+    "VDDCR": 3
+  },
+  "checked_ground_pads": 82,
+  "local_net_total_planar_copper_mm": {
+    "VDDCR": 4.065,
+    "VDDA": 7.628,
+    "VCAP1": 2.541,
+    "VCAP2": 3.316
+  },
+  "local_net_vias": {
+    "VDDCR": 1,
+    "VDDA": 1,
+    "VCAP1": 1,
+    "VCAP2": 1
+  },
+  "filled_zones": 7,
+  "unconnected_items_elsewhere": 112,
+  "verification": "Native KiCad copper connectivity including filled zones; supply sources reach every pad on each listed net, and all C/U/Y/J ground pads reach J1 shield ground.",
+  "limitations": [
+    "Ethernet filtered analog distribution, centre taps and bias/reset remain incomplete",
+    "DC drop, regulator temperature, USB inrush/suspend and hardware operation are not qualified"
+  ]
+}

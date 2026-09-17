@@ -58,3 +58,6 @@ Its layout supports a practical prototype approach, but does not qualify U9's
 extra loading, our clock source, four-layer geometry, regulator temperature or
 USB power policy. [RMII timing qualification](routing-readiness.md) remains required
 before design release. Prototype routing can proceed while that qualification is open.
+
+[Power routing](power-routing.md) specifies the primary supply pours, local bypass
+connections and remaining Ethernet analog distribution. Both inner layers retain GND.

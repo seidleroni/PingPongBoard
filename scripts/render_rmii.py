@@ -11,6 +11,8 @@ def plot(file,area,layer,out):
             polys=z.GetFilledPolysList(layer)
             for n in range(polys.OutlineCount()):
                 outline=polys.COutline(n); d.polygon([pt(outline.CPoint(i)) for i in range(outline.PointCount())],fill='#263e42')
+                for j in range(polys.HoleCount(n)):
+                    hole=polys.CHole(n,j);d.polygon([pt(hole.CPoint(i)) for i in range(hole.PointCount())],fill='#171e28')
     for t in b.GetTracks():
         via=t.Type()==k.PCB_VIA_T
         if via or t.GetLayer()==layer:

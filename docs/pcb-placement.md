@@ -1,7 +1,7 @@
 # PCB placement
 
 `hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 partial layout with all
-108 schematic references. Ground planes, local regulator wiring and thermal
+108 schematic references. Ground planes, primary power distribution, local decoupling and thermal
 copper, the PHY's 25 MHz oscillator signal, the MCU crystal circuit, RMII, USB data and Ethernet MDI paths are routed.
 See [routing status](routing-readiness.md) for outstanding work. It is not ready
 for fabrication or electrical testing.
@@ -60,7 +60,7 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 211
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 112
 unconnected items because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC
@@ -93,8 +93,8 @@ The magjack central cable-side region (x=33..39, y=0.3..13) contains an all-laye
 track/via/zone keepout; qualify its final extent against the connector drawing and
 cable-side pads. Ground the jack shield and pin 8 as specified in the schematic.
 U3 has a reserved copper area shown on the comments layer. Ground planes, regulator thermal
-vias and local heat-spreading copper are implemented; full power distribution
-and PHY thermal-pad processing remain incomplete.
+vias and local heat-spreading copper are implemented; Ethernet filtered analog distribution and remaining signals are incomplete.
+PHY thermal-pad manufacturing qualification remains open. See [power routing](power-routing.md).
 The <=75 C/W regulator thermal target requires layout and prototype qualification.
 
 Schematic checks, placement checks and footprint pad mapping do not establish

@@ -269,9 +269,10 @@ VTref is sense-only. Verify cable orientation and access from the top.
   (28, 114) and (44, 114) mm from the upper-left outline bounding-box corner. Hole drill is 2.8 mm;
   reserve 5 mm screw-head clearance on both faces. UART J4 and GPIO J5 mount on
   top near the neck, with pin 1 to the left. SWD is on top to the right of the MCU.
-  The native PCB contains partial power/ground and clock routing. Full power
-  distribution and remaining decoupling connections remain incomplete.
-  USB data and Ethernet MDI routes are implemented; USB power/CC/control wiring remains incomplete.
+  The native PCB contains primary power distribution, local decoupling and clock
+  routing. Ethernet filtered analog distribution and remaining signals are incomplete.
+  See [power routing](power-routing.md).
+  USB data and Ethernet MDI routes are implemented; USB CC/control wiring remains incomplete.
   RMII routing geometry is checked; its timing and signal integrity remain unqualified.
   See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
   validation results and routing constraints. Exact cable housings, washers,

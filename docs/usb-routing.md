@@ -2,8 +2,8 @@
 
 The USB full-speed data path is routed from J1 through the USBLC6-2SC6
 protection device U4 and BQ24392 switch U7 to STM32 pins PA11/PA12.
-USB power, CC and control wiring, device decoupling and full power distribution
-remain incomplete. This is a partial prototype layout, not a fabrication release.
+USB power and local decoupling are implemented; CC and control wiring
+remain incomplete. See [power routing](power-routing.md). This is a partial prototype layout, not a fabrication release.
 
 [Top copper inspection](usb-top.png) | [Underside copper inspection](usb-bottom.png)
 
@@ -39,7 +39,7 @@ The branched connector net's total copper length is not the contact-to-MCU path.
 checks both plug orientations, matched via counts, a 0.5 mm geometric mismatch
 limit, track width and adjacent ground reference. It samples track centres and
 edges every 0.1 mm or less, exempting points within 0.65 mm of a via antipad.
-The stored audit records 4,966 covered samples and 311 exempted samples. All five
+The stored audit records 4,954 covered samples and 323 exempted samples. All five
 USB signal vias have a ground through connection within 1.422 mm.
 This sampling is a geometric check, not an electromagnetic simulation.
 
@@ -50,5 +50,5 @@ capping. Final checks must include ESD return paths, powered switch operation,
 enumeration in both plug orientations, suspend behavior and USB signal quality.
 
 The current schematic-parity DRC has no USB opens, pair-spacing, clearance or
-parity errors. The board retains 211 unconnected items on other nets and the
+parity errors. The board retains 112 unconnected items on other nets and the
 documented J1 footprint-graphics warning, with no DRC exclusions.

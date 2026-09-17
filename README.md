@@ -7,8 +7,8 @@ The [schematic PDF](hardware/ping-pong/ping-pong.pdf) contains the block diagram
 hierarchical circuit sheets. See the [project notes](hardware/ping-pong/README.md) for
 validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
-The [partially routed PCB](hardware/ping-pong/ping-pong.kicad_pcb) includes local power/ground
-and clock/RMII/USB data/Ethernet MDI routing. See [routing status](docs/routing-readiness.md) and
+The [partially routed PCB](hardware/ping-pong/ping-pong.kicad_pcb) includes primary power distribution, local decoupling
+and clock/RMII/USB data/Ethernet MDI routing. See [power routing](docs/power-routing.md). See [routing status](docs/routing-readiness.md) and
 [placement notes and previews](docs/pcb-placement.md).
 
 ## Setup

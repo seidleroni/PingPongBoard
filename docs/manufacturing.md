@@ -120,3 +120,6 @@ in [3D model notes](../hardware/ping-pong/3dmodels/README.md).
 
 Manufacturer specifications checked 2026-09-17. Impedance is a design target;
 request fabrication confirmation and controlled-impedance testing at release.
+
+[Power routing](power-routing.md) specifies the primary supply pours, local bypass
+connections and remaining Ethernet analog distribution. Both inner layers retain GND.
