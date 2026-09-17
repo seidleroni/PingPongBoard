@@ -21,6 +21,8 @@ mark, toward the USB connector. The name is approximately 21 mm wide, with
 2.4 mm text size and 0.45 mm strokes. The mark uses two paddles, a round ball and
 outgoing/return arrows, with 0.55 mm outlines, a 0.6 mm ball stroke and 1.15 mm
 handles. Both clear the board edges, mounting holes and USB connector.
+The board version `v0.1` is printed below the logo, between the handle mounting
+holes, in 1.2 mm text with 0.2 mm strokes.
 Check final silkscreen reproduction at fabrication release.
 
 For 3D inspection, open the PCB and press Alt+3. All component references have

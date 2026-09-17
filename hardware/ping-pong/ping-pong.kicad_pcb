@@ -23852,6 +23852,17 @@
 			)
 		)
 	)
+	(gr_text "v0.1"
+		(at 36 114 0)
+		(layer "F.SilkS")
+		(uuid "bd41176a-2618-45c3-aca3-aae3101e782f")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.2)
+			)
+		)
+	)
 	(gr_text "PING PONG"
 		(at 36 94 0)
 		(layer "F.SilkS")
