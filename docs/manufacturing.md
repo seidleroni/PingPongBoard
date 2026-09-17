@@ -99,6 +99,11 @@ costs; solder-mask tenting is not equivalent to filled/capped via-in-pad process
 
 ## Release gates
 
+Critical routing requires the [RMII timing budget](routing-readiness.md) to be
+resolved. The nominal-period transmit setup budget leaves 1 ns for clock-path,
+additional transmit-path delays and uncertainty; the isolation switch's
+ideal-source delay does not establish system timing.
+
 The stackup and routing rules are configured; thermal-hole processing and existing
 small silkscreen labels still require resolution. Final release requires completed
 routing and plane fills, electrical/clearance DRC, impedance and return-path review,
