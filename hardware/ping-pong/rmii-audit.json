@@ -1,0 +1,208 @@
+{
+  "board_sha256": "e6b516e9dd798de3dfd60b9b63a18e6bc2eef9070e09a474ace343b7e6886890",
+  "paths": {
+    "REF_CLK": {
+      "planar_mm": 22.145,
+      "signal_vias": 0
+    },
+    "TX_EN": {
+      "planar_mm": 35.939,
+      "signal_vias": 4
+    },
+    "TXD0": {
+      "planar_mm": 39.132,
+      "signal_vias": 4
+    },
+    "TXD1": {
+      "planar_mm": 35.78,
+      "signal_vias": 4
+    },
+    "RXD0": {
+      "planar_mm": 15.341,
+      "signal_vias": 0
+    },
+    "RXD1": {
+      "planar_mm": 16.335,
+      "signal_vias": 0
+    },
+    "CRS_DV": {
+      "planar_mm": 14.719,
+      "signal_vias": 2
+    },
+    "MDC": {
+      "planar_mm": 36.337,
+      "signal_vias": 0
+    },
+    "MDIO": {
+      "planar_mm": 23.379,
+      "signal_vias": 2
+    }
+  },
+  "length_definition": "Planar pad-centre track paths; excludes component internal paths and vertical via lengths.",
+  "return_vias": [
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_RXD1",
+      "position_mm": [
+        32.299999,
+        34.0
+      ],
+      "nearest_ground_mm": 0.806
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_RXD0",
+      "position_mm": [
+        35.6,
+        36.0
+      ],
+      "nearest_ground_mm": 0.825
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_CRS_DV",
+      "position_mm": [
+        37.6,
+        36.0
+      ],
+      "nearest_ground_mm": 1.217
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_MDIO",
+      "position_mm": [
+        37.5,
+        31.6
+      ],
+      "nearest_ground_mm": 1.676
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_MDIO",
+      "position_mm": [
+        40.4,
+        34.0
+      ],
+      "nearest_ground_mm": 1.204
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_REF_CLK",
+      "position_mm": [
+        41.0,
+        30.8
+      ],
+      "nearest_ground_mm": 0.8
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TX_EN",
+      "position_mm": [
+        42.0,
+        34.0
+      ],
+      "nearest_ground_mm": 1.204
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TX_EN",
+      "position_mm": [
+        39.3,
+        28.3
+      ],
+      "nearest_ground_mm": 1.598
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TXD0",
+      "position_mm": [
+        42.2,
+        32.9
+      ],
+      "nearest_ground_mm": 1.02
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TXD0",
+      "position_mm": [
+        39.8,
+        27.4
+      ],
+      "nearest_ground_mm": 1.059
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TXD1",
+      "position_mm": [
+        40.4,
+        32.799999
+      ],
+      "nearest_ground_mm": 0.854
+    },
+    {
+      "net": "/Ethernet PHY {slash} RMII isolation/PHY_TXD1",
+      "position_mm": [
+        38.8,
+        26.6
+      ],
+      "nearest_ground_mm": 0.806
+    },
+    {
+      "net": "/RMII_CRS_DV",
+      "position_mm": [
+        37.9,
+        35.1
+      ],
+      "nearest_ground_mm": 1.655
+    },
+    {
+      "net": "/RMII_CRS_DV",
+      "position_mm": [
+        38.3,
+        38.7
+      ],
+      "nearest_ground_mm": 0.8
+    },
+    {
+      "net": "/RMII_TX_EN",
+      "position_mm": [
+        37.2,
+        43.7
+      ],
+      "nearest_ground_mm": 0.802
+    },
+    {
+      "net": "/RMII_TX_EN",
+      "position_mm": [
+        43.5,
+        37.8
+      ],
+      "nearest_ground_mm": 0.8
+    },
+    {
+      "net": "/RMII_TXD0",
+      "position_mm": [
+        29.0,
+        47.3
+      ],
+      "nearest_ground_mm": 0.832
+    },
+    {
+      "net": "/RMII_TXD0",
+      "position_mm": [
+        46.1,
+        36.3
+      ],
+      "nearest_ground_mm": 1.3
+    },
+    {
+      "net": "/RMII_TXD1",
+      "position_mm": [
+        29.7,
+        48.2
+      ],
+      "nearest_ground_mm": 1.97
+    },
+    {
+      "net": "/RMII_TXD1",
+      "position_mm": [
+        43.5,
+        36.5
+      ],
+      "nearest_ground_mm": 1.36
+    }
+  ],
+  "ground_reference_samples": 7861,
+  "samples_near_via_antipads_exempted": 1694,
+  "reference_check": "Track centre and edges every <=0.1 mm, except within 0.65 mm of a via; adjacent inner GND layer.",
+  "status": "Geometry and connectivity only; worst-case timing and SI remain unqualified."
+}

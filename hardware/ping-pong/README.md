@@ -45,14 +45,16 @@ all 108 references pass that gate.
 The PDF is visually checked. These checks do not establish measured USB compliance,
 signal integrity, timing accuracy, thermal performance, or manufacturing readiness.
 The native `ping-pong.kicad_pcb` contains a partial layout: 72 x 125 mm, four layers,
-108 references, ground planes, local regulator wiring/thermal copper and clock routes. See [PCB placement](../../docs/pcb-placement.md)
+108 references, ground planes, local regulator wiring/thermal copper, clock and RMII routes. See [PCB placement](../../docs/pcb-placement.md)
 for previews, placement checks and routing constraints. `placement-drc.json` retains
-274 unconnected items and one documented J1 silkscreen/library warning.
+236 unconnected items and one documented J1 silkscreen/library warning.
 There are no schematic-parity issues or detected placement clearance collisions.
 Run `uv run python verify_placement.py` and `uv run python verify_routing.py`
 after regenerating `placement-drc.json` with KiCad's schematic-parity check.
 The routing check verifies the implemented clock connections, ground zones and
-via geometry; it does not qualify the incomplete board for manufacture.
+via geometry. `uv run python verify_rmii.py` measures RMII paths and checks
+ground references. Neither check qualifies the incomplete board for manufacture.
+See [RMII routing and inspection images](../../docs/rmii-routing.md).
 
 ## Symbols and footprint status
 

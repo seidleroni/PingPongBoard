@@ -17,7 +17,7 @@
 <rect x="3.455" y="24.205" width="3.05" height="1.59" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="4.98" y="25.45">D1</text>
 <rect x="41.995" y="22.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.75" y="24.2">R5</text>
 <rect x="34.275" y="22.175" width="3.625" height="4.15" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0875" y="24.7">U5</text>
-<rect x="41.495" y="29.745" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.25" y="31.7">R9</text>
+<rect x="34.495" y="31.794999" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="35.25" y="33.749999">R9</text>
 <rect x="10.225" y="39.675" width="7.55" height="5.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="14.0" y="42.95">SW4</text>
 <rect x="26.495" y="34.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="28.0" y="35.95">C14</text>
 <rect x="39.495" y="43.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.0" y="44.45">C3</text>
@@ -26,19 +26,18 @@
 <rect x="23.995" y="59.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="25.5" y="60.45">C5</text>
 <rect x="27.245" y="45.245" width="17.51" height="17.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="54.45">U1</text>
 <rect x="24.745" y="12.495" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="25.5" y="14.45">R20</text>
-<rect x="30.745" y="30.995" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="31.5" y="32.95">R10</text>
+<rect x="32.544999" y="31.794999" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="33.299999" y="33.749999">R10</text>
 <rect x="38.495" y="22.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="39.25" y="24.2">R4</text>
 <rect x="28.495" y="43.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="30.0" y="44.45">C4</text>
 <rect x="44.995" y="52.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="46.5" y="53.45">C11</text>
 <rect x="39.495" y="64.045" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.0" y="65.25">C6</text>
-<rect x="32.475" y="32.625" width="7.05" height="8.125" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="37.1375">U9</text>
+<rect x="38.125" y="31.475" width="8.125" height="7.05" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.1875" y="35.45">U9</text>
 <rect x="21.38" y="46.075" width="2.895" height="2.25" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="22.8275" y="47.650000000000006">D5</text>
 <rect x="44.995" y="54.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="46.5" y="55.45">C1</text>
 <rect x="53.93" y="45.525" width="7.795" height="6.95" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="57.8275" y="49.45">J3</text>
 <rect x="19.225" y="21.175" width="7.55" height="5.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="23.0" y="24.45">SW5</text>
 <rect x="30.655" y="116.03" width="10.69" height="9.47" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="121.215">J1</text>
-<rect x="39.745" y="29.745" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="40.5" y="31.7">R8</text>
-<rect x="31.245" y="26.495" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="32.0" y="28.45">R12</text>
+<rect x="36.445" y="31.794999" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="37.2" y="33.749999">R8</text>
 <rect x="22.455" y="28.205" width="3.05" height="1.59" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="23.979999999999997" y="29.45">D2</text>
 <rect x="26.475" y="-0.505" width="19.05" height="22.35" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="11.12">J2</text>
 <rect x="3.38" y="46.075" width="2.895" height="2.25" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="4.8275" y="47.650000000000006">D3</text>
@@ -47,13 +46,13 @@
 <rect x="44.995" y="50.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="46.5" y="51.45">C2</text>
 <rect x="32.495" y="22.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="33.25" y="24.2">R7</text>
 <rect x="27.995" y="28.495" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="29.5" y="29.7">R35</text>
-<rect x="30.745" y="34.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="31.5" y="36.2">R11</text>
+<rect x="38.745" y="28.995" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="40.25" y="30.2">R11</text>
 <rect x="30.745" y="22.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="31.5" y="24.2">R6</text>
 <rect x="45.745" y="12.495" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="46.5" y="14.45">R19</text>
 <rect x="12.38" y="46.075" width="2.895" height="2.25" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="13.8275" y="47.650000000000006">D4</text>
-<rect x="30.995" y="40.995" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="32.5" y="42.2">R48</text>
+<rect x="44.995" y="39.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="46.5" y="40.45">R48</text>
 <rect x="1.225" y="39.675" width="7.55" height="5.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="5.0" y="42.95">SW3</text>
-<rect x="37.995" y="40.995" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="39.5" y="42.2">C32</text>
+<rect x="39.795" y="39.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.300000000000004" y="40.45">C32</text>
 <rect x="53.5" y="43.5" width="9.0" height="11.0" fill="none" stroke="#7a4fbb" stroke-width=".25" stroke-dasharray="1,.6"/>
 <rect x="24.75" y="79.5" width="19.200000000000003" height="7.0" fill="none" stroke="#7a4fbb" stroke-width=".25" stroke-dasharray="1,.6"/>
 <rect x="19.93" y="69.5" width="29.0" height="7.0" fill="none" stroke="#7a4fbb" stroke-width=".25" stroke-dasharray="1,.6"/>
@@ -89,7 +88,7 @@
 <rect x="12.495" y="45.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="14.0" y="46.95">R22</text>
 <rect x="40.575" y="108.075" width="2.85" height="2.85" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.0" y="109.95">U6</text>
 <rect x="34.795" y="104.045" width="2.41" height="2.91" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="105.95">U7</text>
-<rect x="40.245" y="32.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.75" y="33.45">R14</text>
+<rect x="32.544999" y="34.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="33.299999" y="36.2">R14</text>
 <rect x="40.375" y="52.225" width="4.25" height="3.55" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.5" y="54.45">Y1</text>
 <rect x="43.295" y="55.995" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="44.800000000000004" y="57.2">C12</text>
 <rect x="34.495" y="51.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.0" y="52.45">C7</text>
@@ -100,16 +99,17 @@
 <rect x="3.495" y="24.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="5.0" y="25.45">R30</text>
 <rect x="27.025" y="101.175" width="4.295" height="3.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="29.1725" y="103.45">U3</text>
 <rect x="21.495" y="47.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="23.0" y="48.95">R28</text>
-<rect x="30.995" y="30.495" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="32.5" y="31.7">R32</text>
+<rect x="41.245" y="28.245" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.0" y="30.2">R32</text>
 <rect x="37.745" y="30.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="39.25" y="31.45">R16</text>
 <rect x="43.745" y="108.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="45.25" y="109.95">R36</text>
-<rect x="43.495" y="32.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="45.0" y="33.45">R15</text>
+<rect x="36.445" y="36.295" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="37.2" y="38.25000000000001">R15</text>
+<rect x="34.595" y="32.044999" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="36.1" y="33.249999">R12</text>
 <rect x="40.495" y="44.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.0" y="45.95">C10</text>
 <rect x="24.245" y="36.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="25.75" y="37.45">C31</text>
 <rect x="29.495" y="24.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="31.0" y="25.45">C22</text>
 <rect x="37.745" y="28.495" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="39.25" y="29.7">C20</text>
 <rect x="24.495" y="101.495" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="25.25" y="103.45">C24</text>
-<rect x="36.995" y="32.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="38.5" y="33.45">R13</text>
+<rect x="34.495" y="36.295" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="35.25" y="38.25000000000001">R13</text>
 <rect x="12.495" y="49.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="14.0" y="50.95">R27</text>
 <rect x="28.495" y="28.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="30.0" y="29.95">FB2</text>
 <rect x="27.495" y="99.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="29.0" y="100.45">C25</text>

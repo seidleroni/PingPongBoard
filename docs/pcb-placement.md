@@ -2,7 +2,7 @@
 
 `hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 partial layout with all
 108 schematic references. Ground planes, local regulator wiring and thermal
-copper, the PHY's 25 MHz oscillator signal and the MCU crystal circuit are routed.
+copper, the PHY's 25 MHz oscillator signal, the MCU crystal circuit and RMII are routed.
 See [routing status](routing-readiness.md) for outstanding work. It is not ready
 for fabrication or electrical testing.
 
@@ -37,7 +37,7 @@ the DNP UART/GPIO headers. Exact enclosure-qualified STEP models remain open.
 | USB J1 | Top, anchor (36, 121.325), 0 degrees; mouth at handle end |
 | Magjack J2 | Top, anchor (40.44, 17.28), 180 degrees; mouth at head edge |
 | MCU U1 | Top, anchor (36, 54), 180 degrees |
-| RMII switch U9 / PHY U2 | Top, anchors (36, 36.5) / (36, 29) |
+| RMII switch U9 / PHY U2 | Top, anchors (42, 35), 180 degrees / (36, 29), 0 degrees |
 | UART J4 | Top, pin 1 at (28, 83), 90 degrees; DNP |
 | GPIO J5 | Top, pin 1 at (23, 73), 90 degrees; DNP |
 | SWD J3 | Top, anchor (58, 49), 0 degrees |
@@ -58,7 +58,7 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 274
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 236
 unconnected items because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC

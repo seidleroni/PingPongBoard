@@ -50,8 +50,9 @@ thermal vias outside the exposed-pad paste area.
 For RMII, place source resistors close to the corresponding PHY pins, minimize
 clock and TX path lengths, avoid unnecessary stubs and serpentine matching, and
 use deliberate layer transitions with nearby ground returns where pin ordering
-requires crossings. The PHY/isolation-switch area still requires a placement and
-routing pass. USB and MDI pairs also remain unrouted.
+requires crossings. The [RMII layout](rmii-routing.md) places the isolation switch
+beside the PHY, with the receive resistors below their source pins. USB and MDI
+pairs remain unrouted.
 
 Nucleo has no equivalent of Ping Pong's U9 isolation switch in the RMII TX path.
 Its layout supports a practical prototype approach, but does not qualify U9's

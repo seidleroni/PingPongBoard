@@ -1,8 +1,9 @@
 # Critical routing readiness
 
 The PCB is partially routed for prototype development. Ground reference planes,
-local regulator wiring and thermal copper, the 25 MHz oscillator signal, and the
-MCU crystal circuit are implemented. USB, Ethernet MDI, RMII, full power distribution
+local regulator wiring and thermal copper, the 25 MHz oscillator signal, the
+MCU crystal circuit and [RMII routes](rmii-routing.md) are implemented.
+USB, Ethernet MDI, full power distribution
 and remaining signals are incomplete. The board is not ready for manufacture or
 the final autorouting pass.
 
@@ -60,7 +61,7 @@ its timing table states a 10-25 pF system-load range.
   architecture before release. Powered-off PHY isolation remains a requirement;
   removing U9 without addressing back-power is not an acceptable shortcut.
 
-The partial layout has no added copper-clearance violations. It retains 274
+The partial layout has no added copper-clearance violations. It retains 236
 unconnected items and the documented J1 footprint-graphics warning. This does not
 qualify signal integrity, crystal startup or thermal performance. Independent
 timing review or a suitable signal-integrity model is needed to close the RMII
