@@ -1,7 +1,7 @@
 # PCB manufacturing and routing constraints
 
-Manufacturer: **JLCPCB**. The current board is an unrouted 72 x 125 mm,
-four-layer placement. No fabrication order or manufacturing-ready output exists.
+Manufacturer: **JLCPCB**. The current board is a partially routed 72 x 125 mm,
+four-layer prototype layout. No fabrication order or manufacturing-ready output exists.
 
 ## Configured stackup and routing rules
 
@@ -15,7 +15,7 @@ explicitly with controlled impedance; a generic four-layer order is insufficient
 | 3313 prepreg | 0.0994 | Dk 4.1 |
 | In1.Cu | 0.0152 | Continuous GND reference |
 | FR-4 core | 1.265 | Dk 4.6 |
-| In2.Cu | 0.0152 | Power and GND regions; slow signals only |
+| In2.Cu | 0.0152 | GND reference; any future slow signals/power regions must preserve critical return paths |
 | 3313 prepreg | 0.0994 | Dk 4.1 |
 | B.Cu | 0.035 | Bottom signals and components |
 
@@ -74,7 +74,7 @@ control. An autorouter may handle remaining signals under the same rules.
 
 ## Manufacturing checks
 
-The following are project routing targets, not a claim that the unrouted board
+The following are project routing targets, not a claim that the partial layout
 has passed fabrication review:
 
 | Feature | Target / required action |
@@ -89,7 +89,7 @@ has passed fabrication review:
 | Solder mask | Green is the working preference; review dams around fine-pitch packages |
 | Silkscreen | At least 1.0 mm text height and 0.15 mm stroke; existing 0.8 mm labels need resizing/repositioning |
 | PHY exposed pad | Stock footprint includes 0.20 mm thermal holes; define filling/capping and stencil treatment before assembly |
-| Regulator exposed pad | Provide ground copper and qualified thermal vias; thermal target remains unproven |
+| Regulator exposed pad | Ground copper on both faces, internal ground planes and four 0.60/0.30 mm thermal vias outside the paste area; thermal performance and assembly processing remain unqualified |
 
 JLCPCB specifies 0.20 mm inner-layer via-hole-to-copper clearance and 0.30 mm for
 PTH pad holes. Its published silkscreen minimums are 1.0 mm height, 0.15 mm line
@@ -99,7 +99,8 @@ costs; solder-mask tenting is not equivalent to filled/capped via-in-pad process
 
 ## Release gates
 
-Critical routing requires the [RMII timing budget](routing-readiness.md) to be
+Prototype routing follows the [Nucleo reference approach](nucleo-layout-reference.md).
+Release requires the [RMII timing budget](routing-readiness.md) to be
 resolved. The nominal-period transmit setup budget leaves 1 ns for clock-path,
 additional transmit-path delays and uncertainty; the isolation switch's
 ideal-source delay does not establish system timing.

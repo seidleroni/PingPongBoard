@@ -1,0 +1,47 @@
+"""Check the partial power/ground and clock layout using uv + KiCad Python."""
+from pathlib import Path
+from collections import defaultdict
+import json
+import pcbnew as k
+
+base=Path(__file__).resolve().parent
+b=k.LoadBoard(str(base/'ping-pong.kicad_pcb'))
+drc=json.loads((base/'placement-drc.json').read_text())
+assert not drc['schematic_parity']
+assert len(drc['violations'])==1 and drc['violations'][0]['type']=='lib_footprint_mismatch'
+assert any('J1' in x['description'] for x in drc['violations'][0]['items'])
+assert not json.loads((base/'ping-pong.kicad_pro').read_text())['board']['design_settings']['drc_exclusions']
+clock={'HSE_IN','HSE_OUT','OSC25_OUT','PHY_CLK25'}
+allowed=clock|{'GND','VBUS','+3V3'}
+lengths=defaultdict(float);vias=defaultdict(int); thermal=set()
+for t in b.GetTracks():
+    name=t.GetNetname().rsplit('/',1)[-1]
+    assert name in allowed,(name,'Unexpected routed net in partial layout')
+    if t.Type()==k.PCB_VIA_T:
+        assert abs(k.ToMM(t.GetWidth(k.F_Cu))-.6)<1e-6
+        assert abs(k.ToMM(t.GetDrill())-.3)<1e-6
+        assert t.TopLayer()==k.F_Cu and t.BottomLayer()==k.B_Cu
+        vias[name]+=1
+        if name=='GND':thermal.add((round(k.ToMM(t.GetPosition().x),3),round(k.ToMM(t.GetPosition().y),3)))
+    else:
+        assert t.GetLayer() in [k.F_Cu,k.B_Cu]
+        lengths[name]+=k.ToMM(t.GetLength())
+        if name in clock:assert abs(k.ToMM(t.GetWidth())-.15)<1e-6
+assert set(lengths)==allowed
+assert vias=={'GND':8,'HSE_IN':1,'HSE_OUT':1},dict(vias)
+assert {(x,y) for x in [28.55,29.45] for y in [101.25,104.75]}<=thermal
+assert lengths['OSC25_OUT']+lengths['PHY_CLK25']<6.1
+for name in clock:
+    assert not any(name in i['description'] for u in drc['unconnected_items'] for i in u['items']),name
+zones=[z for z in b.Zones() if not z.GetIsRuleArea()]
+assert len(zones)==4 and {z.GetLayer() for z in zones}=={k.F_Cu,k.B_Cu,k.In1_Cu,k.In2_Cu}
+for z in zones:
+    assert z.GetNetname()=='/GND'
+    assert z.GetFilledPolysList(z.GetLayer()).OutlineCount()>0
+assert len(drc['unconnected_items'])==274,'Update current routing status after rerunning DRC'
+print(json.dumps({'status':'partial routing checks passed; board incomplete',
+    'planar_copper_lengths_mm':{n:round(v,3) for n,v in sorted(lengths.items())},
+    'vias':dict(vias),'filled_ground_zones':len(zones),
+    'unconnected_items':len(drc['unconnected_items']),
+    'limitations':['USB, MDI, RMII and full power distribution incomplete',
+                   'Timing, crystal startup, impedance and thermal performance unqualified']},indent=2))

@@ -269,7 +269,8 @@ VTref is sense-only. Verify cable orientation and access from the top.
   (28, 114) and (44, 114) mm from the upper-left outline bounding-box corner. Hole drill is 2.8 mm;
   reserve 5 mm screw-head clearance on both faces. UART J4 and GPIO J5 mount on
   top near the neck, with pin 1 to the left. SWD is on top to the right of the MCU.
-  The native PCB contains component placement and no routed copper.
+  The native PCB contains partial power/ground and clock routing. Full power
+  distribution, decoupling connections, USB, MDI and RMII remain incomplete.
   See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
   validation results and routing constraints. Exact cable housings, washers,
   case bosses and openings require mechanical qualification.

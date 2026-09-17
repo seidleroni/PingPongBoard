@@ -1,4 +1,4 @@
-"""Check the unrouted placement using uv and KiCad's Python environment."""
+"""Check the component placement using uv and KiCad's Python environment."""
 from pathlib import Path
 import json, math, xml.etree.ElementTree as ET
 import pcbnew as k
@@ -10,8 +10,8 @@ placement=json.loads((base/'placement.json').read_text())
 xml=ET.parse(base/'netlist.xml').getroot()
 fps={f.GetReference():f for f in board.GetFootprints()}
 assert len(fps)==108 and set(fps)=={c['ref'] for c in manifest['components']}
-assert board.GetCopperLayerCount()==4 and not list(board.GetTracks())
-assert all(z.GetIsRuleArea() for z in board.Zones()),'Unexpected copper zones'
+assert board.GetCopperLayerCount()==4
+assert sum(z.GetIsRuleArea() for z in board.Zones())==1, 'Magjack keepout missing or duplicated'
 assert abs(k.ToMM(board.GetDesignSettings().GetBoardThickness())-1.6)<1e-6
 expected={}
 for net in xml.find('nets'):
@@ -101,7 +101,7 @@ v=drc['violations'][0]
 assert v['type']=='lib_footprint_mismatch' and any('J1' in i['description'] for i in v['items']),v
 pro=json.loads((base/'ping-pong.kicad_pro').read_text())
 assert not pro['board']['design_settings']['drc_exclusions']
-print(json.dumps({'status':'placement checks passed; board unrouted','references':len(fps),
+print(json.dumps({'status':'placement checks passed; routing incomplete','references':len(fps),
     'minimum_screw_head_to_component_envelope_mm':round(minimum,3),
     'mcu_bypass_pad_distance_mm':distances,'unconnected_items':len(drc['unconnected_items']),
     'warnings':['J1 board-edge silkscreen differs from stock footprint']},indent=2))

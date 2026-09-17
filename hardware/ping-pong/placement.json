@@ -1,5 +1,5 @@
 {
-  "status": "placement only; no routed traces or filled planes",
+  "status": "partial power/ground and clock routing; USB, MDI, RMII and remaining signals incomplete",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,
@@ -451,7 +451,7 @@
     "R35": [
       29.5,
       29.25,
-      180,
+      0.0,
       "F"
     ],
     "C14": [

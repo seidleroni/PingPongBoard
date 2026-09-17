@@ -6,7 +6,7 @@ errors and warnings, without added exclusions. Exported connectivity passes the
 pin-level contract checks. The schematic PDF is visually checked.
 
 The [PCB placement](pcb-placement.md) contains all 108 references on a 72 x 125 mm
-four-layer board, with no routed traces. All references pass complete pin-to-pad checks.
+four-layer board, with partial power/ground and clock routing. All references pass complete pin-to-pad checks.
 Land-pattern evidence is in [footprint-review.md](footprint-review.md). Routing, measured USB
 behavior, timing and thermal performance remain unverified.
 

@@ -2,7 +2,7 @@
 <rect width="190" height="158" fill="#f8fafc"/>
 <style>text{font-family:Arial,sans-serif} .ref{font-size:1.3px;text-anchor:middle;fill:#172d3b}</style>
 <text x="10" y="7" font-size="4">PING PONG — 72 × 125 mm paddle placement</text>
-<text x="10" y="12" font-size="2.2">Unrouted • envelope drawing • DNP headers shown • underside coordinates viewed through top</text>
+<text x="10" y="12" font-size="2.2">Copper omitted • envelope drawing • DNP headers shown • underside coordinates viewed through top</text>
 <g transform="translate(10,23)"><text y="-3" font-size="3">Top</text><path d="M 24 0 L 48 0 C 62 0 72 13 72 31 C 72 52 65 66 56 74 C 49 80 48 82 48 88 L 48 121 C 48 124 46 125 44 125 L 28 125 C 26 125 24 124 24 121 L 24 88 C 24 82 23 80 16 74 C 7 66 0 52 0 31 C 0 13 10 0 24 0 Z" fill="#d8eee2" stroke="#1a5c44" stroke-width=".35"/>
 <circle cx="12" cy="17" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="12" cy="17" r="1.4" fill="white"/>
 <circle cx="60" cy="17" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="60" cy="17" r="1.4" fill="white"/>

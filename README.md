@@ -7,8 +7,9 @@ The [schematic PDF](hardware/ping-pong/ping-pong.pdf) contains the block diagram
 hierarchical circuit sheets. See the [project notes](hardware/ping-pong/README.md) for
 validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
-The [unrouted PCB](hardware/ping-pong/ping-pong.kicad_pcb) contains component placement.
-See [placement notes and previews](docs/pcb-placement.md) before routing.
+The [partially routed PCB](hardware/ping-pong/ping-pong.kicad_pcb) includes local power/ground
+and clock routing. See [routing status](docs/routing-readiness.md) and
+[placement notes and previews](docs/pcb-placement.md).
 
 ## Setup
 

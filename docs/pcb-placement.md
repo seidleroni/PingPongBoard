@@ -1,8 +1,10 @@
 # PCB placement
 
-`hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 placement-only board with all
-108 schematic references. It has no tracks, vias added for routing, or filled
-copper planes. It is not ready for fabrication or electrical testing.
+`hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 partial layout with all
+108 schematic references. Ground planes, local regulator wiring and thermal
+copper, the PHY's 25 MHz oscillator signal and the MCU crystal circuit are routed.
+See [routing status](routing-readiness.md) for outstanding work. It is not ready
+for fabrication or electrical testing.
 
 The paddle-shaped board is 72 x 125 mm overall, with a 24 mm-wide handle,
 1.6 mm thickness and four copper layers. Coordinates are millimetres from the
@@ -56,8 +58,8 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 304
-unconnected items because the board is unrouted. One warning is intentional:
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 274
+unconnected items because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC
 exclusions are added. This is not a clean final-board DRC result.

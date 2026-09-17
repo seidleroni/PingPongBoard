@@ -1,9 +1,15 @@
 # Critical routing readiness
 
-The PCB is unrouted. Critical routing is blocked on a verified RMII transmit
-timing budget for the STM32F407, LAN8742A REF_CLK Out mode and SN74CB3Q3245
-isolation switch. This is an unresolved timing analysis, not proof that the
-circuit cannot work.
+The PCB is partially routed for prototype development. Ground reference planes,
+local regulator wiring and thermal copper, the 25 MHz oscillator signal, and the
+MCU crystal circuit are implemented. USB, Ethernet MDI, RMII, full power distribution
+and remaining signals are incomplete. The board is not ready for manufacture or
+the final autorouting pass.
+
+The [Nucleo layout reference](nucleo-layout-reference.md) guides prototype routing.
+Worst-case RMII timing for the STM32F407, LAN8742A REF_CLK Out mode and SN74CB3Q3245
+remains an open qualification requirement. Prototype routing is permitted while
+this analysis is open; reference-board similarity alone does not establish timing.
 
 ## Transmit setup budget
 
@@ -43,7 +49,7 @@ its timing table states a 10-25 pF system-load range.
 [LAN8742A, pages 34 and 110](reference/lan8742a-datasheet.pdf)
 [STM32F407, pages 133-134](reference/stm32f407ve-datasheet.pdf)
 
-## Required evidence before critical routing
+## Required timing qualification before release
 
 - Bound clock and TX path delays with applicable driver/receiver/switch models,
   intended series resistors, loads and interconnect. Establish allowable lengths
@@ -51,10 +57,12 @@ its timing table states a 10-25 pF system-load range.
 - Check TX hold and PHY-to-MCU RXD/CRS_DV setup/hold separately. Matching all
   RMII lengths equally is not a substitute for those direction-specific budgets.
 - If timing cannot be established for this topology, review the clock/isolation
-  architecture before routing. Powered-off PHY isolation remains a requirement;
+  architecture before release. Powered-off PHY isolation remains a requirement;
   removing U9 without addressing back-power is not an acceptable shortcut.
 
-Power/ground planes, thermal copper/vias, USB, Ethernet MDI and RMII tracks are
-not implemented. The current placement and configured routing rules remain the
-starting point. Independent timing review or a suitable signal-integrity model
-is needed to resolve this gate.
+The partial layout has no added copper-clearance violations. It retains 274
+unconnected items and the documented J1 footprint-graphics warning. This does not
+qualify signal integrity, crystal startup or thermal performance. Independent
+timing review or a suitable signal-integrity model is needed to close the RMII
+release requirement; bench testing must also cover operating corners and PHY-off
+isolation.

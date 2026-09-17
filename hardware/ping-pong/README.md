@@ -44,11 +44,15 @@ all 108 references pass that gate.
 
 The PDF is visually checked. These checks do not establish measured USB compliance,
 signal integrity, timing accuracy, thermal performance, or manufacturing readiness.
-The native `ping-pong.kicad_pcb` contains placement only: 72 x 125 mm, four layers,
-108 references, no tracks or filled planes. See [PCB placement](../../docs/pcb-placement.md)
+The native `ping-pong.kicad_pcb` contains a partial layout: 72 x 125 mm, four layers,
+108 references, ground planes, local regulator wiring/thermal copper and clock routes. See [PCB placement](../../docs/pcb-placement.md)
 for previews, placement checks and routing constraints. `placement-drc.json` retains
-304 unrouted connections and one documented J1 silkscreen/library warning.
+274 unconnected items and one documented J1 silkscreen/library warning.
 There are no schematic-parity issues or detected placement clearance collisions.
+Run `uv run python verify_placement.py` and `uv run python verify_routing.py`
+after regenerating `placement-drc.json` with KiCad's schematic-parity check.
+The routing check verifies the implemented clock connections, ground zones and
+via geometry; it does not qualify the incomplete board for manufacture.
 
 ## Symbols and footprint status
 
@@ -73,14 +77,14 @@ constraints are in [footprint-review.md](../../docs/footprint-review.md).
 J3 has all ten contacts; pin 7 is NC. Its keyed housing requires a compatible
 unblocked cable. J4/J5 remain top-side DNP. Four holes use 2.8 mm NPTH with 5 mm
 screw-head envelopes on both faces. Coordinates are in `placement.json`. Case
-clearances, thermal vias, stencil settings and exact custom-part 3D models remain open.
+clearances, thermal-via qualification, stencil settings and exact custom-part 3D models remain open.
 
 The BOM CSV contains exact schematic values, references and footprint identifiers.
 Its workbook includes an engineering view and a JLCPCB view; supplier availability,
 passive selections and unpriced lines require procurement qualification.
 
 During layout, place bypass capacitors at their IC pins even when shown on another
-sheet, provide the regulator ground copper and thermal vias, preserve the magjack
+sheet, qualify the regulator ground copper and thermal vias, preserve the magjack
 cable-side isolation region, and apply USB/MDI differential-pair and RMII clock
 routing constraints. Prototype acceptance includes USB enumeration/current limits,
 suspend current, inrush, PHY-off back-power, clock/reset timing and regulator
