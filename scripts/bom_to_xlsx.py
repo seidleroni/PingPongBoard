@@ -1,7 +1,7 @@
 """Build an Excel BOM from a parts CSV.
 
 Usage:
-    uv run python scripts/bom_to_xlsx.py bom/parts-preliminary.csv bom/pinger-bom-preliminary.xlsx
+    uv run python scripts/bom_to_xlsx.py bom/parts-preliminary.csv bom/ping-pong-bom-preliminary.xlsx
 
 Sheet 'BOM'    : engineering BOM with cost formulas and summary.
 Sheet 'JLCPCB' : assembly upload format (Comment, Designator, Footprint, LCSC Part #).
@@ -27,7 +27,7 @@ dnp_fill = PatternFill("solid", fgColor="EEEEEE")
 verify_fill = PatternFill("solid", fgColor="FBF0DA")
 border = Border(bottom=Side(style="thin", color="D6DAE0"))
 
-ws["A1"] = "Pinger board - preliminary BOM"
+ws["A1"] = "Ping Pong board - preliminary BOM"
 ws["A1"].font = Font(bold=True, size=14)
 ws["A2"] = (
     f"Generated {datetime.date.today()}. References, values and footprints match the schematic; supplier selections and prices remain preliminary."

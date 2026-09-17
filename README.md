@@ -1,13 +1,13 @@
-# KiCadTest
+# Ping Pong
 
 USB-powered STM32 Ethernet ping tester.
 
-Open [hardware/pinger/pinger.kicad_pro](hardware/pinger/pinger.kicad_pro) in KiCad 10.
-The [schematic PDF](hardware/pinger/pinger.pdf) contains the block diagram and seven
+Open [hardware/pinger/ping-pong.kicad_pro](hardware/pinger/ping-pong.kicad_pro) in KiCad 10.
+The [schematic PDF](hardware/pinger/ping-pong.pdf) contains the block diagram and seven
 hierarchical circuit sheets. See the [project notes](hardware/pinger/README.md) for
 validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
-The [unrouted PCB](hardware/pinger/pinger.kicad_pcb) contains component placement.
+The [unrouted PCB](hardware/pinger/ping-pong.kicad_pcb) contains component placement.
 See [placement notes and previews](docs/pcb-placement.md) before routing.
 
 ## Setup

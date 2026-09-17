@@ -1,4 +1,4 @@
-(footprint "MountingHole_2.8mm_M2.5" (version 20241229) (generator "pinger_capture") (layer "F.Cu")
+(footprint "MountingHole_2.8mm_M2.5" (version 20241229) (generator "ping-pong_capture") (layer "F.Cu")
  (descr "M2.5 clearance hole, 2.8 mm NPTH, 5 mm screw-head envelope")
  (attr exclude_from_pos_files exclude_from_bom)
  (fp_circle (center 0 0) (end 2.5 0) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd"))

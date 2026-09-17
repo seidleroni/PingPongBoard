@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>C:\work\Sandbox\KiCadTest\hardware\pinger\pinger.kicad_sch</source>
-    <date>2026-09-16T15:42:06</date>
+    <source>C:\work\Sandbox\KiCadTest\hardware\pinger\ping-pong.kicad_sch</source>
+    <date>2026-09-17T07:33:11</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>Pinger - block diagram</title>
-        <company>Pinger</company>
+        <title>Ping Pong - block diagram</title>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
-        <source>pinger.kicad_sch</source>
+        <source>ping-pong.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -25,7 +25,7 @@
     <sheet number="2" name="/USB-C / source detection / USB data/" tstamps="/f59257fb-a737-5ff8-9349-02a7885b7bea/">
       <title_block>
         <title>USB-C / source detection / USB data</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>usb.kicad_sch</source>
@@ -43,7 +43,7 @@
     <sheet number="3" name="/Power rails / PHY switch / reset/" tstamps="/589f1670-321c-5881-a41b-c1cb294e8027/">
       <title_block>
         <title>Power rails / PHY switch / reset</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>power.kicad_sch</source>
@@ -61,7 +61,7 @@
     <sheet number="4" name="/STM32F407 / clocks / decoupling/" tstamps="/3e27a465-4b6e-580d-ba2d-7e0d28095323/">
       <title_block>
         <title>STM32F407 / clocks / decoupling</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>mcu.kicad_sch</source>
@@ -79,7 +79,7 @@
     <sheet number="5" name="/Ethernet PHY / RMII isolation/" tstamps="/092bf1ea-cdc5-5bde-aa03-982b6c02afb1/">
       <title_block>
         <title>Ethernet PHY / RMII isolation</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>ethernet.kicad_sch</source>
@@ -97,7 +97,7 @@
     <sheet number="6" name="/Magjack / termination / ESD/" tstamps="/2f5db5fc-3b47-525c-a483-640eae646f03/">
       <title_block>
         <title>Magjack / termination / ESD</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>magnetics.kicad_sch</source>
@@ -115,7 +115,7 @@
     <sheet number="7" name="/Buttons / RGB / status indicators/" tstamps="/7c460cc9-8913-5d9e-bdc4-29ffd0f1687b/">
       <title_block>
         <title>Buttons / RGB / status indicators</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>controls.kicad_sch</source>
@@ -133,7 +133,7 @@
     <sheet number="8" name="/Debug / UART / GPIO / mounting/" tstamps="/af3ad9b5-ffae-5d22-ba10-6bb01c0bc023/">
       <title_block>
         <title>Debug / UART / GPIO / mounting</title>
-        <company>Pinger</company>
+        <company>Ping Pong</company>
         <rev/>
         <date/>
         <source>headers.kicad_sch</source>

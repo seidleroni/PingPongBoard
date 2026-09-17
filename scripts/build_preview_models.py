@@ -47,7 +47,7 @@ def spans(s,token):
                 elif c==')':
                     depth-=1
                     if depth==0:yield start,i+1;break
-p=hw/'pinger.kicad_pcb';original=p.read_text();s=original
+p=hw/'ping-pong.kicad_pcb';original=p.read_text();s=original
 for a,b in reversed(list(spans(s,r'\(footprint "'))):
     block=s[a:b];ref=re.search(r'\(property "Reference" "([^"]+)"',block)[1]
     if ref not in mapping:continue

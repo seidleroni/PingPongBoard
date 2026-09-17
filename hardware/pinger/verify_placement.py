@@ -4,7 +4,7 @@ import json, math, xml.etree.ElementTree as ET
 import pcbnew as k
 
 base=Path(__file__).resolve().parent
-board=k.LoadBoard(str(base/'pinger.kicad_pcb'))
+board=k.LoadBoard(str(base/'ping-pong.kicad_pcb'))
 manifest=json.loads((base/'capture-manifest.json').read_text())
 placement=json.loads((base/'placement.json').read_text())
 xml=ET.parse(base/'netlist.xml').getroot()
@@ -68,7 +68,7 @@ assert not drc['schematic_parity']
 assert len(drc['violations'])==1,drc['violations']
 v=drc['violations'][0]
 assert v['type']=='lib_footprint_mismatch' and any('J1' in i['description'] for i in v['items']),v
-pro=json.loads((base/'pinger.kicad_pro').read_text())
+pro=json.loads((base/'ping-pong.kicad_pro').read_text())
 assert not pro['board']['design_settings']['drc_exclusions']
 print(json.dumps({'status':'placement checks passed; board unrouted','references':len(fps),
     'minimum_screw_head_to_component_envelope_mm':round(minimum,3),

@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import pcbnew
 base=Path(__file__).resolve().parents[1]
-path=base/'pinger.kicad_pcb';text=path.read_text()
+path=base/'ping-pong.kicad_pcb';text=path.read_text()
 embedded=set(re.findall(r'\(name "([^"]+)"',text.split('(embedded_files',1)[1]))
 board=pcbnew.LoadBoard(str(path));count=0
 for fp in board.GetFootprints():

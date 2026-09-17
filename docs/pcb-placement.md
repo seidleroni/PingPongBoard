@@ -1,6 +1,6 @@
 # PCB placement
 
-`hardware/pinger/pinger.kicad_pcb` is a KiCad 10 placement-only board with all
+`hardware/pinger/ping-pong.kicad_pcb` is a KiCad 10 placement-only board with all
 108 schematic references. It has no tracks, vias added for routing, or filled
 copper planes. It is not ready for fabrication or electrical testing.
 
@@ -48,7 +48,7 @@ exclusions are added. This is not a clean final-board DRC result.
 Run KiCad DRC with schematic parity and then the independent placement checks:
 
 ```text
-kicad-cli pcb drc --schematic-parity --format json -o placement-drc.json pinger.kicad_pcb
+kicad-cli pcb drc --schematic-parity --format json -o placement-drc.json ping-pong.kicad_pcb
 uv run python verify_placement.py
 ```
 

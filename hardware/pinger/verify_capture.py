@@ -72,7 +72,7 @@ for n, pin in [('UART_RX','4'), ('UART_TX','5')]:
     assert ('J4', pin) in expected[n]
 assert all(actual['J4', p].startswith('unconnected-') for p in ['2', '3', '6'])
 
-project = json.loads((base / 'pinger.kicad_pro').read_text())
+project = json.loads((base / 'ping-pong.kicad_pro').read_text())
 assert not project['erc']['erc_exclusions'], 'ERC exclusions are not permitted'
 report = json.loads((base / 'erc.json').read_text())
 violations = [v for sheet in report['sheets'] for v in sheet['violations']]

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinger Board Design Review</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ping Pong Board Design Review</title><style>
 :root{
   --bg:#F4F5F7; --surface:#FFFFFF; --ink:#1B1F24; --muted:#5C6570; --line:#D6DAE0;
   --accent:#B4622D; --accent-soft:#F6E9E0;
@@ -62,7 +62,7 @@ a{color:var(--accent)}
 @media (max-width:480px){ .ask-list li{grid-template-columns:22px 1fr} }
 </style>
 <div class="wrap"><header><span class="eyebrow">Current design</span>
-<h1>Pinger board: current design</h1><p class="sub">USB-powered STM32 Ethernet ping tester. KiCad 10 schematic, design specifications and prototype verification.</p></header>
+<h1>Ping Pong board: current design</h1><p class="sub">USB-powered STM32 Ethernet ping tester. KiCad 10 schematic, design specifications and prototype verification.</p></header>
 <section><h2>Electrical design</h2><div class="box"><ul>
 <li>PHY VDDCR is a separate 1.2 V regulator output.</li><li>PA9 is unconnected in this bus-powered design.</li>
 <li>25 MHz CMOS oscillator for the PHY; 8 MHz crystal for the MCU.</li>
@@ -80,4 +80,4 @@ a{color:var(--accent)}
 <li><a href="placement-study.svg">28 x 110 mm placement envelope - UART/GPIO on top</a> (not a routed PCB)</li>
 <li><a href="pre-capture-review.md">Capture readiness and verification</a></li>
 </ul></section><section><h2>Remaining implementation checks</h2><p>All 108 references have footprints. Validate mating hardware and the final assembly choices, route and check DRC, then measure USB current/inrush, power-off isolation, clock quality, Ethernet timing and regulator temperature. The current documents define those checks; they do not claim measured compliance.</p></section>
-<footer>Authoritative wiring: architecture.md and power-and-bringup.md. KiCad 10 schematic: <a href="../hardware/pinger/pinger.pdf">eight-page PDF</a> and <a href="../hardware/pinger/README.md">project instructions</a>. ERC and connectivity checks pass; PCB layout and physical validation remain.</footer></div></html>
+<footer>Authoritative wiring: architecture.md and power-and-bringup.md. KiCad 10 schematic: <a href="../hardware/pinger/ping-pong.pdf">eight-page PDF</a> and <a href="../hardware/pinger/README.md">project instructions</a>. ERC and connectivity checks pass; PCB layout and physical validation remain.</footer></div></html>
