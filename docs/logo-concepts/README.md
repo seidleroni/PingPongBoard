@@ -1,6 +1,6 @@
 # Ping Pong logo concepts
 
-These are raster concepts for review. No concept is selected or applied to the PCB. Production silkscreen requires simplified artwork and a check at the actual printed size. Black artwork represents the silkscreen ink; white represents the board background.
+Echo Rally is the selected logo concept. It is not yet applied to the PCB. The images are raster concept previews; production silkscreen requires simplified artwork and a check at the actual printed size. Black artwork represents the silkscreen ink; white represents the board background.
 
 | Concept | Meaning | Preview |
 | --- | --- | --- |
