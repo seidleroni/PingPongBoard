@@ -37,7 +37,7 @@ These dimensions belong to ST's stackup and do not establish impedance on Ping P
 
 Ping Pong uses its own four-layer JLCPCB stackup and calculated USB/MDI dimensions.
 In1.Cu is a ground reference plane. In2.Cu is also ground in the current partial
-layout, providing a return reference for bottom-side clock routes and future USB
+layout, providing a return reference for bottom-side clock routes and USB
 routing. Any subsequent power region or signal on In2.Cu must preserve the ground
 under critical bottom-side signals.
 
@@ -51,8 +51,7 @@ For RMII, place source resistors close to the corresponding PHY pins, minimize
 clock and TX path lengths, avoid unnecessary stubs and serpentine matching, and
 use deliberate layer transitions with nearby ground returns where pin ordering
 requires crossings. The [RMII layout](rmii-routing.md) places the isolation switch
-beside the PHY, with the receive resistors below their source pins. USB and MDI
-pairs remain unrouted.
+beside the PHY, with the receive resistors below their source pins. USB data pairs are routed; MDI pairs remain unrouted.
 
 Nucleo has no equivalent of Ping Pong's U9 isolation switch in the RMII TX path.
 Its layout supports a practical prototype approach, but does not qualify U9's

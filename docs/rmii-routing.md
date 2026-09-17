@@ -47,7 +47,7 @@ still applies, including U9 loading and clock-source uncertainty.
   All 7,861 non-exempt samples lie over ground copper. This geometric check is
   not an electromagnetic simulation.
 - KiCad reports no RMII opens, no added clearance or courtyard violations, and
-  no schematic-parity issues. The whole board retains 236 unconnected items
+  no schematic-parity issues. The whole board retains 224 unconnected items
   and the documented J1 footprint-graphics warning. No exclusions are used.
 
 [Top routing inspection](rmii-top.png) |
@@ -62,7 +62,7 @@ The machine-readable measurements are in
 Run `uv run python verify_rmii.py` from the hardware directory to check the
 current geometry. DRC and the placement/connectivity checks remain separate.
 
-USB, MDI pairs, full power distribution and remaining signals require routing
+MDI pairs, full power distribution and remaining signals require routing
 before a final autorouting pass or fabrication review. Setup/hold timing, signal
 integrity, PHY-off isolation and operation across operating corners remain
 unqualified.

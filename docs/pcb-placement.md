@@ -2,7 +2,7 @@
 
 `hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 partial layout with all
 108 schematic references. Ground planes, local regulator wiring and thermal
-copper, the PHY's 25 MHz oscillator signal, the MCU crystal circuit and RMII are routed.
+copper, the PHY's 25 MHz oscillator signal, the MCU crystal circuit, RMII and USB data paths are routed.
 See [routing status](routing-readiness.md) for outstanding work. It is not ready
 for fabrication or electrical testing.
 
@@ -41,6 +41,7 @@ the DNP UART/GPIO headers. Exact enclosure-qualified STEP models remain open.
 | UART J4 | Top, pin 1 at (28, 83), 90 degrees; DNP |
 | GPIO J5 | Top, pin 1 at (23, 73), 90 degrees; DNP |
 | SWD J3 | Top, anchor (58, 49), 0 degrees |
+| USB ESD U4 | Underside, anchor (36, 112.5), 90 degrees |
 | Regulator U3 | Underside, anchor (29, 103), 180 degrees |
 | Holes H1-H4 | (12, 17), (60, 17), (28, 114), (44, 114); 2.8 mm NPTH |
 
@@ -58,7 +59,7 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 236
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 224
 unconnected items because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC
@@ -90,8 +91,9 @@ that reference plane. Routing feasibility is not established by placement DRC.
 The magjack central cable-side region (x=33..39, y=0.3..13) contains an all-layer
 track/via/zone keepout; qualify its final extent against the connector drawing and
 cable-side pads. Ground the jack shield and pin 8 as specified in the schematic.
-U3 has a reserved copper area shown on the comments layer. Ground planes, thermal
-vias, regulator heat spreading and PHY thermal-pad processing are not implemented.
+U3 has a reserved copper area shown on the comments layer. Ground planes, regulator thermal
+vias and local heat-spreading copper are implemented; full power distribution
+and PHY thermal-pad processing remain incomplete.
 The <=75 C/W regulator thermal target requires layout and prototype qualification.
 
 Schematic checks, placement checks and footprint pad mapping do not establish

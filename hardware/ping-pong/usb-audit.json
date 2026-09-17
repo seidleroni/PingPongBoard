@@ -1,0 +1,83 @@
+{
+  "board_sha256": "5aeb4e219d70a1914b0fc5896ed6e1bf942a73acd95f0b28a914eb6545124092",
+  "paths": {
+    "A_P": {
+      "planar_mm": 17.332,
+      "signal_vias": 1
+    },
+    "A_N": {
+      "planar_mm": 17.302,
+      "signal_vias": 1
+    },
+    "B_P": {
+      "planar_mm": 17.332,
+      "signal_vias": 1
+    },
+    "B_N": {
+      "planar_mm": 17.302,
+      "signal_vias": 1
+    },
+    "MCU_P": {
+      "planar_mm": 63.954,
+      "signal_vias": 1
+    },
+    "MCU_N": {
+      "planar_mm": 64.024,
+      "signal_vias": 1
+    }
+  },
+  "pair_mismatch_mm": {
+    "A": 0.03,
+    "B": 0.03,
+    "MCU": 0.07,
+    "A_total": 0.04,
+    "B_total": 0.04
+  },
+  "length_definition": "Shortest planar pad-centre copper paths for each plug orientation; excludes component internal paths and vertical via lengths.",
+  "return_vias": [
+    {
+      "net": "/USB_N",
+      "position_mm": [
+        38.0,
+        104.85
+      ],
+      "nearest_ground_mm": 0.85
+    },
+    {
+      "net": "/USB_P",
+      "position_mm": [
+        38.0,
+        106.15
+      ],
+      "nearest_ground_mm": 0.95
+    },
+    {
+      "net": "/USB-C {slash} source detection {slash} USB data/USB_CONN_P",
+      "position_mm": [
+        35.75,
+        118.8
+      ],
+      "nearest_ground_mm": 1.03
+    },
+    {
+      "net": "/USB-C {slash} source detection {slash} USB data/USB_CONN_P",
+      "position_mm": [
+        36.75,
+        118.8
+      ],
+      "nearest_ground_mm": 1.03
+    },
+    {
+      "net": "/USB-C {slash} source detection {slash} USB data/USB_CONN_N",
+      "position_mm": [
+        35.75,
+        115.9
+      ],
+      "nearest_ground_mm": 1.422
+    }
+  ],
+  "ground_reference_samples": 4966,
+  "samples_near_via_antipads_exempted": 311,
+  "reference_check": "Track centre and edges every <=0.1 mm, except within 0.65 mm of a via; adjacent inner GND layer.",
+  "status": "Geometry and connectivity only; impedance and USB signal integrity remain unqualified."
+}

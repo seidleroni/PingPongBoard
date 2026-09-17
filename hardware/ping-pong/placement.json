@@ -1,5 +1,5 @@
 {
-  "status": "partial power/ground, clock and RMII routing; USB, MDI and remaining connections incomplete",
+  "status": "partial power/ground, clock, RMII and USB data routing; MDI and remaining connections incomplete",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,
@@ -156,8 +156,8 @@
     ],
     "U4": [
       36,
-      109.5,
-      180,
+      112.5,
+      90,
       "B"
     ],
     "U7": [

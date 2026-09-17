@@ -61,7 +61,8 @@ hole-to-other-net copper spacing of 0.30 mm and component hole separation of
 0.45 mm. Keep the rules file with the project. The differential corridor rule
 holds unrelated same-layer copper pours 0.50 mm away. Keep other traces similarly
 clear where possible; pad fanouts, coupling interruptions and reference-plane
-continuity require manual review. [RMII routing](rmii-routing.md) records prototype
+continuity require manual review. [USB routing](usb-routing.md) records USB geometry and connector via tenting.
+[RMII routing](rmii-routing.md) records prototype
 geometry targets and measured paths; electrical timing qualification remains open.
 
 USB pair names are `USB_P` / `USB_N` at the MCU and `USB_CONN_P` / `USB_CONN_N`
