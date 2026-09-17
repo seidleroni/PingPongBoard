@@ -8,7 +8,7 @@ hierarchical circuit sheets. See the [project notes](hardware/ping-pong/README.m
 validation and footprint status, and [requirements](docs/requirements.md) for the design.
 
 The [partially routed PCB](hardware/ping-pong/ping-pong.kicad_pcb) includes local power/ground
-and clock/RMII/USB data routing. See [routing status](docs/routing-readiness.md) and
+and clock/RMII/USB data/Ethernet MDI routing. See [routing status](docs/routing-readiness.md) and
 [placement notes and previews](docs/pcb-placement.md).
 
 ## Setup

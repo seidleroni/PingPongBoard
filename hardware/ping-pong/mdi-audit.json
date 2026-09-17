@@ -1,0 +1,91 @@
+{
+  "board_sha256": "06999b981ffbeb4a4e56cc508ca90e4f93adff6e2baaa6713e13925b45fa9122",
+  "paths": {
+    "RX_P": {
+      "planar_mm": 14.599,
+      "signal_vias": 2
+    },
+    "RX_N": {
+      "planar_mm": 14.578,
+      "signal_vias": 2
+    },
+    "TX_P": {
+      "planar_mm": 14.006,
+      "signal_vias": 1
+    },
+    "TX_N": {
+      "planar_mm": 13.973,
+      "signal_vias": 1
+    }
+  },
+  "pair_mismatch_mm": {
+    "RX": 0.021,
+    "TX": 0.033
+  },
+  "phy_to_branch_pad_mm": {
+    "RX_P_ESD": 4.711,
+    "RX_P_termination": 3.571,
+    "RX_N_ESD": 6.218,
+    "RX_N_termination": 2.65,
+    "TX_P_ESD": 6.439,
+    "TX_P_termination": 2.772,
+    "TX_N_ESD": 8.375,
+    "TX_N_termination": 5.253
+  },
+  "return_vias": [
+    {
+      "net": "/MDI_TX_N",
+      "position_mm": [
+        40.5,
+        25.4
+      ],
+      "nearest_ground_mm": 0.85
+    },
+    {
+      "net": "/MDI_TX_P",
+      "position_mm": [
+        37.0,
+        25.4
+      ],
+      "nearest_ground_mm": 0.985
+    },
+    {
+      "net": "/MDI_RX_N",
+      "position_mm": [
+        34.4,
+        20.95
+      ],
+      "nearest_ground_mm": 1.61
+    },
+    {
+      "net": "/MDI_RX_N",
+      "position_mm": [
+        35.25,
+        25.4
+      ],
+      "nearest_ground_mm": 0.856
+    },
+    {
+      "net": "/MDI_RX_P",
+      "position_mm": [
+        33.5,
+        25.4
+      ],
+      "nearest_ground_mm": 0.906
+    },
+    {
+      "net": "/MDI_RX_P",
+      "position_mm": [
+        34.4,
+        23.75
+      ],
+      "nearest_ground_mm": 1.55
+    }
+  ],
+  "ground_reference_samples": 1382,
+  "samples_near_via_antipads_exempted": 494,
+  "samples_near_same_net_pth_antipads_exempted": 146,
+  "reference_check": "Track centres and edges sampled every <=0.1 mm against adjacent inner GND; excludes <=0.65 mm around vias and <=1.1 mm around same-net PTH connector pads.",
+  "length_definition": "Shortest planar pad-centre copper paths; excludes vertical via lengths, pad spreading and component internal paths.",
+  "status": "Prototype geometry and connectivity verified; package/connector/via fanouts are locally uncoupled. Impedance and Ethernet signal integrity remain unqualified."
+}

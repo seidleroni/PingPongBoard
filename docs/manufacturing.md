@@ -62,6 +62,7 @@ hole-to-other-net copper spacing of 0.30 mm and component hole separation of
 holds unrelated same-layer copper pours 0.50 mm away. Keep other traces similarly
 clear where possible; pad fanouts, coupling interruptions and reference-plane
 continuity require manual review. [USB routing](usb-routing.md) records USB geometry and connector via tenting.
+[Ethernet MDI routing](mdi-routing.md) records pair lengths, fanouts and capacitor placement.
 [RMII routing](rmii-routing.md) records prototype
 geometry targets and measured paths; electrical timing qualification remains open.
 
