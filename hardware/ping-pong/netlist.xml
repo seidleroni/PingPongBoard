@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>C:\work\Sandbox\KiCadTest\hardware\pinger\ping-pong.kicad_sch</source>
-    <date>2026-09-17T07:33:11</date>
+    <source>C:\work\Sandbox\KiCadTest\hardware\ping-pong\ping-pong.kicad_sch</source>
+    <date>2026-09-17T07:43:41</date>
     <tool>Eeschema 10.0.6</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -3767,7 +3767,7 @@
   </libparts>
   <libraries>
     <library logical="Pinger">
-      <uri>${KIPRJMOD}/Pinger.kicad_sym</uri>
+      <uri>${KIPRJMOD}/PingPong.kicad_sym</uri>
     </library>
   </libraries>
   <nets>

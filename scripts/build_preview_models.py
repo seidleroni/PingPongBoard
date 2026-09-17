@@ -1,7 +1,7 @@
 """Build simplified VRML placement models, in KiCad's 0.1-inch VRML units."""
 from pathlib import Path
 import re,json,math
-root=Path(__file__).resolve().parents[1];hw=root/'hardware/pinger'
+root=Path(__file__).resolve().parents[1];hw=root/'hardware/ping-pong'
 out=hw/'3dmodels';out.mkdir(exist_ok=True)
 grey=(.65,.67,.7);black=(.08,.09,.10);gold=(.8,.6,.16)
 def vec(p):return ' '.join(f'{v/2.54:.6f}' for v in p)

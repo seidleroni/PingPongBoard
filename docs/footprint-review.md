@@ -1,7 +1,7 @@
 # Footprints and assembly constraints
 
 All 108 physical references, including DNP headers and four mounting holes, have
-KiCad footprints. `hardware/pinger/verify_capture.py --require-footprints` compares
+KiCad footprints. `hardware/ping-pong/verify_capture.py --require-footprints` compares
 every symbol pin, including NC pins, with the complete footprint pad-number set.
 The BOM CSV includes the exact footprint identifier for each group.
 

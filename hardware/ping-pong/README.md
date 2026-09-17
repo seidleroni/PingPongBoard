@@ -52,7 +52,7 @@ There are no schematic-parity issues or detected placement clearance collisions.
 
 ## Symbols and footprint status
 
-`Pinger.kicad_sym` and `sym-lib-table` keep all symbols local to the project.
+`PingPong.kicad_sym` and `sym-lib-table` keep all symbols local to the project.
 Standard symbol graphics and pin definitions derive from the installed KiCad 10
 libraries. Project-specific definitions cover the AP7361C DFN regulator,
 SN74CB3Q3245 bus switch and HR911105A magjack. The TUSB320LAI symbol describes GPIO

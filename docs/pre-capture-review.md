@@ -1,6 +1,6 @@
 # Capture readiness
 
-The KiCad 10 schematic is in [hardware/pinger](../hardware/pinger/README.md), with
+The KiCad 10 schematic is in [hardware/ping-pong](../hardware/ping-pong/README.md), with
 an eight-page hierarchy and a block diagram on page 1. KiCad ERC reports zero
 errors and warnings, without added exclusions. Exported connectivity passes the
 pin-level contract checks. The schematic PDF is visually checked.

@@ -63,6 +63,6 @@ The present placement DRC does not cover those release gates.
 Assembly service, panel tooling, exact supplier components, quantities and the
 final quotation remain unspecified. The design includes components on both faces
 and a through-hole magjack. Case clearance remains subject to the model limitations
-in [3D model notes](../hardware/pinger/3dmodels/README.md).
+in [3D model notes](../hardware/ping-pong/3dmodels/README.md).
 
 Manufacturer specifications checked 2026-09-16.

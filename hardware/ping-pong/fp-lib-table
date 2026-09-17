@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Pinger") (type "KiCad") (uri "${KIPRJMOD}/PingPong.pretty") (options "") (descr "Project footprints")))

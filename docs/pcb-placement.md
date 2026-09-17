@@ -1,18 +1,18 @@
 # PCB placement
 
-`hardware/pinger/ping-pong.kicad_pcb` is a KiCad 10 placement-only board with all
+`hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 placement-only board with all
 108 schematic references. It has no tracks, vias added for routing, or filled
 copper planes. It is not ready for fabrication or electrical testing.
 
 The board is 28 x 110 mm, 1.6 mm thick, with four copper layers. Coordinates
 are in millimetres from the USB-end left corner, looking at the top face.
-`hardware/pinger/placement.json` records each footprint's anchor, rotation and face.
+`hardware/ping-pong/placement.json` records each footprint's anchor, rotation and face.
 Footprint anchors are not necessarily body centres.
 
 [Top and underside placement drawing](placement-study.svg)
 
 For 3D inspection, open the PCB and press Alt+3. All component references have
-model assignments. The [3D model notes](../hardware/pinger/3dmodels/README.md)
+model assignments. The [3D model notes](../hardware/ping-pong/3dmodels/README.md)
 identify simplified previews and their limits. Press D in the viewer to show
 the DNP UART/GPIO headers. Exact enclosure-qualified STEP models remain open.
 

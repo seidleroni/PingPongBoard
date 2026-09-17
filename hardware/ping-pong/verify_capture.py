@@ -106,7 +106,7 @@ for c in components:
         missing.append(c['ref'])
         continue
     library, name = footprint.split(':', 1)
-    folder = base / 'Pinger.pretty' if library == 'Pinger' else args.footprint_root / (library + '.pretty')
+    folder = base / 'PingPong.pretty' if library == 'Pinger' else args.footprint_root / (library + '.pretty')
     path = folder / (name + '.kicad_mod')
     assert path.is_file(), ('footprint not found; set --footprint-root', path)
     pads = set(re.findall(r'\(pad\s+"([^"\n]+)"', path.read_text(encoding='utf-8')))

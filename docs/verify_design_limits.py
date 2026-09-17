@@ -7,7 +7,7 @@ from pathlib import Path
 import json
 
 root = Path(__file__).resolve().parents[1]
-capture = json.loads((root / 'hardware/pinger/capture-manifest.json').read_text())
+capture = json.loads((root / 'hardware/ping-pong/capture-manifest.json').read_text())
 parts = {c['ref']: c for c in capture['components']}
 assert parts['U1']['pins']['86'] == 'PHY_RESET_N'
 assert parts['U1']['pins']['88'] == 'BC_CHARGER'
@@ -68,7 +68,7 @@ for load_ma, vin, vout in [(240, 5, 3.3), (300, 5, 3.3), (450, 5, 3.3), (450, 5.
 assert thermal[-1]['junction_c_at_40c_and_75c_per_w'] < 125
 
 # Bare-board mechanical envelope screen, not a manufacturer footprint review.
-# Mechanical validation uses the actual PCB in hardware/pinger/verify_placement.py.
+# Mechanical validation uses the actual PCB in hardware/ping-pong/verify_placement.py.
 
 print(json.dumps({
     'status': 'DESIGN ALLOCATIONS; prototype and routed-layout qualification remains open',
