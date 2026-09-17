@@ -1,6 +1,6 @@
 # PCB manufacturing and routing constraints
 
-Manufacturer: **JLCPCB**. The current board is an unrouted 28 x 110 mm,
+Manufacturer: **JLCPCB**. The current board is an unrouted 72 x 125 mm,
 four-layer placement. No fabrication order or manufacturing-ready output exists.
 
 ## Routing target

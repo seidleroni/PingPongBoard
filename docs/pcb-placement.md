@@ -4,12 +4,21 @@
 108 schematic references. It has no tracks, vias added for routing, or filled
 copper planes. It is not ready for fabrication or electrical testing.
 
-The board is 28 x 110 mm, 1.6 mm thick, with four copper layers. Coordinates
-are in millimetres from the USB-end left corner, looking at the top face.
-`hardware/ping-pong/placement.json` records each footprint's anchor, rotation and face.
+The paddle-shaped board is 72 x 125 mm overall, with a 24 mm-wide handle,
+1.6 mm thickness and four copper layers. Coordinates are millimetres from the
+upper-left corner of the outline bounding box, looking at the top face; the
+Ethernet edge is y=0 and the USB end is y=125. Edge.Cuts contains a closed outline
+of straight lines and cubic curves. `hardware/ping-pong/placement.json` records
+the outline, footprint anchors, rotations, faces and mechanical reservations.
 Footprint anchors are not necessarily body centres.
 
-[Top and underside placement drawing](placement-study.svg)
+[Top and underside placement drawing](placement-study.svg) |
+[Top 3D preview](paddle-top.png) | [Angled 3D preview](paddle-3d.png) |
+[Underside 3D preview](paddle-bottom.png)
+
+The top silkscreen carries the Echo Rally mark: two paddles, a round ball and
+outgoing/return arrows. The native single-colour drawing uses at least 0.3 mm
+strokes. Check final silkscreen reproduction at fabrication release.
 
 For 3D inspection, open the PCB and press Alt+3. All component references have
 model assignments. The [3D model notes](../hardware/ping-pong/3dmodels/README.md)
@@ -18,25 +27,28 @@ the DNP UART/GPIO headers. Exact enclosure-qualified STEP models remain open.
 
 | Item | Placement / access |
 |---|---|
-| USB J1 | Top, centred at x=14; mouth at USB edge |
-| Magjack J2 | Top, centred at x=14; mouth at opposite edge |
-| MCU U1 | Top, anchor (14, 36) |
-| RMII switch U9 / PHY U2 | Top, anchors (14, 73.5) / (14, 81) |
-| UART J4 | Top, pin 1 at (23, 54); DNP |
-| GPIO J5 | Top, pin 1 at (5, 51); DNP |
-| SWD J3 | Top, anchor (14, 55); pin 1 toward USB |
-| Regulator U3 | Underside, anchor (21, 17) |
-| Holes H1-H4 | (3, 3), (25, 3), (3, 85), (25, 85); 2.8 mm NPTH |
+| USB J1 | Top, anchor (36, 121.325), 0 degrees; mouth at handle end |
+| Magjack J2 | Top, anchor (40.44, 17.28), 180 degrees; mouth at head edge |
+| MCU U1 | Top, anchor (36, 54), 180 degrees |
+| RMII switch U9 / PHY U2 | Top, anchors (36, 36.5) / (36, 29) |
+| UART J4 | Top, pin 1 at (28, 83), 90 degrees; DNP |
+| GPIO J5 | Top, pin 1 at (23, 73), 90 degrees; DNP |
+| SWD J3 | Top, anchor (58, 49), 0 degrees |
+| Regulator U3 | Underside, anchor (29, 103), 180 degrees |
+| Holes H1-H4 | (12, 17), (60, 17), (28, 114), (44, 114); 2.8 mm NPTH |
 
-UART and GPIO pin 1 face the USB end. Their provisional mating envelopes are
-x=19.5..26.5, y=50.75..69.95 for UART and x=1.5..8.5, y=47.93..76.93 for GPIO.
-SWD reserves x=9.5..18.5, y=49.5..60.5 (9 x 11 mm) between the headers.
-The SWD envelope has 1 mm lateral clearance to each adjacent mating envelope.
-These provisional envelopes appear on the drawing layer; cable strain relief and
-bend space require checking against the selected debug cable. Both faces reserve a 5 mm diameter
-screw-head envelope. Exact cable housings, washers, case bosses, button travel,
-through-hole pin tails and connector openings still need enclosure verification.
-J3 requires a compatible unblocked ten-contact cable; pin 7 is electrically NC.
+UART and GPIO pin 1 are at the left end of each header. Their provisional mating
+envelopes are x=24.75..43.95, y=79.5..86.5 for UART and
+x=19.93..48.93, y=69.5..76.5 for GPIO. SWD reserves
+x=53.5..62.5, y=43.5..54.5. These top-side envelopes stay within the outline and
+clear other component envelopes. The headers lie above the handle's power circuitry;
+route USB with a continuous reference plane through this region.
+
+Both faces reserve a 5 mm diameter screw-head envelope. The minimum checked
+screw-head-to-component-envelope clearance is 0.628 mm. Exact cable housings,
+cable bends, washers, case bosses, button travel, through-hole pin tails and
+connector openings still need enclosure verification. J3 requires a compatible
+unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
 silkscreen-to-pad collisions or schematic-parity issues. The report retains 304
@@ -53,7 +65,7 @@ uv run python verify_placement.py
 ```
 
 The verifier checks reference/value/footprint agreement, pad connectivity against
-the exported schematic, actual coordinates and faces, screw envelopes, mating
+the exported schematic, actual coordinates and faces, outline continuity, component containment, screw envelopes, mating
 envelopes, and MCU bypass proximity. It runs with KiCad's Python environment as
 described in the repository README. Stored reports must be regenerated after edits.
 
@@ -68,7 +80,7 @@ MDI at 100 ohm differential. Review clock/return paths, RMII timing and pair
 geometry before and after using an autorouter. The header corridor must preserve
 that reference plane. Routing feasibility is not established by placement DRC.
 
-The magjack central cable-side region (x=11..17, y=97..109.7) contains an all-layer
+The magjack central cable-side region (x=33..39, y=0.3..13) contains an all-layer
 track/via/zone keepout; qualify its final extent against the connector drawing and
 cable-side pads. Ground the jack shield and pin 8 as specified in the schematic.
 U3 has a reserved copper area shown on the comments layer. Ground planes, thermal

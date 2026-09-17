@@ -5,7 +5,7 @@ an eight-page hierarchy and a block diagram on page 1. KiCad ERC reports zero
 errors and warnings, without added exclusions. Exported connectivity passes the
 pin-level contract checks. The schematic PDF is visually checked.
 
-The [PCB placement](pcb-placement.md) contains all 108 references on a 28 x 110 mm
+The [PCB placement](pcb-placement.md) contains all 108 references on a 72 x 125 mm
 four-layer board, with no routed traces. All references pass complete pin-to-pad checks.
 Land-pattern evidence is in [footprint-review.md](footprint-review.md). Routing, measured USB
 behavior, timing and thermal performance remain unverified.
@@ -17,7 +17,7 @@ behavior, timing and thermal performance remain unverified.
 - [Power and bring-up](power-and-bringup.md): exact power, USB detection, isolation,
   reset, header wiring, thermal limits, and startup policy.
 - [Firmware contract](firmware-contract.md): network behavior, memory limits, and timing acceptance.
-- [Placement study](placement-study.svg): 28 x 110 mm envelope, top-side UART/GPIO,
+- [Placement study](placement-study.svg): 72 x 125 mm envelope, top-side UART/GPIO,
   top-side SWD, and mounting clearances. This is not a routed layout.
 - [Selected parts](parts-research.md) and [manufacturer references](reference/README.md):
   component selection and supporting specifications.

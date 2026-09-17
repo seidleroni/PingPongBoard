@@ -75,7 +75,7 @@ its own USB descriptor; it never enables the PHY.
 
 The AP7361C DFN requires an effective board thermal resistance target of
 **75 C/W or better**, with local ambient no higher than 40 C. This is a layout
-target, not a property established for a 28 x 110 mm board.
+target, not a property established for a 72 x 125 mm board.
 
 | Operating point | Estimated regulator loss | Junction estimate at 40 C ambient and 75 C/W |
 |---|---:|---:|
@@ -265,10 +265,10 @@ VTref is sense-only. Verify cable orientation and access from the top.
 ## Capture/layout and prototype checks
 
 - Four-layer PCB: signals/components, uninterrupted GND, power/slow signals, signals/components.
-  Placement is 28 x 110 mm with four M2.5 holes at (3, 3), (25, 3),
-  (3, 85) and (25, 85) mm from the USB-end left corner. Hole drill is 2.8 mm;
+  The paddle placement is 72 x 125 mm with four M2.5 holes at (12, 17), (60, 17),
+  (28, 114) and (44, 114) mm from the upper-left outline bounding-box corner. Hole drill is 2.8 mm;
   reserve 5 mm screw-head clearance on both faces. UART J4 and GPIO J5 mount on
-  top between MCU and Ethernet, with pin 1 toward USB. SWD is on top between the headers.
+  top near the neck, with pin 1 to the left. SWD is on top to the right of the MCU.
   The native PCB contains component placement and no routed copper.
   See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
   validation results and routing constraints. Exact cable housings, washers,

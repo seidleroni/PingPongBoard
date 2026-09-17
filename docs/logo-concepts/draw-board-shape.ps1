@@ -1,0 +1,66 @@
+Add-Type -AssemblyName System.Drawing
+$bmp = New-Object System.Drawing.Bitmap 1000,1000
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.SmoothingMode = 'AntiAlias'
+$g.Clear([System.Drawing.Color]::FromArgb(247,249,248))
+$ink = [System.Drawing.Brushes]::DarkSlateGray
+$font = New-Object System.Drawing.Font 'Arial',15
+$title = New-Object System.Drawing.Font 'Arial',25,([System.Drawing.FontStyle]::Bold)
+$small = New-Object System.Drawing.Font 'Arial',12
+$white = [System.Drawing.Brushes]::White
+$g.DrawString('PING PONG / paddle outline',$title,$ink,45,28)
+$g.DrawString('Proposed dimensions - top view - placement not validated',$small,$ink,47,76)
+# Board coordinates in mm; 72 mm wide, 125 mm long.
+$g.TranslateTransform(245,150)
+$g.ScaleTransform(5.5,5.5)
+$p = New-Object System.Drawing.Drawing2D.GraphicsPath
+$p.StartFigure()
+$p.AddLine(24,0,48,0)
+$p.AddBezier(48,0,62,0,72,13,72,31)
+$p.AddBezier(72,31,72,52,65,66,56,74)
+$p.AddBezier(56,74,49,80,48,82,48,88)
+$p.AddLine(48,88,48,121)
+$p.AddBezier(48,121,48,124,46,125,44,125)
+$p.AddLine(44,125,28,125)
+$p.AddBezier(28,125,26,125,24,124,24,121)
+$p.AddLine(24,121,24,88)
+$p.AddBezier(24,88,24,82,23,80,16,74)
+$p.AddBezier(16,74,7,66,0,52,0,31)
+$p.AddBezier(0,31,0,13,10,0,24,0)
+$p.CloseFigure()
+$boardBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(26,92,68))
+$edge = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(13,53,40)),0.6
+$g.FillPath($boardBrush,$p)
+$g.DrawPath($edge,$p)
+# Illustrative connector silhouettes, not footprint geometry.
+$jack = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(182,192,193))
+$g.FillRectangle($jack,28,-2,16,20)
+$g.FillRectangle([System.Drawing.Brushes]::DimGray,30,-1,12,4)
+$g.FillRectangle($jack,31,120,10,6)
+$g.FillRectangle([System.Drawing.Brushes]::DimGray,32,123,8,2)
+$g.ResetTransform()
+$g.DrawString('Ethernet',$font,$ink,690,151)
+$g.DrawLine([System.Drawing.Pens]::DarkSlateGray,493,182,676,167)
+$g.DrawString('USB-C',$font,$ink,640,816)
+$g.DrawLine([System.Drawing.Pens]::DarkSlateGray,474,833,625,833)
+$g.DrawString('Electronics + LEDs',$font,$white,348,341)
+$g.DrawString('Echo Rally logo',$font,$white,369,388)
+$g.DrawString('UART / GPIO / SWD',$font,$white,342,463)
+$g.DrawString('accessible from top',$small,$white,365,491)
+$dim = New-Object System.Drawing.Pen ([System.Drawing.Color]::DarkSlateGray),1.4
+$g.DrawLine($dim,245,120,641,120)
+$g.DrawLine($dim,245,113,245,127)
+$g.DrawLine($dim,641,113,641,127)
+$g.DrawString('72 mm',$font,$ink,406,92)
+$g.DrawLine($dim,184,150,184,838)
+$g.DrawLine($dim,177,150,191,150)
+$g.DrawLine($dim,177,838,191,838)
+$g.DrawString('125 mm',$font,$ink,76,486)
+$g.DrawLine($dim,377,871,509,871)
+$g.DrawLine($dim,377,864,377,878)
+$g.DrawLine($dim,509,864,509,878)
+$g.DrawString('24 mm handle',$font,$ink,370,885)
+$g.DrawString('Board outline dimensions exclude connector overhang.',$small,$ink,45,952)
+$bmp.Save((Join-Path $PSScriptRoot 'paddle-board-shape.png'),[System.Drawing.Imaging.ImageFormat]::Png)
+$g.Dispose()
+$bmp.Dispose()

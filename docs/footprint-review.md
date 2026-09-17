@@ -26,7 +26,7 @@ specifies packaging**. This exact part has neither a -007 contact omission nor
 -A alignment posts. Pin 7 is electrically NC but physically present. The mating
 debug cable must have an unblocked pin-7 cavity and compatible housing. Confirm
 that cable before ordering; a blocked Cortex Debug cable cannot simply be forced on.
-Place J3 on top at zero rotation, with the odd-numbered row on the left and pin 1 toward USB; do not mirror pad numbers.
+Place J3 on top at zero rotation, with the odd-numbered row on the left and pin 1 toward Ethernet; do not mirror pad numbers.
 
 U3 has four exposed-pad stencil apertures with approximately 65% paste coverage.
 Thermal vias, via tenting/filling and final stencil reduction belong to PCB/assembly
@@ -34,8 +34,8 @@ design. Its land pattern alone does not establish the <=75 C/W thermal target.
 Custom SMD footprints have fabrication outlines, courtyards and pin-1 silk markers.
 They do not include exact 3D body models; enclosure STEP validation remains open.
 
-The 28 x 110 mm native PCB has four 2.8 mm NPTH holes at (3, 3), (25, 3),
-(3, 85) and (25, 85) mm from the USB-end left corner, with 5 mm screw-head
+The 72 x 125 mm paddle PCB has four 2.8 mm NPTH holes at (12, 17), (60, 17),
+(28, 114) and (44, 114) mm from the upper-left outline bounding-box corner, with 5 mm screw-head
 envelopes on both faces. J4/J5 are top-side DNP headers with mating space reserved.
 See [pcb-placement.md](pcb-placement.md) for mechanical checks and open enclosure
 qualification. J1's board-instance silkscreen is clipped at the USB board edge;

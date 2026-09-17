@@ -44,7 +44,7 @@ all 108 references pass that gate.
 
 The PDF is visually checked. These checks do not establish measured USB compliance,
 signal integrity, timing accuracy, thermal performance, or manufacturing readiness.
-The native `ping-pong.kicad_pcb` contains placement only: 28 x 110 mm, four layers,
+The native `ping-pong.kicad_pcb` contains placement only: 72 x 125 mm, four layers,
 108 references, no tracks or filled planes. See [PCB placement](../../docs/pcb-placement.md)
 for previews, placement checks and routing constraints. `placement-drc.json` retains
 304 unrouted connections and one documented J1 silkscreen/library warning.

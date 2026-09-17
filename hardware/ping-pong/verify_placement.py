@@ -35,23 +35,54 @@ def rect(fp):
     b=fp.GetBoundingBox(False,False)
     return [k.ToMM(b.GetLeft()),k.ToMM(b.GetTop()),k.ToMM(b.GetRight()),k.ToMM(b.GetBottom())]
 edges=[i for i in board.GetDrawings() if i.GetLayer()==k.Edge_Cuts]
-assert len(edges)==4
-points=[pt for e in edges for pt in [e.GetStart(),e.GetEnd()]]
-assert set((round(k.ToMM(pt.x),5),round(k.ToMM(pt.y),5)) for pt in points)=={(0,0),(28,0),(28,110),(0,110)}
+assert placement['width_mm']==72 and placement['length_mm']==125
+assert placement['outline']['handle_width_mm']==24
+segments=placement['outline']['segments']
+assert len(edges)==len(segments)==12
+def xy(v):return (round(k.ToMM(v.x),5),round(k.ToMM(v.y),5))
+actual={xy(e.GetStart()):e for e in edges}
+polygon=[]
+for i,(kind,*pts) in enumerate(segments):
+    assert pts[-1]==segments[(i+1)%len(segments)][1], 'Open contour'
+    edge=actual[tuple(pts[0])]
+    assert xy(edge.GetEnd())==tuple(pts[-1])
+    if kind=='bezier':
+        assert edge.GetShape()==k.SHAPE_T_BEZIER
+        assert xy(edge.GetBezierC1())==tuple(pts[1]) and xy(edge.GetBezierC2())==tuple(pts[2])
+        for j in range(100):
+            t=j/100
+            polygon.append(tuple((1-t)**3*pts[0][axis]+3*(1-t)**2*t*pts[1][axis]+3*(1-t)*t*t*pts[2][axis]+t**3*pts[3][axis] for axis in [0,1]))
+    else:
+        assert edge.GetShape()==k.SHAPE_T_SEGMENT
+        polygon.append(tuple(pts[0]))
+assert min(x for x,y in polygon)==0 and max(x for x,y in polygon)==72
+assert min(y for x,y in polygon)==0 and max(y for x,y in polygon)==125
+def inside(x,y):
+    result=False
+    for (ax,ay),(bx,by) in zip(polygon,polygon[1:]+polygon[:1]):
+        if (ay>y)!=(by>y) and x<(bx-ax)*(y-ay)/(by-ay)+ax:result=not result
+    return result
+# Connector bodies may overhang; all remaining footprint geometry stays inside.
+for ref,fp in fps.items():
+    if ref in ['J1','J2']:continue
+    a,b,c,d=rect(fp)
+    assert all(inside(x,y) for x,y in [(a,b),(c,b),(c,d),(a,d)]),(ref,'outside outline')
 minimum=999
-for ref,xy in zip(['H1','H2','H3','H4'],[(3,3),(25,3),(3,85),(25,85)]):
+for ref,xy in placement['screw_centres_mm'].items():
     assert placement['positions'][ref][:2]==list(xy)
     hole=list(fps[ref].Pads())[0]
     assert abs(k.ToMM(hole.GetDrillSize().x)-2.8)<1e-6
     x,y=xy
+    assert all(inside(x+2.5*math.cos(a*math.tau/72),y+2.5*math.sin(a*math.tau/72)) for a in range(72)),(ref,'screw overhang')
     for other,fp in fps.items():
         if other.startswith('H'):continue
         a,b,c,d=rect(fp)
         clearance=math.hypot(max(a-x,0,x-c),max(b-y,0,y-d))-2.5
         assert clearance>=0,(ref,other,clearance)
         minimum=min(minimum,clearance)
-for owner,envelope in [('J3',(9.5,49.5,18.5,60.5)),('J4',(19.5,50.75,26.5,69.95)),('J5',(1.5,47.93,8.5,76.93))]:
+for owner,envelope in placement['mating_envelopes_mm'].items():
     a,b,c,d=envelope
+    assert all(inside(x,y) for x,y in [(a,b),(c,b),(c,d),(a,d)]),(owner,'mating envelope overhang')
     for ref,fp in fps.items():
         if ref==owner or fp.IsFlipped():continue
         x,y,u,v=rect(fp)
