@@ -3,29 +3,74 @@
 Manufacturer: **JLCPCB**. The current board is an unrouted 72 x 125 mm,
 four-layer placement. No fabrication order or manufacturing-ready output exists.
 
-## Routing target
+## Configured stackup and routing rules
 
-Use a nominal 1.6 mm FR-4 board, 1 oz outer copper and 0.5 oz inner copper.
-The working stackup target is **JLC04161H-3313**: 0.0994 mm prepreg between
-each outer layer and the adjacent inner layer, with a 1.265 mm central core.
-JLCPCB lists prepreg Dk=4.1 and core Dk=4.6. These published inputs require
-reconciliation with the selected order options and impedance calculator before
-entering a final KiCad stackup. Nominal finished board thickness is not the sum
-of the listed dielectric thicknesses alone. [JLCPCB stackups](https://jlcpcb.com/impedance)
+The KiCad board uses **JLC04161H-3313**, nominal 1.6 mm FR-4, 1 oz outer
+copper and 0.5 oz inner copper, green solder mask and ENIG. Order this stackup
+explicitly with controlled impedance; a generic four-layer order is insufficient.
 
-This stackup is an engineering routing target; it is not yet encoded in the PCB.
-Its thin outer dielectric is useful for routing near the small IC pads while
-keeping a nearby reference plane. Layer roles are top signals/components,
-continuous GND, power/slow signals, and bottom signals/components. Bottom critical
-signals require an uninterrupted GND reference region on the adjacent inner layer;
-do not route them across power-island boundaries.
+| Layer / material | Thickness (mm) | Role / dielectric constant |
+|---|---:|---|
+| F.Cu | 0.035 | Top signals and components |
+| 3313 prepreg | 0.0994 | Dk 4.1 |
+| In1.Cu | 0.0152 | Continuous GND reference |
+| FR-4 core | 1.265 | Dk 4.6 |
+| In2.Cu | 0.0152 | Power and GND regions; slow signals only |
+| 3313 prepreg | 0.0994 | Dk 4.1 |
+| B.Cu | 0.035 | Bottom signals and components |
 
-USB requires 90 ohm differential routing; Ethernet MDI requires 100 ohm.
-Calculate widths and gaps using JLCPCB's calculator for the selected stackup,
-copper and solder mask. Do not use the project's current 0.15 mm pair dimensions
-as qualified impedance geometry. Record calculator inputs/results before routing.
+These published copper/dielectric layers total 1.5642 mm. The calculator labels
+this stackup approximately 1.56 mm finished, +/-10%, in the nominal 1.6 mm option.
+KiCad retains the nominal 1.6 mm board thickness; its mask model adds 0.01524 mm
+per face (total modeled stack 1.59468 mm). The manufacturer's mask calculation
+uses Dk 3.8, 0.03048 mm coating above substrate/between traces and 0.01524 mm
+above traces. A flat KiCad mask layer cannot represent that full profile.
+Dielectric loss tangent 0.02 and mask loss tangent zero are display/model
+placeholders, not characterized simulation data. Confirm finished thickness with
+the fabrication order for enclosure work. [JLCPCB stackup data](https://jlcpcb.com/impedance)
+
+### Trace geometry
+
+Results from the [JLCPCB calculator](https://jlcpcb.com/pcb-impedance-calculator),
+checked 2026-09-17: rigid, four layers, nominal 1.6 mm, 1 oz outer/0.5 oz inner,
+JLC04161H-3313, differential pair **non-coplanar with solder mask**, signal L1,
+reference L2, no top reference, width/spacing complement disabled. Its displayed
+0.5% solver tolerance is not the manufacturing impedance tolerance.
+
+| Net class | Target | Track / pair width (mm) | Pair edge gap (mm) |
+|---|---|---:|---:|
+| USB90 | 90 ohm differential | 0.1356 | 0.1501 |
+| Ethernet100 | 100 ohm differential | 0.1321 | 0.3000 |
+| RMII | Short digital interconnect | 0.15 | Not applicable |
+| Clock | Short clock/crystal interconnect | 0.15 | Not applicable |
+| Default | Ordinary signals | 0.20 | Not applicable |
+| Power | Power/GND starting width | 0.50 | Not applicable |
+
+USB calculator input gap was 0.15 mm; Ethernet input gap was 0.30 mm. The table
+records returned dimensions. Bottom-layer use assumes the symmetric dielectric
+and a continuous GND region on In2.Cu beneath the entire route. Never cross power
+island boundaries. RMII/Clock widths are practical routing defaults, not a
+claimed 50 ohm solution. Power trunks, pin escapes and thermal copper require
+current/voltage-drop review during routing; 0.50 mm is not an enforced minimum
+on narrow IC-pad escapes.
+
+The project assigns net classes and width/via presets. `ping-pong.kicad_dru`
+enforces differential widths/gaps, outer-layer-only critical tracks, no tracks
+on the L2 reference plane, through vias with at least 0.30 mm drill, PTH
+hole-to-other-net copper spacing of 0.30 mm and component hole separation of
+0.45 mm. Keep the rules file with the project. The differential corridor rule
+holds unrelated same-layer copper pours 0.50 mm away. Keep other traces similarly
+clear where possible; pad fanouts, coupling interruptions and reference-plane
+continuity require manual review. No length/skew targets are asserted before the
+device timing and routing topology review in step 2.
+
+USB pair names are `USB_P` / `USB_N` at the MCU and `USB_CONN_P` / `USB_CONN_N`
+at the connector side of the data switch; P is D+ and N is D-. Ethernet uses
+`MDI_TX_P/N` and `MDI_RX_P/N`. These suffixes let KiCad recognize each pair.
+[KiCad differential-pair routing](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html#routing-differential-pairs)
+
 Keep USB, MDI, clocks, decoupling and regulator power/ground under manual routing
-control; an autorouter can handle remaining signals subject to the same rules.
+control. An autorouter may handle remaining signals under the same rules.
 
 ## Manufacturing checks
 
@@ -54,8 +99,8 @@ costs; solder-mask tenting is not equivalent to filled/capped via-in-pad process
 
 ## Release gates
 
-Resolve the stackup/calculator inputs, thermal-hole process and silkscreen sizing;
-then encode and check the routing rules in KiCad. Final release requires completed
+The stackup and routing rules are configured; thermal-hole processing and existing
+small silkscreen labels still require resolution. Final release requires completed
 routing and plane fills, electrical/clearance DRC, impedance and return-path review,
 thermal review, and manufacturer DFM review of the exported fabrication files.
 The present placement DRC does not cover those release gates.
@@ -65,4 +110,5 @@ final quotation remain unspecified. The design includes components on both faces
 and a through-hole magjack. Case clearance remains subject to the model limitations
 in [3D model notes](../hardware/ping-pong/3dmodels/README.md).
 
-Manufacturer specifications checked 2026-09-16.
+Manufacturer specifications checked 2026-09-17. Impedance is a design target;
+request fabrication confirmation and controlled-impedance testing at release.

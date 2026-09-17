@@ -76,10 +76,10 @@ described in the repository README. Stored reports must be regenerated after edi
 
 JLCPCB is the selected manufacturer. [Manufacturing constraints](manufacturing.md)
 define the working stackup target and outstanding fabrication checks.
-Routing requires a specified fabrication stackup and impedance calculation.
-Intended layer roles are top signals/components, continuous GND, power/slow
-signals, and bottom signals/components. Default trace/pair dimensions in the
-project are placeholders, not qualified impedance settings. Keep a continuous
+The project contains the JLC04161H-3313 stackup and routing rules documented in
+the manufacturing notes, including calculator-derived USB/MDI pair dimensions.
+Intended layer roles are top signals/components, continuous GND, power/GND regions
+with slow signals, and bottom signals/components. Keep a continuous
 ground reference under USB, RMII and MDI; route USB at 90 ohm differential and
 MDI at 100 ohm differential. Review clock/return paths, RMII timing and pair
 geometry before and after using an autorouter. The header corridor must preserve

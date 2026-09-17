@@ -103,8 +103,8 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 | ETH_RMII_TXD0 | PB12 | 51 | AF11 | Nucleo: PG13 |
 | ETH_RMII_TXD1 | PB13 | 52 | AF11 | same as Nucleo |
 | PHY reset | PD5 | 86 | GPIO | PHY_RESET_N directly to U2 pin 15; R46 10k pull-down; push-pull low asserts, high releases |
-| USB_DM | PA11 | 70 | AF10 | DFU bootloader fixed pins |
-| USB_DP | PA12 | 71 | AF10 | no external pull-up needed |
+| USB_N | PA11 | 70 | AF10 | DFU bootloader fixed pins |
+| USB_P | PA12 | 71 | AF10 | no external pull-up needed |
 | SWDIO | PA13 | 72 | | Cortex Debug pin 2 |
 | SWCLK | PA14 | 76 | | Cortex Debug pin 4 |
 | SWO | PB3 | 89 | | Cortex Debug pin 6 |

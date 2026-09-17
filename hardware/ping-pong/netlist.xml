@@ -2,8 +2,10 @@
 <export version="E">
   <design>
     <source>C:\work\Sandbox\KiCadTest\hardware\ping-pong\ping-pong.kicad_sch</source>
-    <date>2026-09-17T07:43:41</date>
+    <date>2026-09-17T11:43:25</date>
     <tool>Eeschema 10.0.6</tool>
+    <textvar name="PCB_REVISION">v0.1</textvar>
+    <textvar name="PCB_STACKUP">JLC04161H-3313</textvar>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
         <title>Ping Pong - block diagram</title>
@@ -3771,7 +3773,7 @@
     </library>
   </libraries>
   <nets>
-    <net code="1" name="/+3V3" class="Default">
+    <net code="1" name="/+3V3" class="Power">
       <node ref="C1" pin="1" pintype="passive"/>
       <node ref="C14" pin="1" pintype="passive"/>
       <node ref="C2" pin="1" pintype="passive"/>
@@ -3813,7 +3815,7 @@
       <node ref="U8" pin="1" pinfunction="IN_1" pintype="power_in"/>
       <node ref="Y2" pin="4" pinfunction="Vdd_4" pintype="power_in"/>
     </net>
-    <net code="2" name="/+3V3_ETH_A" class="Default">
+    <net code="2" name="/+3V3_ETH_A" class="Power">
       <node ref="C16" pin="1" pintype="passive"/>
       <node ref="C17" pin="1" pintype="passive"/>
       <node ref="C19" pin="1" pintype="passive"/>
@@ -3829,7 +3831,7 @@
       <node ref="U2" pin="19" pinfunction="VDD1A_19" pintype="power_in"/>
       <node ref="U5" pin="5" pinfunction="VBUS_5" pintype="passive"/>
     </net>
-    <net code="3" name="/+3V3_PHY" class="Default">
+    <net code="3" name="/+3V3_PHY" class="Power">
       <node ref="C18" pin="1" pintype="passive"/>
       <node ref="C32" pin="1" pintype="passive"/>
       <node ref="FB2" pin="1" pintype="passive"/>
@@ -3930,7 +3932,7 @@
       <node ref="U1" pin="83" pinfunction="PD2_83" pintype="bidirectional"/>
       <node ref="U6" pin="6" pinfunction="OUT3_6" pintype="open_collector"/>
     </net>
-    <net code="24" name="/Ethernet PHY / RMII isolation/OSC25_OUT" class="Default">
+    <net code="24" name="/Ethernet PHY / RMII isolation/OSC25_OUT" class="Clock">
       <node ref="R35" pin="1" pintype="passive"/>
       <node ref="Y2" pin="3" pinfunction="OUT_3" pintype="output"/>
     </net>
@@ -3938,20 +3940,20 @@
       <node ref="R16" pin="2" pintype="passive"/>
       <node ref="U2" pin="10" pinfunction="RXER/PHYAD0_10" pintype="output"/>
     </net>
-    <net code="26" name="/Ethernet PHY / RMII isolation/PHY_CLK25" class="Default">
+    <net code="26" name="/Ethernet PHY / RMII isolation/PHY_CLK25" class="Clock">
       <node ref="R35" pin="2" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="XTAL1/CLKIN_5" pintype="input"/>
     </net>
-    <net code="27" name="/Ethernet PHY / RMII isolation/PHY_CRS_DV" class="Default">
+    <net code="27" name="/Ethernet PHY / RMII isolation/PHY_CRS_DV" class="RMII">
       <node ref="R15" pin="2" pintype="passive"/>
       <node ref="R8" pin="1" pintype="passive"/>
       <node ref="U2" pin="11" pinfunction="CRS_DV/MODE2_11" pintype="bidirectional"/>
     </net>
-    <net code="28" name="/Ethernet PHY / RMII isolation/PHY_MDC" class="Default">
+    <net code="28" name="/Ethernet PHY / RMII isolation/PHY_MDC" class="RMII">
       <node ref="U2" pin="13" pinfunction="MDC_13" pintype="input"/>
       <node ref="U9" pin="15" pinfunction="B4_15" pintype="passive"/>
     </net>
-    <net code="29" name="/Ethernet PHY / RMII isolation/PHY_MDIO" class="Default">
+    <net code="29" name="/Ethernet PHY / RMII isolation/PHY_MDIO" class="RMII">
       <node ref="R12" pin="2" pintype="passive"/>
       <node ref="U2" pin="12" pinfunction="MDIO_12" pintype="bidirectional"/>
       <node ref="U9" pin="14" pinfunction="B5_14" pintype="passive"/>
@@ -3960,34 +3962,34 @@
       <node ref="R3" pin="1" pintype="passive"/>
       <node ref="U2" pin="24" pinfunction="RBIAS_24" pintype="passive"/>
     </net>
-    <net code="31" name="/Ethernet PHY / RMII isolation/PHY_REF_CLK" class="Default">
+    <net code="31" name="/Ethernet PHY / RMII isolation/PHY_REF_CLK" class="Clock">
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="R32" pin="2" pintype="passive"/>
       <node ref="U2" pin="14" pinfunction="~{INT}/REFCLKO_14" pintype="output"/>
     </net>
-    <net code="32" name="/Ethernet PHY / RMII isolation/PHY_RXD0" class="Default">
+    <net code="32" name="/Ethernet PHY / RMII isolation/PHY_RXD0" class="RMII">
       <node ref="R13" pin="2" pintype="passive"/>
       <node ref="R9" pin="1" pintype="passive"/>
       <node ref="U2" pin="8" pinfunction="RXD0/MODE0_8" pintype="bidirectional"/>
     </net>
-    <net code="33" name="/Ethernet PHY / RMII isolation/PHY_RXD1" class="Default">
+    <net code="33" name="/Ethernet PHY / RMII isolation/PHY_RXD1" class="RMII">
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="R14" pin="2" pintype="passive"/>
       <node ref="U2" pin="7" pinfunction="RXD1/MODE1_7" pintype="bidirectional"/>
     </net>
-    <net code="34" name="/Ethernet PHY / RMII isolation/PHY_TXD0" class="Default">
+    <net code="34" name="/Ethernet PHY / RMII isolation/PHY_TXD0" class="RMII">
       <node ref="U2" pin="17" pinfunction="TXD0_17" pintype="input"/>
       <node ref="U9" pin="17" pinfunction="B2_17" pintype="passive"/>
     </net>
-    <net code="35" name="/Ethernet PHY / RMII isolation/PHY_TXD1" class="Default">
+    <net code="35" name="/Ethernet PHY / RMII isolation/PHY_TXD1" class="RMII">
       <node ref="U2" pin="18" pinfunction="TXD1_18" pintype="input"/>
       <node ref="U9" pin="16" pinfunction="B3_16" pintype="passive"/>
     </net>
-    <net code="36" name="/Ethernet PHY / RMII isolation/PHY_TX_EN" class="Default">
+    <net code="36" name="/Ethernet PHY / RMII isolation/PHY_TX_EN" class="RMII">
       <node ref="U2" pin="16" pinfunction="TXEN_16" pintype="input"/>
       <node ref="U9" pin="18" pinfunction="B1_18" pintype="passive"/>
     </net>
-    <net code="37" name="/GND" class="Default">
+    <net code="37" name="/GND" class="Power">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
@@ -4109,25 +4111,25 @@
       <node ref="R31" pin="2" pintype="passive"/>
       <node ref="U1" pin="59" pinfunction="PD12_59" pintype="bidirectional"/>
     </net>
-    <net code="47" name="/MDI_RX_N" class="Default">
+    <net code="47" name="/MDI_RX_N" class="Ethernet100">
       <node ref="J2" pin="6" pinfunction="RD-_6" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
       <node ref="U2" pin="22" pinfunction="RXN_22" pintype="passive"/>
       <node ref="U5" pin="6" pinfunction="I/O4_6" pintype="passive"/>
     </net>
-    <net code="48" name="/MDI_RX_P" class="Default">
+    <net code="48" name="/MDI_RX_P" class="Ethernet100">
       <node ref="J2" pin="3" pinfunction="RD+_3" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="U2" pin="23" pinfunction="RXP_23" pintype="passive"/>
       <node ref="U5" pin="4" pinfunction="I/O3_4" pintype="passive"/>
     </net>
-    <net code="49" name="/MDI_TX_N" class="Default">
+    <net code="49" name="/MDI_TX_N" class="Ethernet100">
       <node ref="J2" pin="2" pinfunction="TD-_2" pintype="passive"/>
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="U2" pin="20" pinfunction="TXN_20" pintype="passive"/>
       <node ref="U5" pin="3" pinfunction="I/O2_3" pintype="passive"/>
     </net>
-    <net code="50" name="/MDI_TX_P" class="Default">
+    <net code="50" name="/MDI_TX_P" class="Ethernet100">
       <node ref="J2" pin="1" pinfunction="TD+_1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
       <node ref="U2" pin="21" pinfunction="TXP_21" pintype="passive"/>
@@ -4207,39 +4209,39 @@
       <node ref="R23" pin="1" pintype="passive"/>
       <node ref="U1" pin="40" pinfunction="PE9_40" pintype="bidirectional"/>
     </net>
-    <net code="68" name="/RMII_CRS_DV" class="Default">
+    <net code="68" name="/RMII_CRS_DV" class="RMII">
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="U1" pin="32" pinfunction="PA7_32" pintype="bidirectional"/>
     </net>
-    <net code="69" name="/RMII_MDC" class="Default">
+    <net code="69" name="/RMII_MDC" class="RMII">
       <node ref="U1" pin="16" pinfunction="PC1_16" pintype="bidirectional"/>
       <node ref="U9" pin="5" pinfunction="A4_5" pintype="passive"/>
     </net>
-    <net code="70" name="/RMII_MDIO" class="Default">
+    <net code="70" name="/RMII_MDIO" class="RMII">
       <node ref="U1" pin="25" pinfunction="PA2_25" pintype="bidirectional"/>
       <node ref="U9" pin="6" pinfunction="A5_6" pintype="passive"/>
     </net>
-    <net code="71" name="/RMII_REF_CLK" class="Default">
+    <net code="71" name="/RMII_REF_CLK" class="Clock,RMII">
       <node ref="R11" pin="2" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="PA1_24" pintype="bidirectional"/>
     </net>
-    <net code="72" name="/RMII_RXD0" class="Default">
+    <net code="72" name="/RMII_RXD0" class="RMII">
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="U1" pin="33" pinfunction="PC4_33" pintype="bidirectional"/>
     </net>
-    <net code="73" name="/RMII_RXD1" class="Default">
+    <net code="73" name="/RMII_RXD1" class="RMII">
       <node ref="R10" pin="2" pintype="passive"/>
       <node ref="U1" pin="34" pinfunction="PC5_34" pintype="bidirectional"/>
     </net>
-    <net code="74" name="/RMII_TXD0" class="Default">
+    <net code="74" name="/RMII_TXD0" class="RMII">
       <node ref="U1" pin="51" pinfunction="PB12_51" pintype="bidirectional"/>
       <node ref="U9" pin="3" pinfunction="A2_3" pintype="passive"/>
     </net>
-    <net code="75" name="/RMII_TXD1" class="Default">
+    <net code="75" name="/RMII_TXD1" class="RMII">
       <node ref="U1" pin="52" pinfunction="PB13_52" pintype="bidirectional"/>
       <node ref="U9" pin="4" pinfunction="A3_4" pintype="passive"/>
     </net>
-    <net code="76" name="/RMII_TX_EN" class="Default">
+    <net code="76" name="/RMII_TX_EN" class="RMII">
       <node ref="U1" pin="48" pinfunction="PB11_48" pintype="bidirectional"/>
       <node ref="U9" pin="2" pinfunction="A1_2" pintype="passive"/>
     </net>
@@ -4247,12 +4249,12 @@
       <node ref="R33" pin="1" pintype="passive"/>
       <node ref="U1" pin="37" pinfunction="PB2_37" pintype="bidirectional"/>
     </net>
-    <net code="78" name="/STM32F407 / clocks / decoupling/HSE_IN" class="Default">
+    <net code="78" name="/STM32F407 / clocks / decoupling/HSE_IN" class="Clock">
       <node ref="C12" pin="1" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="PH0_12" pintype="bidirectional"/>
       <node ref="Y1" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="79" name="/STM32F407 / clocks / decoupling/HSE_OUT" class="Default">
+    <net code="79" name="/STM32F407 / clocks / decoupling/HSE_OUT" class="Clock">
       <node ref="C13" pin="1" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="PH1_13" pintype="bidirectional"/>
       <node ref="Y1" pin="3" pinfunction="3_3" pintype="passive"/>
@@ -4261,22 +4263,22 @@
       <node ref="R47" pin="2" pintype="passive"/>
       <node ref="U1" pin="69" pinfunction="PA10_69" pintype="bidirectional"/>
     </net>
-    <net code="81" name="/STM32F407 / clocks / decoupling/VCAP1" class="Default">
+    <net code="81" name="/STM32F407 / clocks / decoupling/VCAP1" class="Power">
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="U1" pin="49" pinfunction="VCAP_1_49" pintype="power_out"/>
     </net>
-    <net code="82" name="/STM32F407 / clocks / decoupling/VCAP2" class="Default">
+    <net code="82" name="/STM32F407 / clocks / decoupling/VCAP2" class="Power">
       <node ref="C9" pin="1" pintype="passive"/>
       <node ref="U1" pin="73" pinfunction="VCAP_2_73" pintype="power_out"/>
     </net>
-    <net code="83" name="/STM32F407 / clocks / decoupling/VDDA" class="Default">
+    <net code="83" name="/STM32F407 / clocks / decoupling/VDDA" class="Power">
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C27" pin="1" pintype="passive"/>
       <node ref="FB1" pin="2" pintype="passive"/>
       <node ref="U1" pin="21" pinfunction="VREF+_21" pintype="input"/>
       <node ref="U1" pin="22" pinfunction="VDDA_22" pintype="power_in"/>
     </net>
-    <net code="84" name="/SWCLK" class="Default">
+    <net code="84" name="/SWCLK" class="Clock">
       <node ref="J3" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="76" pinfunction="PA14_76" pintype="bidirectional"/>
     </net>
@@ -4312,14 +4314,14 @@
       <node ref="R43" pin="1" pintype="passive"/>
       <node ref="U7" pin="10" pinfunction="CHG_DET_10" pintype="output"/>
     </net>
-    <net code="93" name="/USB-C / source detection / USB data/USB_DM_CONN" class="Default">
+    <net code="93" name="/USB-C / source detection / USB data/USB_CONN_N" class="USB90">
       <node ref="J1" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
       <node ref="J1" pin="B7" pinfunction="D-_B7" pintype="bidirectional"/>
       <node ref="U4" pin="3" pinfunction="I/O2_3" pintype="passive"/>
       <node ref="U4" pin="4" pinfunction="I/O2_4" pintype="passive"/>
       <node ref="U7" pin="8" pinfunction="DM_CON_8" pintype="bidirectional"/>
     </net>
-    <net code="94" name="/USB-C / source detection / USB data/USB_DP_CONN" class="Default">
+    <net code="94" name="/USB-C / source detection / USB data/USB_CONN_P" class="USB90">
       <node ref="J1" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
       <node ref="J1" pin="B6" pinfunction="D+_B6" pintype="bidirectional"/>
       <node ref="U4" pin="1" pinfunction="I/O1_1" pintype="passive"/>
@@ -4331,11 +4333,11 @@
       <node ref="U1" pin="87" pinfunction="PD6_87" pintype="bidirectional"/>
       <node ref="U7" pin="4" pinfunction="~{CHG_AL}_4" pintype="open_collector"/>
     </net>
-    <net code="96" name="/USB_DM" class="Default">
+    <net code="96" name="/USB_N" class="USB90">
       <node ref="U1" pin="70" pinfunction="PA11_70" pintype="bidirectional"/>
       <node ref="U7" pin="2" pinfunction="DM_HOST_2" pintype="bidirectional"/>
     </net>
-    <net code="97" name="/USB_DP" class="Default">
+    <net code="97" name="/USB_P" class="USB90">
       <node ref="U1" pin="71" pinfunction="PA12_71" pintype="bidirectional"/>
       <node ref="U7" pin="3" pinfunction="DP_HOST_3" pintype="bidirectional"/>
     </net>
@@ -4344,7 +4346,7 @@
       <node ref="U1" pin="84" pinfunction="PD3_84" pintype="bidirectional"/>
       <node ref="U7" pin="1" pinfunction="SW_OPEN_1" pintype="open_collector"/>
     </net>
-    <net code="99" name="/VBUS" class="Default">
+    <net code="99" name="/VBUS" class="Power">
       <node ref="C24" pin="1" pintype="passive"/>
       <node ref="C30" pin="1" pintype="passive"/>
       <node ref="C34" pin="1" pintype="passive"/>
@@ -4358,7 +4360,7 @@
       <node ref="U4" pin="5" pinfunction="VBUS_5" pintype="passive"/>
       <node ref="U7" pin="9" pinfunction="VBUS_9" pintype="power_in"/>
     </net>
-    <net code="100" name="/VDDCR" class="Default">
+    <net code="100" name="/VDDCR" class="Power">
       <node ref="C20" pin="1" pintype="passive"/>
       <node ref="C21" pin="1" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="VDDCR_6" pintype="power_out"/>

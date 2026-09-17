@@ -36,6 +36,24 @@
 		(45 "User.4" user)
 	)
 	(setup
+
+        (stackup
+            (layer "F.SilkS" (type "Top Silk Screen") (color "White"))
+            (layer "F.Paste" (type "Top Solder Paste"))
+            (layer "F.Mask" (type "Top Solder Mask") (color "Green") (thickness 0.01524) (epsilon_r 3.8) (loss_tangent 0))
+            (layer "F.Cu" (type "copper") (thickness 0.035))
+            (layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "FR4 3313") (epsilon_r 4.1) (loss_tangent 0.02))
+            (layer "In1.Cu" (type "copper") (thickness 0.0152))
+            (layer "dielectric 2" (type "core") (thickness 1.265) (material "FR4") (epsilon_r 4.6) (loss_tangent 0.02))
+            (layer "In2.Cu" (type "copper") (thickness 0.0152))
+            (layer "dielectric 3" (type "prepreg") (thickness 0.0994) (material "FR4 3313") (epsilon_r 4.1) (loss_tangent 0.02))
+            (layer "B.Cu" (type "copper") (thickness 0.035))
+            (layer "B.Mask" (type "Bottom Solder Mask") (color "Green") (thickness 0.01524) (epsilon_r 3.8) (loss_tangent 0))
+            (layer "B.Paste" (type "Bottom Solder Paste"))
+            (layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
+            (copper_finish "ENIG")
+            (dielectric_constraints yes)
+        )
 		(pad_to_mask_clearance 0)
 		(allow_soldermask_bridges_in_footprints no)
 		(tenting
@@ -6282,7 +6300,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB_DM")
+			(net "/USB_N")
 			(uuid "f9dee0a5-e732-47ae-9fa5-c7fec04961a1")
 		)
 		(pad "71" smd roundrect
@@ -6290,7 +6308,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB_DP")
+			(net "/USB_P")
 			(uuid "f78e44b3-4157-413e-9d07-4c9fc15a0232")
 		)
 		(pad "72" smd roundrect
@@ -9308,7 +9326,7 @@
 			(size 0.3 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DP_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_P")
 			(uuid "d51eb472-8f1d-4bfa-bcad-47275484e240")
 		)
 		(pad "A7" smd roundrect
@@ -9316,7 +9334,7 @@
 			(size 0.3 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DM_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_N")
 			(uuid "218e5ba9-867e-4bf5-ae7c-53ac7eb63a95")
 		)
 		(pad "A8" smd roundrect
@@ -9372,7 +9390,7 @@
 			(size 0.3 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DP_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_P")
 			(uuid "6033c1ed-a10f-46ce-9d9b-dd14cd72c7e0")
 		)
 		(pad "B7" smd roundrect
@@ -9380,7 +9398,7 @@
 			(size 0.3 1.45)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DM_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_N")
 			(uuid "9dc5666d-c46a-425f-8e43-fa0907b6e97e")
 		)
 		(pad "B8" smd roundrect
@@ -15692,7 +15710,7 @@
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DP_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_P")
 			(uuid "789d4ad3-f1fd-4a7f-941d-d6213c79016a")
 		)
 		(pad "2" smd roundrect
@@ -15708,7 +15726,7 @@
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DM_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_N")
 			(uuid "caa28962-a8e7-4f04-af7c-a591f635fd8c")
 		)
 		(pad "4" smd roundrect
@@ -15716,7 +15734,7 @@
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DM_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_N")
 			(uuid "426351d9-7bca-43fd-8843-abab4bc3ab08")
 		)
 		(pad "5" smd roundrect
@@ -15732,7 +15750,7 @@
 			(size 1.325 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DP_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_P")
 			(uuid "40eb59c0-29a3-42c1-aca5-b127a66235ca")
 		)
 		(embedded_fonts no)
@@ -17790,14 +17808,14 @@
 			(at -0.6375 0.25 180)
 			(size 0.575 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/USB_DM")
+			(net "/USB_N")
 			(uuid "d8aa58a3-c88e-4846-b78d-1c1a5533ebfa")
 		)
 		(pad "3" smd rect
 			(at -0.6375 -0.25 180)
 			(size 0.575 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/USB_DP")
+			(net "/USB_P")
 			(uuid "1df0f5fe-6d70-43a6-960c-5bbc9d0b9df4")
 		)
 		(pad "4" smd rect
@@ -17825,14 +17843,14 @@
 			(at 0.6375 -0.25 180)
 			(size 0.575 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DP_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_P")
 			(uuid "c754b989-1bbf-49a7-9d49-853adbd588b8")
 		)
 		(pad "8" smd rect
 			(at 0.6375 0.25 180)
 			(size 0.575 0.25)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/USB-C {slash} source detection {slash} USB data/USB_DM_CONN")
+			(net "/USB-C {slash} source detection {slash} USB data/USB_CONN_N")
 			(uuid "805040ea-fa6f-45f3-a52f-5ae447fee33a")
 		)
 		(pad "9" smd rect
