@@ -71,14 +71,14 @@
       },
       "diff_pair_dimensions": [
         {
-          "width": 0.1356,
           "gap": 0.1501,
-          "via_gap": 0.25
+          "via_gap": 0.25,
+          "width": 0.1356
         },
         {
-          "width": 0.1321,
           "gap": 0.3,
-          "via_gap": 0.3
+          "via_gap": 0.3,
+          "width": 0.1321
         }
       ],
       "drc_exclusions": [],
@@ -322,16 +322,16 @@
       {
         "bus_width": 12,
         "clearance": 0.127,
-        "diff_pair_gap": 0.1501,
+        "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.1356,
+        "diff_pair_width": 0.15,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "USB90",
+        "name": "Clock",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.1356,
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -363,6 +363,24 @@
         "diff_pair_width": 0.15,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.127,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.15,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
         "name": "RMII",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 3,
@@ -376,34 +394,16 @@
       {
         "bus_width": 12,
         "clearance": 0.127,
-        "diff_pair_gap": 0.15,
+        "diff_pair_gap": 0.1501,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.15,
+        "diff_pair_width": 0.1356,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Clock",
+        "name": "USB90",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.127,
-        "diff_pair_gap": 0.15,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.15,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Power",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.1356,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -573,8 +573,8 @@
   },
   "sheets": [],
   "text_variables": {
-    "PCB_STACKUP": "JLC04161H-3313",
-    "PCB_REVISION": "v0.1"
+    "PCB_REVISION": "v0.1",
+    "PCB_STACKUP": "JLC04161H-3313"
   },
   "tuning_profiles": {
     "meta": {
