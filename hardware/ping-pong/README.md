@@ -109,3 +109,6 @@ Run `uv run python hardware/ping-pong/verify_power.py` from the project root to 
 
 [PHY strap and control routing](../../docs/phy-control-routing.md) is checked with
 `uv run python hardware/ping-pong/verify_phy_control.py` from the project root.
+
+[Return-path and fanout review](../../docs/return-path-review.md) records prototype geometry checks and
+the constraints for an ordinary-signal autorouter trial.

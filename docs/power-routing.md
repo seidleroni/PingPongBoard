@@ -67,5 +67,5 @@ Connectivity and clearance checks do not establish rail voltage drop, thermal
 performance, USB inrush/suspend behavior, ESD immunity or signal integrity.
 The 450 mA power budget, regulator thermal target and electrical acceptance
 criteria in [power and bring-up](power-and-bringup.md) still require qualification.
-A final return-path/fanout review remains a prerequisite for handing the
-remaining ordinary signals to an autorouter.
+The [return-path/fanout review](return-path-review.md) permits a constrained
+autorouter trial for the remaining ordinary signals, with existing copper preserved.

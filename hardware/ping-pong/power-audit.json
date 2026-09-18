@@ -1,6 +1,6 @@
 {
-  "board_sha256": "52345186bb7979342f757d08e8d22cf3c3d21a422761e02b4749e0e84093dfb2",
-  "drc_sha256": "ee861f9daab1f418f7baf88c79b7c7c33317e77b74853f865032dc3a829ae36a",
+  "board_sha256": "d830e1b2907b93904bd2b8df73f337e04588d2da2cab72ee450ec1c583cf7eee",
+  "drc_sha256": "cec4a0d308065faab905d84bed1918aa37932a78e61ea36fb8c2d9b91a85be66",
   "connected_pad_counts": {
     "VBUS": 12,
     "+3V3": 41,

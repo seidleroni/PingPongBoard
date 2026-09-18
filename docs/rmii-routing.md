@@ -62,7 +62,7 @@ The machine-readable measurements are in
 Run `uv run python verify_rmii.py` from the hardware directory to check the
 current geometry. DRC and the placement/connectivity checks remain separate.
 
-USB detection/CC and remaining ordinary signals require routing
-before a final autorouting pass or fabrication review. Setup/hold timing, signal
+USB detection/CC and remaining ordinary signals require routing. The
+[return-path review](return-path-review.md) defines the constrained autorouter handoff. Setup/hold timing, signal
 integrity, PHY-off isolation and operation across operating corners remain
 unqualified.

@@ -19,3 +19,6 @@ The venv must be built on KiCad's bundled interpreter with system site-packages 
     uv run python -c "import pcbnew; print(pcbnew.GetBuildVersion())"
 
 [PHY strap and control routing](docs/phy-control-routing.md) records the address/mode straps, power enable, bus enable and jack LEDs.
+
+[Return-path and fanout review](docs/return-path-review.md) records prototype geometry checks and
+the constraints for an ordinary-signal autorouter trial.

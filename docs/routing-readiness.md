@@ -6,8 +6,8 @@ MCU crystal circuit, [RMII routes](rmii-routing.md) and
 [USB data routes](usb-routing.md) and [Ethernet MDI routes](mdi-routing.md) are implemented.
 Ethernet filtered analog distribution, transformer centre taps and PHY bias/reset
 are routed. [PHY straps and control](phy-control-routing.md) are routed. USB detection/CC
-and remaining ordinary signals are incomplete. See [power routing](power-routing.md). The board is not ready for manufacture or
-the final autorouting pass.
+and remaining ordinary signals are incomplete. See [power routing](power-routing.md). The [return-path and fanout review](return-path-review.md) permits a constrained
+ordinary-signal autorouter trial. The board is not ready for manufacture.
 
 The [Nucleo layout reference](nucleo-layout-reference.md) guides prototype routing.
 Worst-case RMII timing for the STM32F407, LAN8742A REF_CLK Out mode and SN74CB3Q3245

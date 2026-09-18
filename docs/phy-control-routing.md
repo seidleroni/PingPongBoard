@@ -37,8 +37,7 @@ The separate power, USB, RMII, MDI, placement and schematic checks also pass.
 
 Native DRC reports 81 unconnected items elsewhere, the documented J1 footprint
 library warning and no schematic-parity issues. No DRC exclusions are used.
-USB detection/CC and other ordinary signals still need routing. A return-path
-and fanout review is required before the remaining autorouting pass; this board
-is not a fabrication release. Prototype tests must verify strap sampling,
+USB detection/CC and other ordinary signals still need routing. The [return-path and fanout review](return-path-review.md) permits a constrained
+autorouter trial with existing copper preserved. This board is not a fabrication release. Prototype tests must verify strap sampling,
 reset timing, rail sequencing and powered-off isolation against the
 [firmware contract](firmware-contract.md) and [bring-up limits](power-and-bringup.md).

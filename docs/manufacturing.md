@@ -123,3 +123,6 @@ request fabrication confirmation and controlled-impedance testing at release.
 
 [Power routing](power-routing.md) specifies the primary supply pours, local bypass
 connections and Ethernet analog distribution. Both inner layers retain GND.
+
+[Return-path and fanout review](return-path-review.md) records prototype geometry checks and
+the constraints for an ordinary-signal autorouter trial.
