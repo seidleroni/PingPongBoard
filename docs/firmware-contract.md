@@ -52,3 +52,11 @@ Application USB requests 450 mA (`bMaxPower=225`). Startup target is 90 mA with 
 100 mA acceptance limit. Default-current suspend requires <=2.5 mA for the complete
 board; MCU Stop, automatic resume and ROM DFU suspend must be qualified at 0-40 C.
 J5's main-rail output is not switched off; attached loads must fit the suspend budget.
+
+## Expansion GPIO
+
+J5 pin 9 connects to PA0 (U1 pin 23), available as digital GPIO or
+ADC1/ADC2/ADC3 channel 0. PC2 is unconnected. Keep the PA0 wake-up function
+disabled unless firmware intentionally uses an external wake-up input.
+
+Pin functions: [STM32F407 datasheet, pin definitions](https://www.st.com/resource/en/datasheet/stm32f407ve.pdf).

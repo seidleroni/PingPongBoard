@@ -2,7 +2,7 @@
 
 VBUS, +3V3, +3V3_PHY, Ethernet filtered analog power, MCU VDDA/VCAP and PHY
 VDDCR are connected. All 41 +3V3 pads reach the regulator output, and all 103
-ground pads reach board ground. GPIO_PC2 remains incomplete.
+ground pads reach board ground. All PCB nets are connected.
 The PCB is not ready for fabrication.
 
 [MCU top copper](power-mcu.png) | [USB/regulator bottom copper](power-input.png) |
@@ -59,7 +59,7 @@ F.Cu. The crystal ground pad has a local GND via at (45.1, 53.15) mm.
 C27 is at (41.75, 49.3) mm on B.Cu. A 0.3 mm B.Cu power bridge between
 (43.75, 64.0) and (45.0, 64.0) mm supplies the U1 pin 100/C6 pour region.
 
-Native DRC reports one unconnected item: GPIO_PC2.
+Native DRC reports zero unconnected items.
 Its only other finding is the documented J1 library graphics warning; there
 are no schematic-parity errors or DRC exclusions. Placement, routing, power,
 PHY controls, USB, RMII, MDI and critical return-path checks pass.

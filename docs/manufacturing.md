@@ -1,6 +1,6 @@
 # PCB manufacturing and routing constraints
 
-Manufacturer: **JLCPCB**. The current board is a partially routed 72 x 125 mm,
+Manufacturer: **JLCPCB**. The current board is a routed 72 x 125 mm,
 four-layer prototype layout. No fabrication order or manufacturing-ready output exists.
 
 ## Configured stackup and routing rules
@@ -56,7 +56,7 @@ on narrow IC-pad escapes.
 
 The project assigns net classes and width/via presets. `ping-pong.kicad_dru`
 enforces differential widths/gaps, outer-layer-only critical tracks, no tracks
-on the L2 reference plane, through vias with at least 0.30 mm drill, PTH
+on the L2 reference plane, ordinary through vias with at least 0.30 mm drill, PTH
 hole-to-other-net copper spacing of 0.30 mm and component hole separation of
 0.45 mm. Keep the rules file with the project. The differential corridor rule
 holds unrelated same-layer copper pours 0.50 mm away. Keep other traces similarly
@@ -76,7 +76,7 @@ control. An autorouter may handle remaining signals under the same rules.
 
 ## Manufacturing checks
 
-The following are project routing targets, not a claim that the partial layout
+The following are project routing targets, not a claim that the routed layout
 has passed fabrication review:
 
 | Feature | Target / required action |
@@ -84,6 +84,7 @@ has passed fabrication review:
 | Ordinary signal track | 0.20 mm preferred; 0.127 mm minimum for escape routing |
 | Copper clearance | 0.127 mm minimum; separately check fine-pitch pad-to-pad spacing |
 | Ordinary routing via | 0.60 mm diameter / 0.30 mm drill |
+| PA0 expansion escape vias | Two tented through vias, 0.50 mm diameter / 0.20 mm drill, 0.15 mm annular ring |
 | Copper to routed board edge | 0.30 mm minimum |
 | Inner-plane antipads | Check drill-to-copper clearance by hole type, including PTH connectors |
 | Power distribution | Size for the 450 mA input ceiling and local branch currents; do not use the signal default blindly |
@@ -126,3 +127,9 @@ connections and Ethernet analog distribution. Both inner layers retain GND.
 
 [Return-path and fanout review](return-path-review.md) records prototype geometry checks and
 the constraints for an ordinary-signal autorouter trial.
+
+The GPIO_PA0 via rule permits 0.50/0.20 mm through vias; other routing vias
+retain the 0.60/0.30 mm minimum. The global diameter minimum is 0.50 mm,
+with the ordinary-net minimum enforced by the custom rule. This size is within
+[JLCPCB multilayer capabilities](https://jlcpcb.com/capabilities/Capab), checked
+2026-09-18. PA0 uses outer-layer routing; both inner layers remain GND.

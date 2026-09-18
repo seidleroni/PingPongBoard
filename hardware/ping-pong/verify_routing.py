@@ -1,4 +1,4 @@
-"""Check the partial power/ground, clock, RMII, USB and Ethernet MDI layout using uv + KiCad Python."""
+"""Check the routed power/ground, clock, RMII, USB and Ethernet MDI layout using uv + KiCad Python."""
 from pathlib import Path
 from collections import defaultdict
 import json
@@ -22,10 +22,10 @@ allowed |= {p.GetNetname().rsplit('/',1)[-1] for f in b.GetFootprints() for p in
 lengths=defaultdict(float);vias=defaultdict(int); thermal=set()
 for t in b.GetTracks():
     name=t.GetNetname().rsplit('/',1)[-1]
-    assert name in allowed,(name,'Unexpected routed net in partial layout')
+    assert name in allowed,(name,'Unexpected routed net')
     if t.Type()==k.PCB_VIA_T:
-        assert abs(k.ToMM(t.GetWidth(k.F_Cu))-.6)<1e-6
-        assert abs(k.ToMM(t.GetDrill())-.3)<1e-6
+        assert abs(k.ToMM(t.GetWidth(k.F_Cu))-(.5 if name=='GPIO_PA0' else .6))<1e-6
+        assert abs(k.ToMM(t.GetDrill())-(.2 if name=='GPIO_PA0' else .3))<1e-6
         assert t.TopLayer()==k.F_Cu and t.BottomLayer()==k.B_Cu
         vias[name]+=1
         if name=='GND':thermal.add((round(k.ToMM(t.GetPosition().x),3),round(k.ToMM(t.GetPosition().y),3)))
@@ -47,11 +47,10 @@ for z in zones:
     assert z.GetFilledPolysList(z.GetLayer()).OutlineCount()>0
 assert sum(z.GetNetname()=='/GND' for z in zones)==4
 assert {(z.GetNetname(),z.GetLayer()) for z in zones if z.GetNetname()!='/GND'}=={('/+3V3',k.F_Cu),('/+3V3_PHY',k.B_Cu),('/VBUS',k.B_Cu),('/+3V3_ETH_A',k.B_Cu)}
-assert len(drc['unconnected_items'])==1,'Update current routing status after rerunning DRC'
-assert all(any(n in i['description'] for n in ['/GPIO_PC2]']) for u in drc['unconnected_items'] for i in u['items']), 'Unexpected unfinished net'
-print(json.dumps({'status':'partial routing checks passed; board incomplete',
+assert not drc['unconnected_items'], 'All PCB nets must be connected'
+assert vias['GPIO_PA0']==2
+print(json.dumps({'status':'routing connectivity and geometry checks passed; fabrication review pending',
     'planar_copper_lengths_mm':{n:round(v,3) for n,v in sorted(lengths.items())},
     'vias':dict(vias),'filled_zones':len(zones),
     'unconnected_items':len(drc['unconnected_items']),
-    'limitations':['GPIO_PC2 incomplete',
-                   'Timing, crystal startup, impedance and thermal performance unqualified']},indent=2))
+    'limitations':['Timing, crystal startup, impedance and thermal performance unqualified']},indent=2))

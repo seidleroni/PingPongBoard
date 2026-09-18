@@ -1,7 +1,7 @@
 # Return-path and fanout review
 
 The current routed copper passes the prototype return-path geometry review.
-Power connectivity is complete; one signal connection remains open (GPIO_PC2). Completion must
+Power connectivity is complete; all signal connections are complete. Further edits must
 preserve the critical routing and ground reference planes. This is
 not signal-integrity qualification or fabrication approval.
 
@@ -10,7 +10,7 @@ not signal-integrity qualification or fabrication approval.
 [PHY bottom over L3 ground](return-phy-bottom.png)
 
 The plots overlay outer-layer tracks on the actual adjacent inner-layer ground
-fill. Green is ground, dark regions are voids, and red rings identify the twelve
+fill. Green is ground, dark regions are voids, and red rings identify the thirteen
 reviewed edge-clip locations. SMT pads and component bodies are omitted here;
 use the USB/MDI layout views and the native PCB for exact fanout geometry.
 
@@ -23,10 +23,10 @@ adjacent ground plane. Samples near vias are tested rather than skipped.
 
 | Result | Samples |
 |---|---:|
-| Ground present | 29,605 |
+| Ground present | 29,600 |
 | Void associated with a same-net signal via | 2,825 |
 | Void associated with a same-net connector pad | 244 |
-| Trace-edge clipping by a different-net via clearance | 89 |
+| Trace-edge clipping by a different-net via clearance | 94 |
 | Unexplained void or different-net void at trace centre | 0 |
 | Total | 32,763 |
 
@@ -34,7 +34,7 @@ Samples include segment endpoints and are not an area or percentage-of-route
 measurement. Own-via and connector antipads are real discontinuities; identifying
 them does not qualify their electrical behavior.
 
-Twelve different-net via clearances clip a trace edge. No sampled trace centre is
+Thirteen different-net via clearances clip a trace edge. No sampled trace centre is
 within these voids. The longest sampled edge-only run on an individual segment
 is 0.397 mm. Locations and all segment runs are recorded in
 `hardware/ping-pong/return-path-audit.json` and shown by the red rings above.
@@ -68,7 +68,7 @@ is 1.471 mm away. No signal or supply tracks occupy either inner layer.
   checks pass. Full power connectivity checks pass. Ground via placement does not qualify crystal startup or EMI.
 
 Native schematic-parity DRC reports the documented J1 library-graphics warning,
-1 unconnected item on unfinished nets, and no schematic-parity issues. There
+zero unconnected items, and no schematic-parity issues. There
 are no additional clearance, hole-spacing, courtyard or dangling-via violations.
 No DRC exclusions are used. Placement, PHY control, USB, MDI and RMII checks pass against the current board.
 Power connectivity passes; see [power routing](power-routing.md).
@@ -76,10 +76,9 @@ Power connectivity passes; see [power routing](power-routing.md).
 ## Autorouter handoff constraints
 
 Preserve existing tracks, vias, component placement, differential rules, the
-magjack isolation keepout and both inner GND planes. Route remaining ordinary
+magjack isolation keepout and both inner GND planes. Keep ordinary
 signals on F.Cu/B.Cu; do not allow rip-up of critical copper or routing through
-reserved areas. USB detection/CC circuitry remains unfinished and requires
-connectivity review with the completed result.
+reserved areas. USB detection/CC circuitry is connected. Recheck connectivity after any edits.
 
 Refill zones after import and rerun native DRC with schematic parity plus all
 project routing/connectivity checks, including `verify_return_paths.py`.

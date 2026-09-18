@@ -50,6 +50,6 @@ result={'board_sha256':hashlib.sha256(args.board.read_bytes()).hexdigest(),'drc_
  'local_net_total_planar_copper_mm':{n:round(v,3) for n,v in lengths.items()},'local_net_vias':dict(vias),
  'filled_zones':len(zones),'unconnected_items_elsewhere':len(drc['unconnected_items']),
  'verification':'Native KiCad copper connectivity including filled zones; supply sources reach every pad on each listed net, and all C/U/Y/J ground pads reach J1 shield ground.',
- 'limitations':['GPIO_PC2 requires routing','DC drop, regulator temperature, USB inrush/suspend and hardware operation are not qualified']}
+ 'limitations':['DC drop, regulator temperature, USB inrush/suspend and hardware operation are not qualified']}
 if args.output:args.output.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps(result,indent=2))

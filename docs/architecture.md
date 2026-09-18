@@ -120,7 +120,7 @@ Receive lines and REF_CLK remain direct PHY outputs through source resistors.
 | RGB3 R/G/B | PE9/PE11/PE13 | 40/42/44 | AF1 | TIM1_CH1/2/3 |
 | Heartbeat LED | PD12 | 59 | | plain GPIO |
 | Button 1-4 | PD8/PD9/PD10/PD11 | 55-58 | | to GND, internal pull-ups, RC debounce optional |
-| Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PC2, PC3 | 95, 96, 26, 29, 30, 31, 17, 18 | | I2C1 on PB8/PB9, ADC-capable PA3-PA6/PC2/PC3 |
+| Spare header | PB8, PB9, PA3, PA4, PA5, PA6, PA0, PC3 | 95, 96, 26, 29, 30, 31, 23, 18 | | I2C1 on PB8/PB9, ADC-capable PA0/PA3-PA6/PC3 |
 
 ## Power-control interface
 

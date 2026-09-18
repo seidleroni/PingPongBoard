@@ -36,7 +36,7 @@ These dimensions belong to ST's stackup and do not establish impedance on Ping P
 ## Ping Pong routing approach
 
 Ping Pong uses its own four-layer JLCPCB stackup and calculated USB/MDI dimensions.
-In1.Cu is a ground reference plane. In2.Cu is also ground in the current partial
+In1.Cu is a ground reference plane. In2.Cu is also ground in the current
 layout, providing a return reference for bottom-side clock routes and USB
 routing. Any subsequent power region or signal on In2.Cu must preserve the ground
 under critical bottom-side signals.

@@ -1,5 +1,5 @@
 {
-  "status": "Power, ground, clocks, RMII, USB, MDI and GPIO_PA3 routed; GPIO_PC2 incomplete",
+  "status": "All PCB nets connected; fabrication and prototype qualification pending",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,

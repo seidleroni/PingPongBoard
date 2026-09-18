@@ -101,7 +101,7 @@ v=drc['violations'][0]
 assert v['type']=='lib_footprint_mismatch' and any('J1' in i['description'] for i in v['items']),v
 pro=json.loads((base/'ping-pong.kicad_pro').read_text())
 assert not pro['board']['design_settings']['drc_exclusions']
-print(json.dumps({'status':'placement checks passed; routing incomplete','references':len(fps),
+print(json.dumps({'status':'placement checks passed; fabrication review pending','references':len(fps),
     'minimum_screw_head_to_component_envelope_mm':round(minimum,3),
     'mcu_bypass_pad_distance_mm':distances,'unconnected_items':len(drc['unconnected_items']),
     'warnings':['J1 board-edge silkscreen differs from stock footprint']},indent=2))

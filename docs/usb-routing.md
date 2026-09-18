@@ -2,8 +2,7 @@
 
 The USB full-speed data path is routed from J1 through the USBLC6-2SC6
 protection device U4 and BQ24392 switch U7 to STM32 pins PA11/PA12.
-USB power and local decoupling are implemented; CC and control wiring
-remain incomplete. See [power routing](power-routing.md). This is a partial prototype layout, not a fabrication release.
+USB power, local decoupling, CC and control wiring are connected. See [power routing](power-routing.md). This is a prototype layout, not a fabrication release.
 
 [Top copper inspection](usb-top.png) | [Underside copper inspection](usb-bottom.png)
 
@@ -50,7 +49,7 @@ capping. Final checks must include ESD return paths, powered switch operation,
 enumeration in both plug orientations, suspend behavior and USB signal quality.
 
 The current schematic-parity DRC has no USB opens, pair-spacing, clearance or
-parity errors. The board retains 1 unconnected item on other nets and the
+parity errors. The board retains 0 unconnected items on other nets and the
 documented J1 footprint-graphics warning, with no DRC exclusions.
 
 CC1 and CC2 are connected to U6 on the outer copper layers. R36 is at

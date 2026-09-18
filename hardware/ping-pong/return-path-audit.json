@@ -1,12 +1,12 @@
 {
-  "board_sha256": "86fe741360261bf20f0c2ecc4479b84b649bf925608c3c4c9e343e85cb524b47",
+  "board_sha256": "1a0ef6401fcb1f97e2275ab8c3e8784f84a48d6b4c7a6e124410933f5dae1425",
   "sample_spacing_mm": 0.05,
   "sample_positions": "Trace centre and both edges; no samples excluded before testing actual filled ground geometry.",
   "sample_counts": {
     "samples": 32763,
-    "ground_covered": 29605,
+    "ground_covered": 29600,
     "own_via": 2825,
-    "foreign_via": 89,
+    "foreign_via": 94,
     "own_pad": 244
   },
   "foreign_edge_clips": [
@@ -79,6 +79,16 @@
         45.5
       ],
       "missing_edge_samples": 11
+    },
+    {
+      "net": "RMII_MDIO",
+      "layer": "F.Cu",
+      "hole_net": "+3V3",
+      "hole_position_mm": [
+        46.25,
+        43.75
+      ],
+      "missing_edge_samples": 5
     },
     {
       "net": "RMII_MDIO",
@@ -184,6 +194,15 @@
       "start": [
         38.15302405063291,
         26.05126582278481
+      ]
+    },
+    {
+      "net": "RMII_MDIO",
+      "layer": "F.Cu",
+      "length_mm": 0.249,
+      "start": [
+        45.78098591549296,
+        43.41901408450704
       ]
     },
     {

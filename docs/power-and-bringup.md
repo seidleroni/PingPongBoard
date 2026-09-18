@@ -5,8 +5,8 @@ This document supplements the MCU/PHY wiring in architecture.md.
 
 ## PCB readiness
 
-Power and ground connectivity checks pass. GPIO_PC2
-remains incomplete. Finish this connection and the release checks before
+Power and ground connectivity checks pass. All PCB nets
+are connected. Complete the release checks before
 fabrication; see [power routing](power-routing.md).
 
 ## Rails and operating envelope
@@ -259,7 +259,7 @@ J4, 1x6 FTDI cable ordering, numbered from square pad: 1 GND; 2 NC (CTS);
 6 NC (RTS). Label RX/TX from the board perspective and specify a 3.3 V logic cable.
 
 J5, 1x10: 1 GND; 2 +3V3 OUT (10 mA max); 3 PB8; 4 PB9; 5 PA3;
-6 PA4; 7 PA5; 8 PA6; 9 PC2; 10 PC3. External devices must not drive an unpowered
+6 PA4; 7 PA5; 8 PA6; 9 PA0; 10 PC3. External devices must not drive an unpowered
 board, and must be disconnected/quiescent during ROM DFU (some pins are boot interfaces).
 
 J3 Cortex Debug: 1 VTref (+3V3 sense only), 2 SWDIO, 3 GND, 4 SWCLK,
@@ -277,7 +277,7 @@ VTref is sense-only. Verify cable orientation and access from the top.
   top near the neck, with pin 1 to the left. SWD is on top to the right of the MCU.
   The native PCB contains primary power distribution, local decoupling and clock
   routing. Ethernet filtered analog distribution and PHY bias/reset are routed, together with [PHY straps and control](phy-control-routing.md).
-  USB detection/CC wiring is connected; GPIO_PC2 remains incomplete.
+  USB detection/CC and all other PCB nets are connected.
   See [power routing](power-routing.md).
   USB data and Ethernet MDI routes are implemented; USB CC/control wiring is connected.
   RMII routing geometry is checked; its timing and signal integrity remain unqualified.

@@ -41,6 +41,8 @@ def together(*nodes):
     assert len({actual[node] for node in nodes}) == 1, nodes
 
 # Independent critical electrical checks against the design specification.
+together(('U1', '23'), ('J5', '9'))
+assert actual['U1', '17'].startswith('unconnected-'), 'PC2 must be unconnected'
 together(('U2', '6'), ('C20', '1'), ('C21', '1'))
 assert actual['U2', '6'] not in {actual['U2', '1'], actual['U2', '9']}
 assert actual['U1', '68'].startswith('unconnected-'), 'PA9 must be unconnected'

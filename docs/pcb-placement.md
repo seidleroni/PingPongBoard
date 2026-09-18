@@ -1,6 +1,6 @@
 # PCB placement
 
-`hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 partial layout with all
+`hardware/ping-pong/ping-pong.kicad_pcb` is a KiCad 10 routed layout with all
 108 schematic references. Ground planes, primary power distribution, local decoupling and thermal
 copper, the PHY's 25 MHz oscillator signal, the MCU crystal circuit, RMII, USB data and Ethernet MDI paths are routed.
 See [routing status](routing-readiness.md) for outstanding work. It is not ready
@@ -60,8 +60,8 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 1
-unconnected item because routing is incomplete. One warning is intentional:
+silkscreen-to-pad collisions or schematic-parity issues. The report has 0
+unconnected items. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC
 exclusions are added. This is not a clean final-board DRC result.
@@ -94,10 +94,13 @@ track/via/zone keepout; qualify its final extent against the connector drawing a
 cable-side pads. Ground the jack shield and pin 8 as specified in the schematic.
 U3 has a reserved copper area shown on the comments layer. Ground planes, regulator thermal
 vias and local heat-spreading copper are implemented; Ethernet filtered analog distribution and PHY bias/reset are routed, together with [PHY straps and control](phy-control-routing.md).
-USB detection/CC wiring is connected; GPIO_PC2 remains incomplete.
+USB detection/CC and all other PCB nets are connected.
 PHY thermal-pad manufacturing qualification remains open. See [power routing](power-routing.md).
 The <=75 C/W regulator thermal target requires layout and prototype qualification.
 
 Schematic checks, placement checks and footprint pad mapping do not establish
 signal integrity, USB current compliance, suspend performance or manufacturing
 readiness. Prototype acceptance remains in [power-and-bringup.md](power-and-bringup.md).
+
+J5 pin 9 is PA0 (U1 pin 23); PC2 is unconnected. GPIO_PA0 has a 37.330 mm
+planar route at 0.15 mm width with two 0.50/0.20 mm through vias.

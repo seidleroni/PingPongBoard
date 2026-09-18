@@ -8,7 +8,7 @@ J1,1,USB-C 16P,USB-C receptacle USB 2.0,TYPE-C-31-M-12,HRO,SMD 16-pin,C165948,Ex
 J2,1,HR911105A,RJ45 magjack with magnetics and 2 LEDs,HR911105A,HanRun,THT,C12074,Extended,1.51,Yes,Bob Smith network (4x75R + 1nF 2kV) is inside the jack per HanRun datasheet,Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal
 J3,1,Cortex Debug 10-pin,SWD header 1.27 mm keyed,FTSH-105-01-L-DV-K-P-TR,Samtec,SMD 2x5 1.27 mm,C2932107,Extended,1.35,Yes,Housing keyed; all 10 contacts present; pin 7 NC; no alignment posts; verify unblocked mating cable,Pinger:Samtec_FTSH-105-01-L-DV-K-P-TR
 J4,1,UART 1x6,FTDI-pinout UART header 2.54 mm,,,THT 1x6 2.54 mm,,,0,DNP,1 GND; 2 NC; 3 NC cable VCC; 4 PC11 RX; 5 PC10 TX; 6 NC. 3.3 V logic only,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
-J5,1,GPIO 1x10,Spare GPIO header 2.54 mm,,,THT 1x10 2.54 mm,,,0,DNP,1 GND; 2 3V3 output 10 mA max; 3-10 PB8 PB9 PA3 PA4 PA5 PA6 PC2 PC3,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical
+J5,1,GPIO 1x10,Spare GPIO header 2.54 mm,,,THT 1x10 2.54 mm,,,0,DNP,1 GND; 2 3V3 output 10 mA max; 3-10 PB8 PB9 PA3 PA4 PA5 PA6 PA0 PC3,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical
 Y1,1,8 MHz,Crystal 8 MHz 12 pF 3225,TAXM8M4RFDCET2T,Yajingxin,SMD3225-4P,C403948,Extended,0.15,Yes,MCU HSE for USB DFU,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
 Y2,1,ASE-25.000MHZ-L-R-T,Oscillator 25 MHz 3.3 V +/-25 ppm,ASE-25.000MHZ-L-R-T,Abracon,SMD3225-4P oscillator,,Extended,,Yes,Supplier match required; +/-3 ppm first-year aging; pins 1 EN 2 GND 3 OUT 4 VDD,Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm
 D1,1,LED green,Power indicator,KT-0603G,Hubei KENTO,0603,C72043,Basic,0.01,Yes,Verify LCSC at final BOM,LED_SMD:LED_0603_1608Metric

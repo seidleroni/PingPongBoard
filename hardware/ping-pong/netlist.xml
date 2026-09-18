@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\work\Sandbox\KiCadTest\hardware\ping-pong\ping-pong.kicad_sch</source>
-    <date>2026-09-17T11:43:25</date>
+    <date>2026-09-18T13:39:43</date>
     <tool>Eeschema 10.0.6</tool>
     <textvar name="PCB_REVISION">v0.1</textvar>
     <textvar name="PCB_STACKUP">JLC04161H-3313</textvar>
@@ -4075,33 +4075,33 @@
       <node ref="Y1" pin="4" pinfunction="G_4" pintype="passive"/>
       <node ref="Y2" pin="2" pinfunction="GND_2" pintype="power_in"/>
     </net>
-    <net code="38" name="/GPIO_PA3" class="Default">
+    <net code="38" name="/GPIO_PA0" class="Default">
+      <node ref="J5" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
+      <node ref="U1" pin="23" pinfunction="PA0_23" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="/GPIO_PA3" class="Default">
       <node ref="J5" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="U1" pin="26" pinfunction="PA3_26" pintype="bidirectional"/>
     </net>
-    <net code="39" name="/GPIO_PA4" class="Default">
+    <net code="40" name="/GPIO_PA4" class="Default">
       <node ref="J5" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="U1" pin="29" pinfunction="PA4_29" pintype="bidirectional"/>
     </net>
-    <net code="40" name="/GPIO_PA5" class="Default">
+    <net code="41" name="/GPIO_PA5" class="Default">
       <node ref="J5" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
       <node ref="U1" pin="30" pinfunction="PA5_30" pintype="bidirectional"/>
     </net>
-    <net code="41" name="/GPIO_PA6" class="Default">
+    <net code="42" name="/GPIO_PA6" class="Default">
       <node ref="J5" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
       <node ref="U1" pin="31" pinfunction="PA6_31" pintype="bidirectional"/>
     </net>
-    <net code="42" name="/GPIO_PB8" class="Default">
+    <net code="43" name="/GPIO_PB8" class="Default">
       <node ref="J5" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="U1" pin="95" pinfunction="PB8_95" pintype="bidirectional"/>
     </net>
-    <net code="43" name="/GPIO_PB9" class="Default">
+    <net code="44" name="/GPIO_PB9" class="Default">
       <node ref="J5" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="U1" pin="96" pinfunction="PB9_96" pintype="bidirectional"/>
-    </net>
-    <net code="44" name="/GPIO_PC2" class="Default">
-      <node ref="J5" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
-      <node ref="U1" pin="17" pinfunction="PC2_17" pintype="bidirectional"/>
     </net>
     <net code="45" name="/GPIO_PC3" class="Default">
       <node ref="J5" pin="10" pinfunction="Pin_10_10" pintype="passive"/>
@@ -4389,41 +4389,41 @@
     <net code="108" name="unconnected-(J4-Pin_6-Pad6)" class="Default">
       <node ref="J4" pin="6" pinfunction="Pin_6_6" pintype="passive+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U1-PA0-Pad23)" class="Default">
-      <node ref="U1" pin="23" pinfunction="PA0_23" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="110" name="unconnected-(U1-PA8-Pad67)" class="Default">
+    <net code="109" name="unconnected-(U1-PA8-Pad67)" class="Default">
       <node ref="U1" pin="67" pinfunction="PA8_67" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="111" name="unconnected-(U1-PA9-Pad68)" class="Default">
+    <net code="110" name="unconnected-(U1-PA9-Pad68)" class="Default">
       <node ref="U1" pin="68" pinfunction="PA9_68" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="112" name="unconnected-(U1-PA15-Pad77)" class="Default">
+    <net code="111" name="unconnected-(U1-PA15-Pad77)" class="Default">
       <node ref="U1" pin="77" pinfunction="PA15_77" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="113" name="unconnected-(U1-PB0-Pad35)" class="Default">
+    <net code="112" name="unconnected-(U1-PB0-Pad35)" class="Default">
       <node ref="U1" pin="35" pinfunction="PB0_35" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="114" name="unconnected-(U1-PB1-Pad36)" class="Default">
+    <net code="113" name="unconnected-(U1-PB1-Pad36)" class="Default">
       <node ref="U1" pin="36" pinfunction="PB1_36" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="115" name="unconnected-(U1-PB4-Pad90)" class="Default">
+    <net code="114" name="unconnected-(U1-PB4-Pad90)" class="Default">
       <node ref="U1" pin="90" pinfunction="PB4_90" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="116" name="unconnected-(U1-PB5-Pad91)" class="Default">
+    <net code="115" name="unconnected-(U1-PB5-Pad91)" class="Default">
       <node ref="U1" pin="91" pinfunction="PB5_91" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="117" name="unconnected-(U1-PB10-Pad47)" class="Default">
+    <net code="116" name="unconnected-(U1-PB10-Pad47)" class="Default">
       <node ref="U1" pin="47" pinfunction="PB10_47" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="118" name="unconnected-(U1-PB14-Pad53)" class="Default">
+    <net code="117" name="unconnected-(U1-PB14-Pad53)" class="Default">
       <node ref="U1" pin="53" pinfunction="PB14_53" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="119" name="unconnected-(U1-PB15-Pad54)" class="Default">
+    <net code="118" name="unconnected-(U1-PB15-Pad54)" class="Default">
       <node ref="U1" pin="54" pinfunction="PB15_54" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="120" name="unconnected-(U1-PC0-Pad15)" class="Default">
+    <net code="119" name="unconnected-(U1-PC0-Pad15)" class="Default">
       <node ref="U1" pin="15" pinfunction="PC0_15" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="120" name="unconnected-(U1-PC2-Pad17)" class="Default">
+      <node ref="U1" pin="17" pinfunction="PC2_17" pintype="bidirectional+no_connect"/>
     </net>
     <net code="121" name="unconnected-(U1-PC12-Pad80)" class="Default">
       <node ref="U1" pin="80" pinfunction="PC12_80" pintype="bidirectional+no_connect"/>
