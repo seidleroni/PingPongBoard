@@ -8,7 +8,6 @@
 <circle cx="60" cy="17" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="60" cy="17" r="1.4" fill="white"/>
 <circle cx="28" cy="114" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="28" cy="114" r="1.4" fill="white"/>
 <circle cx="44" cy="114" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="44" cy="114" r="1.4" fill="white"/>
-<rect x="43.745" y="24.495" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="44.5" y="26.45">R3</text>
 <rect x="26.205" y="81.205" width="16.29" height="3.59" fill="#dde4ef" stroke="#566879" stroke-width=".12"/><text class="ref" x="34.349999999999994" y="83.45">J4</text>
 <rect x="31.495" y="64.045" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="33.0" y="65.25">R18</text>
 <rect x="32.97" y="26.345" width="5.685" height="5.31" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="35.8125" y="29.45">U2</text>
@@ -18,6 +17,7 @@
 <rect x="40.52" y="24.645" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.025000000000006" y="25.849999999999998">R5</text>
 <rect x="34.495" y="31.794999" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="35.25" y="33.749999">R9</text>
 <rect x="10.225" y="39.675" width="7.55" height="5.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="14.0" y="42.95">SW4</text>
+<rect x="42.995" y="27.445" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="44.5" y="28.65">R46</text>
 <rect x="26.495" y="34.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="28.0" y="35.95">C14</text>
 <rect x="40.245" y="41.745" width="1.51" height="3.01" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.0" y="43.7">C3</text>
 <rect x="1.225" y="31.175" width="7.55" height="5.65" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="5.0" y="34.45">SW1</text>
@@ -63,6 +63,7 @@
 <circle cx="60" cy="17" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="60" cy="17" r="1.4" fill="white"/>
 <circle cx="28" cy="114" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="28" cy="114" r="1.4" fill="white"/>
 <circle cx="44" cy="114" r="2.5" fill="none" stroke="#d46b19" stroke-width=".2"/><circle cx="44" cy="114" r="1.4" fill="white"/>
+<rect x="30.495" y="22.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="32.0" y="23.45">R3</text>
 <rect x="37.245" y="102.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="38.75" y="103.45">R40</text>
 <rect x="33.995" y="99.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="35.5" y="100.45">R44</text>
 <rect x="40.495" y="100.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="42.0" y="101.45">R39</text>
@@ -72,7 +73,6 @@
 <rect x="40.245" y="47.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="41.75" y="48.95">C27</text>
 <rect x="31.695" y="27.795" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="33.2" y="29.0">C16</text>
 <rect x="28.995" y="26.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="30.5" y="27.45">C19</text>
-<rect x="27.995" y="33.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="29.5" y="34.45">R46</text>
 <rect x="24.495" y="56.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="26.0" y="57.45">R47</text>
 <rect x="28.995" y="45.245" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="30.5" y="46.45">C8</text>
 <rect x="3.495" y="45.745" width="3.01" height="1.51" fill="#f7fafc" stroke="#566879" stroke-width=".12"/><text class="ref" x="5.0" y="46.95">R21</text>

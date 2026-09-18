@@ -1,5 +1,5 @@
 {
-  "status": "Primary power, local decoupling, clock, RMII, USB data and Ethernet MDI routed; Ethernet filtered supply and remaining signals incomplete",
+  "status": "Power distribution, local decoupling, Ethernet analog supply/bias/reset, clocks, RMII, USB data and MDI routed; straps, control and ordinary signals incomplete",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,
@@ -503,10 +503,10 @@
       "F"
     ],
     "R3": [
-      44.5,
-      26.0,
-      -90.0,
-      "F"
+      32.0,
+      23.0,
+      180.0,
+      "B"
     ],
     "R4": [
       37.825,
@@ -581,10 +581,10 @@
       "B"
     ],
     "R46": [
-      29.5,
-      34.0,
-      180.0,
-      "B"
+      44.5,
+      28.2,
+      0.0,
+      "F"
     ],
     "R13": [
       35.25,

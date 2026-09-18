@@ -3,8 +3,9 @@
 The four LAN8742A MDI signals connect to J2, their 49.9-ohm termination
 resistors R4-R7, and the USBLC6-4SC6 protection device U5. U5's ground pin has
 a short connection to a through via and the ground planes. The termination
-supply connections, transformer centre-tap supply and LED/control wiring remain
-incomplete. PHY local bypass and VDDCR connections are implemented; see
+supply connections, transformer centre-tap supply, PHY bias/reset, local bypass
+and VDDCR connections are implemented. PHY straps and LED/control wiring remain
+incomplete; see
 [power routing](power-routing.md).
 
 [Top copper inspection](mdi-top.png) | [Underside copper inspection](mdi-bottom.png)
@@ -55,18 +56,17 @@ equal via counts within each pair, planar mismatch below 0.5 mm, and path length
 below 20 mm. These length limits are prototype layout targets, not compliance limits.
 
 The reference check samples track centres and edges at intervals of 0.1 mm or
-less. All 1,382 checked samples lie over the adjacent inner ground plane. It
-exempts 494 samples within 0.65 mm of vias and 146 within 1.1 mm of same-net PTH
+less. All 1,358 checked samples lie over the adjacent inner ground plane. It
+exempts 518 samples within 0.65 mm of vias and 146 within 1.1 mm of same-net PTH
 connector pads, where antipads interrupt that reference. Other connector-pad
 antipads are not exempted. This is a geometric check, not field simulation.
 
 Schematic-parity DRC reports no MDI opens, copper-clearance violations, courtyard
 overlaps or pair-spacing violations under the existing rules. No rules are
-relaxed and no exclusions are present. The full board retains 112 unconnected
+relaxed and no exclusions are present. The full board retains 96 unconnected
 items and the documented J1 footprint-graphics warning. USB and RMII verification
 also pass; existing signal routes are retained.
 
-Complete filtered analog power distribution, centre taps, PHY bias/reset and remaining
-signals before fabrication. Release also requires review of the uncoupled
+Complete PHY straps, isolation/power control and remaining signals before fabrication. Release also requires review of the uncoupled
 fanouts and signal integrity, manufacturer impedance confirmation, ESD return
 paths, and prototype Ethernet testing. The board is not ready for manufacture.

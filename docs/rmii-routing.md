@@ -8,7 +8,7 @@ The 18 RMII signal nets, including the PHY-side pull-up branches, are connected.
 Tracks are 0.15 mm wide on the outer layers. Ground references are In1.Cu for
 top routes and In2.Cu for bottom routes. The switch's two ground-pin banks, its
 bypass ground, the MCU ground pins and C18 ground connect to the ground planes.
-Ethernet filtered supply distribution and PHY control/bias connections remain incomplete.
+Ethernet filtered supply and PHY bias/reset are routed. PHY straps and isolation/power control remain incomplete.
 
 ## Measured signal paths
 
@@ -47,7 +47,7 @@ still applies, including U9 loading and clock-source uncertainty.
   All 7,769 non-exempt samples lie over ground copper. This geometric check is
   not an electromagnetic simulation.
 - KiCad reports no RMII opens, no added clearance or courtyard violations, and
-  no schematic-parity issues. The whole board retains 112 unconnected items
+  no schematic-parity issues. The whole board retains 96 unconnected items
   and the documented J1 footprint-graphics warning. No exclusions are used.
 
 [Top routing inspection](rmii-top.png) |
@@ -62,7 +62,7 @@ The machine-readable measurements are in
 Run `uv run python verify_rmii.py` from the hardware directory to check the
 current geometry. DRC and the placement/connectivity checks remain separate.
 
-Ethernet filtered supply distribution and remaining signals require routing
+PHY straps, isolation/power control and remaining signals require routing
 before a final autorouting pass or fabrication review. Setup/hold timing, signal
 integrity, PHY-off isolation and operation across operating corners remain
 unqualified.

@@ -1,6 +1,6 @@
 {
-  "board_sha256": "302560f962cadd8987ea9ae2d8069c60c16d2995b3fd4a8b1ed3545e34d7bd50",
-  "drc_sha256": "e6fc511a14faacf82a66a6c14ded7e8cb549fd8e88c24903610131f7e83a1f9f",
+  "board_sha256": "5e2b5159f8c44b3fd861a58eb43f63170020b9836173af7eef903272aed294ab",
+  "drc_sha256": "f5494baedf64606eb42431e3181c3c197da82a2c46037ef47882453d0973db96",
   "connected_pad_counts": {
     "VBUS": 12,
     "+3V3": 41,
@@ -8,7 +8,10 @@
     "VDDA": 5,
     "VCAP1": 2,
     "VCAP2": 2,
-    "VDDCR": 3
+    "VDDCR": 3,
+    "+3V3_ETH_A": 14,
+    "PHY_RESET_N": 3,
+    "PHY_RBIAS": 2
   },
   "checked_ground_pads": 82,
   "local_net_total_planar_copper_mm": {
@@ -23,11 +26,11 @@
     "VCAP1": 1,
     "VCAP2": 1
   },
-  "filled_zones": 7,
-  "unconnected_items_elsewhere": 112,
+  "filled_zones": 8,
+  "unconnected_items_elsewhere": 96,
   "verification": "Native KiCad copper connectivity including filled zones; supply sources reach every pad on each listed net, and all C/U/Y/J ground pads reach J1 shield ground.",
   "limitations": [
-    "Ethernet filtered analog distribution, centre taps and bias/reset remain incomplete",
+    "PHY straps, isolation/power control and remaining ordinary signals require routing",
     "DC drop, regulator temperature, USB inrush/suspend and hardware operation are not qualified"
   ]
 }

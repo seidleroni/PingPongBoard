@@ -122,4 +122,4 @@ Manufacturer specifications checked 2026-09-17. Impedance is a design target;
 request fabrication confirmation and controlled-impedance testing at release.
 
 [Power routing](power-routing.md) specifies the primary supply pours, local bypass
-connections and remaining Ethernet analog distribution. Both inner layers retain GND.
+connections and Ethernet analog distribution. Both inner layers retain GND.

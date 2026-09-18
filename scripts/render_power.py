@@ -10,7 +10,7 @@ def plot(file,area,layer,out):
         if z.IsOnLayer(layer) and not z.GetIsRuleArea():
             polys=z.GetFilledPolysList(layer)
             for n in range(polys.OutlineCount()):
-                outline=polys.COutline(n); d.polygon([pt(outline.CPoint(i)) for i in range(outline.PointCount())],fill={'/GND':'#254a43','/+3V3':'#532a32','/+3V3_PHY':'#3d3155','/VBUS':'#514126'}.get(z.GetNetname(),'#263e42'))
+                outline=polys.COutline(n); d.polygon([pt(outline.CPoint(i)) for i in range(outline.PointCount())],fill={'/GND':'#254a43','/+3V3':'#532a32','/+3V3_PHY':'#3d3155','/+3V3_ETH_A':'#254752','/VBUS':'#514126'}.get(z.GetNetname(),'#263e42'))
                 for j in range(polys.HoleCount(n)):
                     hole=polys.CHole(n,j);d.polygon([pt(hole.CPoint(i)) for i in range(hole.PointCount())],fill='#171e28')
     for t in b.GetTracks():
@@ -41,3 +41,6 @@ board=str(root/'hardware/ping-pong/ping-pong.kicad_pcb')
 plot(board,(24, 42, 50, 66),k.F_Cu,str(root/'docs/power-mcu.png'))
 plot(board,(24, 97, 48, 120),k.B_Cu,str(root/'docs/power-input.png'))
 plot(board,(25, 22, 49, 42),k.B_Cu,str(root/'docs/power-phy.png'))
+
+plot(board,(27,16,47,38),k.F_Cu,str(root/'docs/ethernet-power-top.png'))
+plot(board,(27,16,47,38),k.B_Cu,str(root/'docs/ethernet-power-bottom.png'))

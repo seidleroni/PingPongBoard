@@ -1,5 +1,5 @@
 {
-  "board_sha256": "302560f962cadd8987ea9ae2d8069c60c16d2995b3fd4a8b1ed3545e34d7bd50",
+  "board_sha256": "5e2b5159f8c44b3fd861a58eb43f63170020b9836173af7eef903272aed294ab",
   "paths": {
     "RX_P": {
       "planar_mm": 14.599,
@@ -82,8 +82,8 @@
       "nearest_ground_mm": 1.55
     }
   ],
-  "ground_reference_samples": 1382,
-  "samples_near_via_antipads_exempted": 494,
+  "ground_reference_samples": 1358,
+  "samples_near_via_antipads_exempted": 518,
   "samples_near_same_net_pth_antipads_exempted": 146,
   "reference_check": "Track centres and edges sampled every <=0.1 mm against adjacent inner GND; excludes <=0.65 mm around vias and <=1.1 mm around same-net PTH connector pads.",
   "length_definition": "Shortest planar pad-centre copper paths; excludes vertical via lengths, pad spreading and component internal paths.",

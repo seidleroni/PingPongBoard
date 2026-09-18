@@ -60,4 +60,4 @@ USB power policy. [RMII timing qualification](routing-readiness.md) remains requ
 before design release. Prototype routing can proceed while that qualification is open.
 
 [Power routing](power-routing.md) specifies the primary supply pours, local bypass
-connections and remaining Ethernet analog distribution. Both inner layers retain GND.
+connections and Ethernet analog distribution. Both inner layers retain GND.
