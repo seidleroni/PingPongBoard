@@ -1,5 +1,5 @@
 {
-  "board_sha256": "5e2b5159f8c44b3fd861a58eb43f63170020b9836173af7eef903272aed294ab",
+  "board_sha256": "52345186bb7979342f757d08e8d22cf3c3d21a422761e02b4749e0e84093dfb2",
   "paths": {
     "REF_CLK": {
       "planar_mm": 22.145,
@@ -201,8 +201,8 @@
       "nearest_ground_mm": 1.36
     }
   ],
-  "ground_reference_samples": 7769,
-  "samples_near_via_antipads_exempted": 1786,
+  "ground_reference_samples": 7721,
+  "samples_near_via_antipads_exempted": 1834,
   "reference_check": "Track centre and edges every <=0.1 mm, except within 0.65 mm of a via; adjacent inner GND layer.",
   "status": "Geometry and connectivity only; worst-case timing and SI remain unqualified."
 }

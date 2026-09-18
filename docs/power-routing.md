@@ -3,8 +3,8 @@
 Primary VBUS, unswitched +3V3 and switched +3V3_PHY distribution is routed.
 MCU VDDA, VCAP1/VCAP2, PHY VDDCR and local bypass connections are implemented.
 Ethernet filtered analog distribution, termination and transformer centre-tap
-supplies, and PHY bias/reset are routed. PHY straps, isolation/power control
-and remaining ordinary signals are incomplete. The PCB remains a partial prototype.
+supplies, PHY bias/reset, [straps and power/isolation controls](phy-control-routing.md)
+are routed. USB detection/CC and remaining ordinary signals are incomplete. The PCB remains a partial prototype.
 
 [MCU top copper](power-mcu.png) | [USB/regulator bottom copper](power-input.png) |
 [PHY bottom copper](power-phy.png) |
@@ -58,7 +58,7 @@ VCAP1, VCAP2, VDDA and VDDCR have respectively 2.541, 3.316, 7.628 and 4.065 mm
 of total planar track copper, with one signal via each; these are copper totals,
 not electrical path-delay measurements.
 
-Native DRC reports 96 unconnected items, the documented J1 footprint/library
+Native DRC reports 81 unconnected items, the documented J1 footprint/library
 warning and no schematic-parity errors. Placement, complete footprint mapping,
 routing, USB, RMII and MDI geometry/connectivity checks pass. There are no DRC
 exclusions. The board is not ready for fabrication.
@@ -67,5 +67,5 @@ Connectivity and clearance checks do not establish rail voltage drop, thermal
 performance, USB inrush/suspend behavior, ESD immunity or signal integrity.
 The 450 mA power budget, regulator thermal target and electrical acceptance
 criteria in [power and bring-up](power-and-bringup.md) still require qualification.
-PHY straps and isolation/power control wiring, followed by a final return-path/
-fanout review, remain prerequisites for handing ordinary signals to an autorouter.
+A final return-path/fanout review remains a prerequisite for handing the
+remaining ordinary signals to an autorouter.

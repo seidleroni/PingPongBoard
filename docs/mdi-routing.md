@@ -4,8 +4,8 @@ The four LAN8742A MDI signals connect to J2, their 49.9-ohm termination
 resistors R4-R7, and the USBLC6-4SC6 protection device U5. U5's ground pin has
 a short connection to a through via and the ground planes. The termination
 supply connections, transformer centre-tap supply, PHY bias/reset, local bypass
-and VDDCR connections are implemented. PHY straps and LED/control wiring remain
-incomplete; see
+and VDDCR connections are implemented. PHY straps, jack LEDs and power/isolation controls are routed; see
+[PHY control routing](phy-control-routing.md) and
 [power routing](power-routing.md).
 
 [Top copper inspection](mdi-top.png) | [Underside copper inspection](mdi-bottom.png)
@@ -63,10 +63,10 @@ antipads are not exempted. This is a geometric check, not field simulation.
 
 Schematic-parity DRC reports no MDI opens, copper-clearance violations, courtyard
 overlaps or pair-spacing violations under the existing rules. No rules are
-relaxed and no exclusions are present. The full board retains 96 unconnected
+relaxed and no exclusions are present. The full board retains 81 unconnected
 items and the documented J1 footprint-graphics warning. USB and RMII verification
 also pass; existing signal routes are retained.
 
-Complete PHY straps, isolation/power control and remaining signals before fabrication. Release also requires review of the uncoupled
+Complete USB detection/CC and remaining ordinary signals before fabrication. Release also requires review of the uncoupled
 fanouts and signal integrity, manufacturer impedance confirmation, ESD return
 paths, and prototype Ethernet testing. The board is not ready for manufacture.

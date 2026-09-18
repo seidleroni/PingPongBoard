@@ -44,3 +44,6 @@ plot(board,(25, 22, 49, 42),k.B_Cu,str(root/'docs/power-phy.png'))
 
 plot(board,(27,16,47,38),k.F_Cu,str(root/'docs/ethernet-power-top.png'))
 plot(board,(27,16,47,38),k.B_Cu,str(root/'docs/ethernet-power-bottom.png'))
+
+plot(board,(23,3,51,43),k.F_Cu,str(root/'docs/phy-control-top.png'))
+plot(board,(23,3,51,43),k.B_Cu,str(root/'docs/phy-control-bottom.png'))

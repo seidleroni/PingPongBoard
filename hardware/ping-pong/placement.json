@@ -1,5 +1,5 @@
 {
-  "status": "Power distribution, local decoupling, Ethernet analog supply/bias/reset, clocks, RMII, USB data and MDI routed; straps, control and ordinary signals incomplete",
+  "status": "Power, Ethernet analog supply/bias/reset/straps/control, clocks, RMII, USB data and MDI routed; USB detection/CC and remaining ordinary signals incomplete",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,
@@ -474,7 +474,7 @@
     ],
     "R12": [
       36.1,
-      32.799999,
+      33.2,
       0.0,
       "B"
     ],
