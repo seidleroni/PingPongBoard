@@ -13,3 +13,6 @@ __pycache__/
 
 # other-agent scratch
 docs/.review-work/
+
+# KiCad local-history repo (separate embedded git repo)
+.history/
