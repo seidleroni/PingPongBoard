@@ -60,8 +60,8 @@ and the PHY's traffic-current tables support an illustrative normal operating
 estimate of **240-300 mA**, depending on traffic, firmware and LEDs. The PHY alone
 has a typical 139 mA figure including magnetics for 10BASE-T traffic. Characterize
 both link speeds; 100 Mbps is not automatically the highest-current case.
-[STM32 DS8626 tables 20-21](reference/stm32f407ve-datasheet.pdf),
-[LAN8742A table 5-5](reference/lan8742a-datasheet.pdf).
+[STM32 DS8626 tables 20-21](reference/mcu/stm32f407ve-datasheet.pdf),
+[LAN8742A table 5-5](reference/ethernet/lan8742a-datasheet.pdf).
 
 Each 470 ohm RGB resistor limits its pin to 7.74 mA even for a zero-voltage LED at
 3.6 V. MCU ground current is allocated below 206 mA, including those sinks,
@@ -94,7 +94,7 @@ These calculations include 80 uA regulator quiescent current. The design target
 is junction temperature below 125 C. Copper area, vias, soldering and enclosure
 temperature determine whether the target is met. If the layout cannot support it,
 the power stage needs another review, potentially using a buck regulator; the
-thermal limit must not simply be waived. [AP7361C datasheet](reference/ap7361c-datasheet.pdf).
+thermal limit must not simply be waived. [AP7361C datasheet](reference/usb-power/ap7361c-datasheet.pdf).
 
 Direct VBUS capacitance: C24 4.7 uF +/-20%, BQ24392 bypass 1 uF +/-20%, and USB ESD
 clamp bypass 100 nF +/-20%: <=6.96 uF before small parasitics. Downstream charging
@@ -242,7 +242,7 @@ local ambient range, including self-heating. Automatic USB resume and ROM DFU
 suspend also need tests. J5's 3.3 V output remains on the main rail: the suspend
 estimate assumes no external header load. Attached peripherals must fit the
 complete suspend budget; the 10 mA active allowance does not apply in suspend.
-[STM32 DS8626 table 23](reference/stm32f407ve-datasheet.pdf).
+[STM32 DS8626 table 23](reference/mcu/stm32f407ve-datasheet.pdf).
 
 ## Indicators and external headers
 
@@ -300,10 +300,10 @@ VTref is sense-only. Verify cable orientation and access from the top.
   The bus switch's quoted 0.20 ns is an ideal-source RC calculation, not a substitute
   for signal-integrity verification. Verify oscillator output loading <=15 pF.
 
-Sources: [AP7361C](reference/ap7361c-datasheet.pdf),
-[TUSB320LAI](reference/tusb320lai-datasheet.pdf), [BQ24392](reference/bq24392-datasheet.pdf),
-[TPS22919](reference/tps22919-datasheet.pdf), [SN74CB3Q3245](reference/sn74cb3q3245-datasheet.pdf),
-[LAN8742A](reference/lan8742a-datasheet.pdf), [AN2606](reference/an2606-bootloader.pdf),
+Sources: [AP7361C](reference/usb-power/ap7361c-datasheet.pdf),
+[TUSB320LAI](reference/usb-power/tusb320lai-datasheet.pdf), [BQ24392](reference/usb-power/bq24392-datasheet.pdf),
+[TPS22919](reference/ethernet/tps22919-datasheet.pdf), [SN74CB3Q3245](reference/ethernet/sn74cb3q3245-datasheet.pdf),
+[LAN8742A](reference/ethernet/lan8742a-datasheet.pdf), [AN2606](reference/mcu/an2606-bootloader.pdf),
 and [ST AN4879](https://www.st.com/resource/en/application_note/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.pdf).
 
 Calculations: `uv run python docs/verify_design_limits.py` from the repository root.

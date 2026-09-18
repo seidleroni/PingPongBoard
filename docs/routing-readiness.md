@@ -43,12 +43,12 @@ RC constant using typical on-resistance, a specified load and an ideal zero-ohm
 source. It is not an end-to-end worst-case delay for the assembled circuit.
 The listed enabled capacitance reaches 11 pF and on-resistance reaches 8 ohms
 under the stated 3 V test conditions. The headline delay alone cannot close
-this budget. [SN74CB3Q3245 SCDS124C, pages 4-6](reference/sn74cb3q3245-datasheet.pdf)
+this budget. [SN74CB3Q3245 SCDS124C, pages 4-6](reference/ethernet/sn74cb3q3245-datasheet.pdf)
 
 Microchip explicitly requires a MAC/PHY timing analysis for REF_CLK Out mode;
 its timing table states a 10-25 pF system-load range.
-[LAN8742A, pages 34 and 110](reference/lan8742a-datasheet.pdf)
-[STM32F407, pages 133-134](reference/stm32f407ve-datasheet.pdf)
+[LAN8742A, pages 34 and 110](reference/ethernet/lan8742a-datasheet.pdf)
+[STM32F407, pages 133-134](reference/mcu/stm32f407ve-datasheet.pdf)
 
 ## Required timing qualification before release
 

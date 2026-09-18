@@ -44,6 +44,6 @@ reports this cosmetic library mismatch; it is not suppressed.
 
 Drawing sources, retrieved 2026-09-16:
 
-- [Samtec part drawing](reference/ftsh-dv-drawing.pdf) and [PCB land pattern](reference/ftsh-dv-footprint.pdf).
-- [HRO USB-C](reference/hro-type-c-31-m-12-drawing.pdf), [HanRun magjack](reference/hr911105a-datasheet.pdf), and [XKB switch](reference/ts-1187a-drawing.pdf).
-- [Diodes regulator](reference/ap7361c-datasheet.pdf), [TI CC controller](reference/tusb320lai-datasheet.pdf), [Yajingxin crystal](reference/taxm8m4rfdcet2t-datasheet.pdf), and [EKINGLUX RGB](reference/e6c0606rgbc3uda-datasheet.pdf).
+- [Samtec part drawing](reference/ui/ftsh-dv-drawing.pdf) and [PCB land pattern](reference/ui/ftsh-dv-footprint.pdf).
+- [HRO USB-C](reference/usb-power/hro-type-c-31-m-12-drawing.pdf), [HanRun magjack](reference/ethernet/hr911105a-datasheet.pdf), and [XKB switch](reference/ui/ts-1187a-drawing.pdf).
+- [Diodes regulator](reference/usb-power/ap7361c-datasheet.pdf), [TI CC controller](reference/usb-power/tusb320lai-datasheet.pdf), [Yajingxin crystal](reference/mcu/taxm8m4rfdcet2t-datasheet.pdf), and [EKINGLUX RGB](reference/ui/e6c0606rgbc3uda-datasheet.pdf).

@@ -31,7 +31,7 @@ No KiCad source; schematic must be re-drawn from the PDF.
 | MCU crystal 8 MHz | Yajingxin TAXM8M4RFDCET2T, 3225, 12 pF | C403948 | Load caps 2x 15 pF |
 | PHY oscillator 25 MHz | Abracon ASE-25.000MHZ-L-R-T, 3.3 V CMOS, 3225 | supplier match pending | +/-25 ppm overall, +/-3 ppm first-year aging; no load caps; 33 ohm output series |
 | RGB LED x3 | E6C0606RGBC3UDA, 1.6x1.6 mm, common anode | C375569 | 470 ohms 1% per channel; EKINGLUX; active-low PWM; <=7.74 mA/channel conservative bound |
-| Power LED | KT-0603G green 0603 | C72043 |  |
+| Power LED | KT-0603G green 0603 | C72043 | MPN and LCSC code disagree: C72043 is Everlight 19-217/GHC-YR1S2/3T, KT-0603G is C12624; choose one at BOM release (both datasheets in reference/ui/) |
 | Heartbeat LED | KT-0603R red 0603 | C2286 |  |
 | Buttons x6 | TS-1187A-B-A-B, 5.1 mm SMD tactile | C318884 | 4 user + reset + BOOT0 |
 | SWD header | Samtec FTSH-105-01-L-DV-K-P-TR, 2x5 1.27 mm keyed | C2932107 | All 10 contacts; pin 7 NC; keyed housing, no locating posts; verify unblocked cable |
@@ -39,7 +39,7 @@ No KiCad source; schematic must be re-drawn from the PDF.
 | Spare GPIO header | 1x10 2.54 mm (8 IO + 3V3 + GND), unpopulated | - | Top-side footprint only |
 | RBIAS 12.1 k 1% | RCA0312K1FLF 0603 | C22356456 | PHY bias, must be 1% |
 | 49.9 R 1% x4 | RC0603FR-0749R9L | C114625 | Ethernet TX/RX terminations (Nucleo uses 50 R) |
-| Ferrite bead | BLM18PG601SN1D 600 R 0603 | C1017 | MCU VDDA filter |
+| Ferrite bead | BLM18PG601SN1D 600 R 0603 | C1017 | MCU VDDA filter. This MPN does not exist and C1017 is Sunlord GZ2012D601TF (0805); choose BLM18AG601SN1D (C19330) or BLM18KG601SN1D, or the Sunlord part with an 0805 footprint (see reference/README.md) |
 | Passives | 0603 resistors 33 R, 270 R, 470 R, 1 k, 1k5, 4.7 k, 10 k, 20 k, 33 k, 100 k, 200 k, 887 k; caps 15 pF, 100 nF, 470 pF, 1 uF, 2.2 uF, 4.7 uF, 10 uF | basic | Pick exact LCSC at BOM export |
 
 
@@ -58,7 +58,7 @@ oscillator, so its output-load rating is not a crystal load-capacitor requiremen
 | PHY supply switch | TPS22919DCKR | C2149796 | Controlled rise and output discharge |
 | PHY bus isolation | SN74CB3Q3245PWR | C470961 | Bidirectional FET switch; Ioff; avoids buffer timing penalty |
 | Charger status divider | 20 k / 33 k, 1% | select at BOM release | R43/R44; PD7 active-high, pulls disabled |
-| PHY analog filter | BLM18PG601SN1D | C1017 | FB2, additional to MCU VDDA bead |
+| PHY analog filter | BLM18PG601SN1D | C1017 | FB2, additional to MCU VDDA bead; same part-number question as FB1 |
 
 Exact wiring, resistor values and operating budgets are in power-and-bringup.md.
 Unpriced IC costs are unknown, not zero-cost parts; workbook subtotal excludes them.

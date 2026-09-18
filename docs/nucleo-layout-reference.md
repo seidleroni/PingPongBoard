@@ -2,7 +2,7 @@
 
 Reference: ST MB1137 revision B-01, the Nucleo-144 board design distributed with
 the [NUCLEO-F429ZI design resources](https://www.st.com/en/evaluation-tools/nucleo-f429zi.html).
-The local [Altium PCB and schematic sources](reference/nucleo_144pins_sch/NUCLEO-144pins_Altium_Schematics-Layout/)
+The local [Altium PCB and schematic sources](reference/nucleo/nucleo_144pins_sch/NUCLEO-144pins_Altium_Schematics-Layout/)
 provide the layout evidence. Measurements below use KiCad 10's Altium import of
 `MB1137.PcbDoc`; they are CAD measurements, not measurements of manufactured boards.
 

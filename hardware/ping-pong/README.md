@@ -76,7 +76,7 @@ and the discharge FET is active only while the load switch is off.
 
 The EKINGLUX E6C0606RGBC3UDA pin mapping is 1 blue cathode, 2 common anode,
 3 green cathode, 4 red cathode, per the manufacturer drawing in
-`../../docs/reference/e6c0606rgbc3uda-datasheet.pdf` (page 8).
+`../../docs/reference/ui/e6c0606rgbc3uda-datasheet.pdf` (page 8).
 U3 uses pad 9 for its exposed ground pad. J2's symbol pin SH connects both
 physical shield tabs in the stock footprint. Local footprints define the Diodes
 DFN regulator, EKINGLUX RGB LED, Samtec SWD connector and mounting holes.
