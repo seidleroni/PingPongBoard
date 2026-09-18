@@ -35,7 +35,7 @@ and connectivity to the three mode straps, MDIO and REF_CLK pull-ups. Its
 `phy-control-audit.json` records the board hash, geometry and connectivity results.
 The separate power, USB, RMII, MDI, placement and schematic checks also pass.
 
-Native DRC reports 3 unconnected items elsewhere, the documented J1 footprint
+Native DRC reports 1 unconnected item elsewhere, the documented J1 footprint
 library warning and no schematic-parity issues. No DRC exclusions are used.
 USB detection/CC and other ordinary signals still need routing. The [return-path and fanout review](return-path-review.md) permits a constrained
 autorouter trial with existing copper preserved. This board is not a fabrication release. Prototype tests must verify strap sampling,

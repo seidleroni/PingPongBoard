@@ -5,8 +5,8 @@ This document supplements the MCU/PHY wiring in architecture.md.
 
 ## PCB readiness
 
-Power and ground connectivity checks pass. GPIO_PA3, GPIO_PC2 and USB CC2
-remain incomplete. Finish these connections and the release checks before
+Power and ground connectivity checks pass. GPIO_PC2
+remains incomplete. Finish this connection and the release checks before
 fabrication; see [power routing](power-routing.md).
 
 ## Rails and operating envelope
@@ -277,9 +277,9 @@ VTref is sense-only. Verify cable orientation and access from the top.
   top near the neck, with pin 1 to the left. SWD is on top to the right of the MCU.
   The native PCB contains primary power distribution, local decoupling and clock
   routing. Ethernet filtered analog distribution and PHY bias/reset are routed, together with [PHY straps and control](phy-control-routing.md).
-  USB detection/CC and remaining ordinary signals are incomplete.
+  USB detection/CC wiring is connected; GPIO_PC2 remains incomplete.
   See [power routing](power-routing.md).
-  USB data and Ethernet MDI routes are implemented; USB CC/control wiring remains incomplete.
+  USB data and Ethernet MDI routes are implemented; USB CC/control wiring is connected.
   RMII routing geometry is checked; its timing and signal integrity remain unqualified.
   See [pcb-placement.md](pcb-placement.md) for coordinates, mating envelopes,
   validation results and routing constraints. Exact cable housings, washers,

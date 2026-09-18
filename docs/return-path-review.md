@@ -1,7 +1,7 @@
 # Return-path and fanout review
 
 The current routed copper passes the prototype return-path geometry review.
-Power connectivity is complete; three signal connections remain open. Completion must
+Power connectivity is complete; one signal connection remains open (GPIO_PC2). Completion must
 preserve the critical routing and ground reference planes. This is
 not signal-integrity qualification or fabrication approval.
 
@@ -68,7 +68,7 @@ is 1.471 mm away. No signal or supply tracks occupy either inner layer.
   checks pass. Full power connectivity checks pass. Ground via placement does not qualify crystal startup or EMI.
 
 Native schematic-parity DRC reports the documented J1 library-graphics warning,
-3 unconnected items on unfinished nets, and no schematic-parity issues. There
+1 unconnected item on unfinished nets, and no schematic-parity issues. There
 are no additional clearance, hole-spacing, courtyard or dangling-via violations.
 No DRC exclusions are used. Placement, PHY control, USB, MDI and RMII checks pass against the current board.
 Power connectivity passes; see [power routing](power-routing.md).

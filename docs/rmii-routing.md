@@ -47,7 +47,7 @@ still applies, including U9 loading and clock-source uncertainty.
   All 7,627 non-exempt samples lie over ground copper. This geometric check is
   not an electromagnetic simulation.
 - KiCad reports no RMII opens, no added clearance or courtyard violations, and
-  no schematic-parity issues. The whole board retains 3 unconnected items
+  no schematic-parity issues. The whole board retains 1 unconnected item
   and the documented J1 footprint-graphics warning. No exclusions are used.
 
 [Top routing inspection](rmii-top.png) |

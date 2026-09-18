@@ -1,6 +1,6 @@
 {
-  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
-  "drc_sha256": "845530005a67eeed49393c30de06dcf2ec0bf14adf6ca385a2c7767d8e626944",
+  "board_sha256": "86fe741360261bf20f0c2ecc4479b84b649bf925608c3c4c9e343e85cb524b47",
+  "drc_sha256": "51badf8da5cf299e6dc71a6aa5e6cc222992c466ac4b6003c624691bdc4fb4a9",
   "connected_pad_counts": {
     "PHYAD0": 2,
     "PHY_LED2": 3,
@@ -34,9 +34,9 @@
     "nINTSEL": "0",
     "REGOFF": "internal pull-down; no external pull-up"
   },
-  "unconnected_items_elsewhere": 3,
+  "unconnected_items_elsewhere": 1,
   "limitations": [
     "Copper connectivity does not validate strap sampling, rail sequencing, powered-off isolation or firmware operation.",
-    "Remaining USB detection/CC and ordinary signals require routing."
+    "GPIO_PC2 requires routing."
   ]
 }

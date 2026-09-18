@@ -5,8 +5,7 @@ primary power distribution, local decoupling and thermal copper, the 25 MHz osci
 MCU crystal circuit, [RMII routes](rmii-routing.md) and
 [USB data routes](usb-routing.md) and [Ethernet MDI routes](mdi-routing.md) are implemented.
 Ethernet filtered analog distribution, transformer centre taps and PHY bias/reset
-are routed. [PHY straps and control](phy-control-routing.md) are routed. USB detection/CC
-and remaining ordinary signals are incomplete. See [power routing](power-routing.md). The [return-path and fanout review](return-path-review.md) permits a constrained
+are routed. [PHY straps and control](phy-control-routing.md) are routed. USB detection/CC wiring is connected; GPIO_PC2 remains incomplete. See [power routing](power-routing.md). The [return-path and fanout review](return-path-review.md) permits a constrained
 ordinary-signal autorouter trial. The board is not ready for manufacture.
 
 The [Nucleo layout reference](nucleo-layout-reference.md) guides prototype routing.
@@ -63,8 +62,8 @@ its timing table states a 10-25 pF system-load range.
   architecture before release. Powered-off PHY isolation remains a requirement;
   removing U9 without addressing back-power is not an acceptable shortcut.
 
-The partial layout has no added copper-clearance violations. It retains 3
-unconnected items and the documented J1 footprint-graphics warning. This does not
+The partial layout has no added copper-clearance violations. It retains 1
+unconnected item and the documented J1 footprint-graphics warning. This does not
 qualify signal integrity, crystal startup or thermal performance. Independent
 timing review or a suitable signal-integrity model is needed to close the RMII
 release requirement; bench testing must also cover operating corners and PHY-off

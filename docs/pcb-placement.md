@@ -60,8 +60,8 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 3
-unconnected items because routing is incomplete. One warning is intentional:
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 1
+unconnected item because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC
 exclusions are added. This is not a clean final-board DRC result.
@@ -82,8 +82,8 @@ JLCPCB is the selected manufacturer. [Manufacturing constraints](manufacturing.m
 define the working stackup target and outstanding fabrication checks.
 The project contains the JLC04161H-3313 stackup and routing rules documented in
 the manufacturing notes, including calculator-derived USB/MDI pair dimensions.
-Intended layer roles are top signals/components, continuous GND, power/GND regions
-with slow signals, and bottom signals/components. Keep a continuous
+Current layer roles are top signals/power/components, two inner GND planes,
+and bottom signals/power/components. Keep a continuous
 ground reference under USB, RMII and MDI; route USB at 90 ohm differential and
 MDI at 100 ohm differential. Review clock/return paths, RMII timing and pair
 geometry before and after using an autorouter. The header corridor must preserve
@@ -94,7 +94,7 @@ track/via/zone keepout; qualify its final extent against the connector drawing a
 cable-side pads. Ground the jack shield and pin 8 as specified in the schematic.
 U3 has a reserved copper area shown on the comments layer. Ground planes, regulator thermal
 vias and local heat-spreading copper are implemented; Ethernet filtered analog distribution and PHY bias/reset are routed, together with [PHY straps and control](phy-control-routing.md).
-USB detection/CC and remaining ordinary signals are incomplete.
+USB detection/CC wiring is connected; GPIO_PC2 remains incomplete.
 PHY thermal-pad manufacturing qualification remains open. See [power routing](power-routing.md).
 The <=75 C/W regulator thermal target requires layout and prototype qualification.
 

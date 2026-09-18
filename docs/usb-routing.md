@@ -50,5 +50,9 @@ capping. Final checks must include ESD return paths, powered switch operation,
 enumeration in both plug orientations, suspend behavior and USB signal quality.
 
 The current schematic-parity DRC has no USB opens, pair-spacing, clearance or
-parity errors. The board retains 3 unconnected items on other nets and the
+parity errors. The board retains 1 unconnected item on other nets and the
 documented J1 footprint-graphics warning, with no DRC exclusions.
+
+CC1 and CC2 are connected to U6 on the outer copper layers. R36 is at
+(46.25, 109.5) mm on B.Cu. The USB differential routing retains its specified
+widths and measured paths.

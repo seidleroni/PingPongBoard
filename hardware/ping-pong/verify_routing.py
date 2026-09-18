@@ -47,11 +47,11 @@ for z in zones:
     assert z.GetFilledPolysList(z.GetLayer()).OutlineCount()>0
 assert sum(z.GetNetname()=='/GND' for z in zones)==4
 assert {(z.GetNetname(),z.GetLayer()) for z in zones if z.GetNetname()!='/GND'}=={('/+3V3',k.F_Cu),('/+3V3_PHY',k.B_Cu),('/VBUS',k.B_Cu),('/+3V3_ETH_A',k.B_Cu)}
-assert len(drc['unconnected_items'])==3,'Update current routing status after rerunning DRC'
-assert all(any(n in i['description'] for n in ['/GPIO_PA3]', '/GPIO_PC2]', '/CC2]']) for u in drc['unconnected_items'] for i in u['items']), 'Unexpected unfinished net'
+assert len(drc['unconnected_items'])==1,'Update current routing status after rerunning DRC'
+assert all(any(n in i['description'] for n in ['/GPIO_PC2]']) for u in drc['unconnected_items'] for i in u['items']), 'Unexpected unfinished net'
 print(json.dumps({'status':'partial routing checks passed; board incomplete',
     'planar_copper_lengths_mm':{n:round(v,3) for n,v in sorted(lengths.items())},
     'vias':dict(vias),'filled_zones':len(zones),
     'unconnected_items':len(drc['unconnected_items']),
-    'limitations':['GPIO_PA3, GPIO_PC2 and USB CC2 incomplete',
+    'limitations':['GPIO_PC2 incomplete',
                    'Timing, crystal startup, impedance and thermal performance unqualified']},indent=2))

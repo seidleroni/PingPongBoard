@@ -1,5 +1,5 @@
 {
-  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
+  "board_sha256": "86fe741360261bf20f0c2ecc4479b84b649bf925608c3c4c9e343e85cb524b47",
   "sample_spacing_mm": 0.05,
   "sample_positions": "Trace centre and both edges; no samples excluded before testing actual filled ground geometry.",
   "sample_counts": {

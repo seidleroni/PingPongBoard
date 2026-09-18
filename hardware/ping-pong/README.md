@@ -47,8 +47,8 @@ signal integrity, timing accuracy, thermal performance, or manufacturing readine
 The native `ping-pong.kicad_pcb` contains a partial layout: 72 x 125 mm, four layers,
 108 references, ground planes, primary power distribution, local decoupling/thermal copper, clock, RMII, USB data and Ethernet MDI routes. See [PCB placement](../../docs/pcb-placement.md)
 for previews, placement checks and routing constraints. `placement-drc.json` retains
-3 unconnected items and one documented J1 silkscreen/library warning.
-GPIO_PA3, GPIO_PC2 and USB CC2 remain open.
+1 unconnected item and one documented J1 silkscreen/library warning.
+GPIO_PC2 remains open.
 Power and ground connectivity checks pass. See [power status](../../docs/power-routing.md).
 There are no schematic-parity issues or detected placement clearance collisions.
 Run `uv run python verify_placement.py` and `uv run python verify_routing.py`

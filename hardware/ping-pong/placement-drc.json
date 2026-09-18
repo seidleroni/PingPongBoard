@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-09-18T11:54:25",
+    "date": "2026-09-18T13:25:19",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -36,29 +36,6 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "PTH pad 5 [/GPIO_PA3] of J5",
-                    "pos": {
-                        "x": 33.16,
-                        "y": 73.0
-                    },
-                    "uuid": "8b865106-4d51-44eb-92a3-2fca934c5546"
-                },
-                {
-                    "description": "Pad 26 [/GPIO_PA3] of U1 on F.Cu",
-                    "pos": {
-                        "x": 42.0,
-                        "y": 46.325
-                    },
-                    "uuid": "9885aa69-ee93-4e14-9456-f7949cde0847"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
                     "description": "PTH pad 9 [/GPIO_PC2] of J5",
                     "pos": {
                         "x": 43.32,
@@ -73,29 +50,6 @@
                         "y": 52.0
                     },
                     "uuid": "22ae1f08-6409-4e1a-83d4-532ec3e8de7d"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Pad B5 [/USB-C / source detection / USB data/CC2] of J1 on F.Cu",
-                    "pos": {
-                        "x": 37.75,
-                        "y": 117.28
-                    },
-                    "uuid": "bb88f3c5-becf-40b5-a3bc-cbac54d9b3ba"
-                },
-                {
-                    "description": "Pad 2 [/USB-C / source detection / USB data/CC2] of U6 on B.Cu",
-                    "pos": {
-                        "x": 42.725,
-                        "y": 109.7
-                    },
-                    "uuid": "a8650956-270c-4a85-8f82-1578428f67a4"
                 }
             ],
             "severity": "error",
