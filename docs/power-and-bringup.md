@@ -3,6 +3,12 @@
 Automatic source selection; no jumper or user setting. Firmware and prototype qualification are pending.
 This document supplements the MCU/PHY wiring in architecture.md.
 
+## PCB readiness
+
+Power and ground connectivity checks pass. GPIO_PA3, GPIO_PC2 and USB CC2
+remain incomplete. Finish these connections and the release checks before
+fabrication; see [power routing](power-routing.md).
+
 ## Rails and operating envelope
 
 - USB sink only, 5 V. No PD voltage request and no VBUS sourcing.

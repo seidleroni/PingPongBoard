@@ -63,7 +63,7 @@ antipads are not exempted. This is a geometric check, not field simulation.
 
 Schematic-parity DRC reports no MDI opens, copper-clearance violations, courtyard
 overlaps or pair-spacing violations under the existing rules. No rules are
-relaxed and no exclusions are present. The full board retains 81 unconnected
+relaxed and no exclusions are present. The full board retains 3 unconnected
 items and the documented J1 footprint-graphics warning. USB and RMII verification
 also pass; existing signal routes are retained.
 

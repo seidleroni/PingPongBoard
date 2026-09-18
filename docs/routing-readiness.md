@@ -63,7 +63,7 @@ its timing table states a 10-25 pF system-load range.
   architecture before release. Powered-off PHY isolation remains a requirement;
   removing U9 without addressing back-power is not an acceptable shortcut.
 
-The partial layout has no added copper-clearance violations. It retains 81
+The partial layout has no added copper-clearance violations. It retains 3
 unconnected items and the documented J1 footprint-graphics warning. This does not
 qualify signal integrity, crystal startup or thermal performance. Independent
 timing review or a suitable signal-integrity model is needed to close the RMII

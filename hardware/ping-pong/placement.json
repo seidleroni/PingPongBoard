@@ -1,5 +1,5 @@
 {
-  "status": "Power, Ethernet analog supply/bias/reset/straps/control, clocks, RMII, USB data and MDI routed; USB detection/CC and remaining ordinary signals incomplete",
+  "status": "Power, ground, clocks, RMII, USB data and MDI routed; GPIO_PA3, GPIO_PC2 and USB CC2 incomplete",
   "width_mm": 72,
   "length_mm": 125,
   "layers": 4,
@@ -359,8 +359,8 @@
       "F"
     ],
     "C11": [
-      46.5,
-      53.0,
+      48.8,
+      52.8,
       180,
       "F"
     ],

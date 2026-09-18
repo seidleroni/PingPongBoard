@@ -1,10 +1,9 @@
 # Power routing
 
-Primary VBUS, unswitched +3V3 and switched +3V3_PHY distribution is routed.
-MCU VDDA, VCAP1/VCAP2, PHY VDDCR and local bypass connections are implemented.
-Ethernet filtered analog distribution, termination and transformer centre-tap
-supplies, PHY bias/reset, [straps and power/isolation controls](phy-control-routing.md)
-are routed. USB detection/CC and remaining ordinary signals are incomplete. The PCB remains a partial prototype.
+VBUS, +3V3, +3V3_PHY, Ethernet filtered analog power, MCU VDDA/VCAP and PHY
+VDDCR are connected. All 41 +3V3 pads reach the regulator output, and all 103
+ground pads reach board ground. GPIO_PA3, GPIO_PC2 and USB CC2 remain incomplete.
+The PCB is not ready for fabrication.
 
 [MCU top copper](power-mcu.png) | [USB/regulator bottom copper](power-input.png) |
 [PHY bottom copper](power-phy.png) |
@@ -47,25 +46,24 @@ Both inner layers remain GND, with no reset or supply tracks on them.
 
 ## Verification and limits
 
-`hardware/ping-pong/verify_power.py` checks KiCad's native copper connectivity.
-The stored `power-audit.json` identifies the PCB by SHA-256 and verifies all
-12 VBUS, 41 +3V3, 14 +3V3_PHY, five VDDA, two VCAP1, two VCAP2 and three VDDCR
-pads against their respective source pads, plus 82 capacitor/IC/oscillator/
-connector ground pads. All 14 +3V3_ETH_A pads, three PHY_RESET_N pads and
-two PHY_RBIAS pads are connected. R3/R46 ground connections and both local
-PHY analog bypass connections are checked.
-VCAP1, VCAP2, VDDA and VDDCR have respectively 2.541, 3.316, 7.628 and 4.065 mm
-of total planar track copper, with one signal via each; these are copper totals,
-not electrical path-delay measurements.
+`hardware/ping-pong/power-audit.json` identifies the PCB and DRC report by
+SHA-256. Native copper connectivity, including filled zones, verifies VBUS
+(12 pads), +3V3 (41), +3V3_PHY (14), VDDA (5), VCAP1 (2), VCAP2 (2), VDDCR (3),
++3V3_ETH_A (14), PHY_RESET_N (3) and PHY_RBIAS (2) against their source pads.
+All 103 GND pads are connected. `verify_power.py` passes.
 
-Native DRC reports 81 unconnected items, the documented J1 footprint/library
-warning and no schematic-parity errors. Placement, complete footprint mapping,
-routing, USB, RMII and MDI geometry/connectivity checks pass. There are no DRC
-exclusions. The board is not ready for fabrication.
+The MCU right-side supply capacitors share an explicit 3.3 V feed. U1 pin 19
+connects directly to C2. MDC uses a short B.Cu section with ground stitching;
+PHY_RESET_N passes outside the capacitor row. C11 is at (48.8, 52.8) mm on
+F.Cu. The crystal ground pad has a local GND via at (45.1, 53.15) mm.
+
+Native DRC reports three unconnected items: GPIO_PA3, GPIO_PC2 and USB CC2.
+Its only other finding is the documented J1 library graphics warning; there
+are no schematic-parity errors or DRC exclusions. Placement, routing, power,
+PHY controls, USB, RMII, MDI and critical return-path checks pass.
 
 Connectivity and clearance checks do not establish rail voltage drop, thermal
 performance, USB inrush/suspend behavior, ESD immunity or signal integrity.
 The 450 mA power budget, regulator thermal target and electrical acceptance
 criteria in [power and bring-up](power-and-bringup.md) still require qualification.
-The [return-path/fanout review](return-path-review.md) permits a constrained
-autorouter trial for the remaining ordinary signals, with existing copper preserved.
+The [return-path/fanout review](return-path-review.md) sets the geometry constraints for completing the remaining power and signal connections.

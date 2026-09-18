@@ -1,6 +1,6 @@
 {
-  "board_sha256": "d830e1b2907b93904bd2b8df73f337e04588d2da2cab72ee450ec1c583cf7eee",
-  "drc_sha256": "cec4a0d308065faab905d84bed1918aa37932a78e61ea36fb8c2d9b91a85be66",
+  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
+  "drc_sha256": "845530005a67eeed49393c30de06dcf2ec0bf14adf6ca385a2c7767d8e626944",
   "connected_pad_counts": {
     "VBUS": 12,
     "+3V3": 41,
@@ -27,10 +27,11 @@
     "VCAP2": 1
   },
   "filled_zones": 8,
-  "unconnected_items_elsewhere": 81,
+  "unconnected_items_elsewhere": 3,
   "verification": "Native KiCad copper connectivity including filled zones; supply sources reach every pad on each listed net, and all C/U/Y/J ground pads reach J1 shield ground.",
   "limitations": [
     "USB detection/CC and remaining ordinary signals require routing",
     "DC drop, regulator temperature, USB inrush/suspend and hardware operation are not qualified"
-  ]
+  ],
+  "all_ground_pads_connected": 103
 }

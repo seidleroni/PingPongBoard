@@ -60,7 +60,7 @@ connector openings still need enclosure verification. J3 requires a compatible
 unblocked ten-contact cable; pin 7 is electrically NC.
 
 KiCad's placement DRC reports no courtyard overlaps, copper-clearance collisions,
-silkscreen-to-pad collisions or schematic-parity issues. The report retains 81
+silkscreen-to-pad collisions or schematic-parity issues. The report retains 3
 unconnected items because routing is incomplete. One warning is intentional:
 J1's silkscreen at the board edge is clipped, so its board instance differs from
 the stock footprint's graphics. Its electrical pads are unchanged. No DRC

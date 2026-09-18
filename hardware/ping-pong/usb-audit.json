@@ -1,12 +1,12 @@
 {
-  "board_sha256": "d830e1b2907b93904bd2b8df73f337e04588d2da2cab72ee450ec1c583cf7eee",
+  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
   "paths": {
     "A_P": {
       "planar_mm": 17.332,
       "signal_vias": 1
     },
     "A_N": {
-      "planar_mm": 17.302,
+      "planar_mm": 17.303,
       "signal_vias": 1
     },
     "B_P": {
@@ -14,7 +14,7 @@
       "signal_vias": 1
     },
     "B_N": {
-      "planar_mm": 17.302,
+      "planar_mm": 17.303,
       "signal_vias": 1
     },
     "MCU_P": {
@@ -27,11 +27,11 @@
     }
   },
   "pair_mismatch_mm": {
-    "A": 0.03,
-    "B": 0.03,
+    "A": 0.029,
+    "B": 0.029,
     "MCU": 0.07,
-    "A_total": 0.04,
-    "B_total": 0.04
+    "A_total": 0.041,
+    "B_total": 0.041
   },
   "length_definition": "Shortest planar pad-centre copper paths for each plug orientation; excludes component internal paths and vertical via lengths.",
   "return_vias": [
@@ -76,8 +76,8 @@
       "nearest_ground_mm": 1.422
     }
   ],
-  "ground_reference_samples": 4954,
-  "samples_near_via_antipads_exempted": 323,
+  "ground_reference_samples": 4905,
+  "samples_near_via_antipads_exempted": 390,
   "reference_check": "Track centre and edges every <=0.1 mm, except within 0.65 mm of a via; adjacent inner GND layer.",
   "status": "Geometry and connectivity only; impedance and USB signal integrity remain unqualified."
 }

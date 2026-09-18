@@ -21,14 +21,14 @@ Ethernet filtered supply and PHY bias/reset are routed. [PHY straps and isolatio
 | RXD0 | 15.341 | 0 |
 | RXD1 | 16.335 | 0 |
 | CRS_DV | 14.719 | 2 |
-| MDC | 36.337 | 0 |
+| MDC | 37.387 | 2 |
 | MDIO | 23.379 | 2 |
 
 Lengths are sums of pad-centre track paths on each side of the series resistor
 or isolation switch. They exclude component internals and vertical via lengths;
 they are not propagation-delay measurements. Transmit signals use two vias on
 each side of U9 to accommodate pin ordering. The clock and RXD0/RXD1 stay on top;
-CRS_DV uses a short bottom segment. Pull-up branches can have additional vias
+CRS_DV and MDC use short bottom segments. Pull-up branches can have additional vias
 outside the tabulated main paths. There are no length-matching serpentines.
 
 Prototype geometry targets are REF_CLK below 25 mm, each TX path below 40 mm,
@@ -44,10 +44,10 @@ still applies, including U9 loading and clock-source uncertainty.
 - Ground coverage is sampled at the track centre and both edges every 0.1 mm or
   less on the adjacent inner plane. Samples within 0.65 mm of a via are exempt
   because of local antipads; nearby ground stitching is checked separately.
-  All 7,721 non-exempt samples lie over ground copper. This geometric check is
+  All 7,627 non-exempt samples lie over ground copper. This geometric check is
   not an electromagnetic simulation.
 - KiCad reports no RMII opens, no added clearance or courtyard violations, and
-  no schematic-parity issues. The whole board retains 81 unconnected items
+  no schematic-parity issues. The whole board retains 3 unconnected items
   and the documented J1 footprint-graphics warning. No exclusions are used.
 
 [Top routing inspection](rmii-top.png) |

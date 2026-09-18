@@ -1,5 +1,5 @@
 {
-  "board_sha256": "d830e1b2907b93904bd2b8df73f337e04588d2da2cab72ee450ec1c583cf7eee",
+  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
   "paths": {
     "RX_P": {
       "planar_mm": 14.599,
@@ -52,18 +52,18 @@
     {
       "net": "/MDI_RX_N",
       "position_mm": [
-        34.4,
-        20.95
-      ],
-      "nearest_ground_mm": 1.61
-    },
-    {
-      "net": "/MDI_RX_N",
-      "position_mm": [
         35.25,
         25.4
       ],
       "nearest_ground_mm": 0.856
+    },
+    {
+      "net": "/MDI_RX_N",
+      "position_mm": [
+        34.4,
+        20.95
+      ],
+      "nearest_ground_mm": 1.61
     },
     {
       "net": "/MDI_RX_P",

@@ -1,12 +1,12 @@
 {
-  "board_sha256": "d830e1b2907b93904bd2b8df73f337e04588d2da2cab72ee450ec1c583cf7eee",
+  "board_sha256": "6620e04d774b994673bc028f1513c68cd3d8a581ec8722014034f9fab5906d81",
   "sample_spacing_mm": 0.05,
   "sample_positions": "Trace centre and both edges; no samples excluded before testing actual filled ground geometry.",
   "sample_counts": {
-    "samples": 32580,
-    "ground_covered": 29606,
-    "own_via": 2684,
-    "foreign_via": 46,
+    "samples": 32763,
+    "ground_covered": 29605,
+    "own_via": 2825,
+    "foreign_via": 89,
     "own_pad": 244
   },
   "foreign_edge_clips": [
@@ -59,6 +59,26 @@
         28.3
       ],
       "missing_edge_samples": 4
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "hole_net": "+3V3",
+      "hole_position_mm": [
+        45.7,
+        52.0
+      ],
+      "missing_edge_samples": 32
+    },
+    {
+      "net": "RMII_MDIO",
+      "layer": "F.Cu",
+      "hole_net": "+3V3",
+      "hole_position_mm": [
+        44.5,
+        45.5
+      ],
+      "missing_edge_samples": 11
     },
     {
       "net": "RMII_MDIO",
@@ -126,6 +146,15 @@
       "layer": "F.Cu",
       "length_mm": 0.35,
       "start": [
+        43.95,
+        45.65
+      ]
+    },
+    {
+      "net": "RMII_MDIO",
+      "layer": "F.Cu",
+      "length_mm": 0.35,
+      "start": [
         46.45,
         39.15
       ]
@@ -135,8 +164,17 @@
       "layer": "F.Cu",
       "length_mm": 0.345,
       "start": [
-        34.222075,
+        34.222054761904765,
         25.825
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.3,
+      "start": [
+        45.575,
+        52.55
       ]
     },
     {
@@ -144,7 +182,7 @@
       "layer": "F.Cu",
       "length_mm": 0.249,
       "start": [
-        38.15299303797469,
+        38.15302405063291,
         26.05126582278481
       ]
     },
@@ -155,6 +193,15 @@
       "start": [
         40.8502994011976,
         40.449700598802394
+      ]
+    },
+    {
+      "net": "RMII_MDIO",
+      "layer": "F.Cu",
+      "length_mm": 0.199,
+      "start": [
+        44.05563380281691,
+        45.144366197183096
       ]
     },
     {
@@ -185,12 +232,120 @@
       ]
     },
     {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.144,
+      "start": [
+        46.075,
+        52.425
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.106,
+      "start": [
+        46.0,
+        52.475
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.1,
+      "start": [
+        45.85,
+        52.525
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.1,
+      "start": [
+        45.5,
+        52.525
+      ]
+    },
+    {
       "net": "RMII_TX_EN",
       "layer": "F.Cu",
       "length_mm": 0.1,
       "start": [
         31.05,
         45.3
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.071,
+      "start": [
+        45.825,
+        52.55
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.071,
+      "start": [
+        45.475,
+        52.5
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.071,
+      "start": [
+        45.95,
+        52.5
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.071,
+      "start": [
+        45.55,
+        52.525
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.071,
+      "start": [
+        45.9,
+        52.525
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.05,
+      "start": [
+        45.925,
+        52.5
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.05,
+      "start": [
+        45.975,
+        52.475
+      ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.049,
+      "start": [
+        45.475,
+        52.5
       ]
     },
     {
@@ -201,13 +356,22 @@
         38.25,
         34.65
       ]
+    },
+    {
+      "net": "RMII_MDC",
+      "layer": "F.Cu",
+      "length_mm": 0.025,
+      "start": [
+        46.05,
+        52.425
+      ]
     }
   ],
   "critical_signal_vias": [
     {
       "net": "PHY_RXD1",
       "position_mm": [
-        32.299999,
+        32.3,
         34.0
       ],
       "nearest_both_plane_ground_mm": 0.806
@@ -231,18 +395,18 @@
     {
       "net": "PHY_MDIO",
       "position_mm": [
-        37.5,
-        31.6
-      ],
-      "nearest_both_plane_ground_mm": 1.676
-    },
-    {
-      "net": "PHY_MDIO",
-      "position_mm": [
         40.4,
         34.0
       ],
       "nearest_both_plane_ground_mm": 1.204
+    },
+    {
+      "net": "PHY_MDIO",
+      "position_mm": [
+        37.5,
+        31.6
+      ],
+      "nearest_both_plane_ground_mm": 1.676
     },
     {
       "net": "PHY_REF_CLK",
@@ -255,18 +419,18 @@
     {
       "net": "PHY_TX_EN",
       "position_mm": [
-        42.0,
-        34.0
-      ],
-      "nearest_both_plane_ground_mm": 1.204
-    },
-    {
-      "net": "PHY_TX_EN",
-      "position_mm": [
         39.3,
         28.3
       ],
       "nearest_both_plane_ground_mm": 1.598
+    },
+    {
+      "net": "PHY_TX_EN",
+      "position_mm": [
+        42.0,
+        34.0
+      ],
+      "nearest_both_plane_ground_mm": 1.204
     },
     {
       "net": "PHY_TXD0",
@@ -288,7 +452,7 @@
       "net": "PHY_TXD1",
       "position_mm": [
         40.4,
-        32.799999
+        32.8
       ],
       "nearest_both_plane_ground_mm": 0.854
     },
@@ -319,18 +483,18 @@
     {
       "net": "MDI_RX_N",
       "position_mm": [
-        34.4,
-        20.95
-      ],
-      "nearest_both_plane_ground_mm": 1.61
-    },
-    {
-      "net": "MDI_RX_N",
-      "position_mm": [
         35.25,
         25.4
       ],
       "nearest_both_plane_ground_mm": 0.856
+    },
+    {
+      "net": "MDI_RX_N",
+      "position_mm": [
+        34.4,
+        20.95
+      ],
+      "nearest_both_plane_ground_mm": 1.61
     },
     {
       "net": "MDI_RX_P",
@@ -365,6 +529,30 @@
       "nearest_both_plane_ground_mm": 1.6
     },
     {
+      "net": "RMII_MDC",
+      "position_mm": [
+        46.85,
+        48.25
+      ],
+      "nearest_both_plane_ground_mm": 1.4
+    },
+    {
+      "net": "RMII_MDC",
+      "position_mm": [
+        46.9,
+        51.95
+      ],
+      "nearest_both_plane_ground_mm": 1.254
+    },
+    {
+      "net": "RMII_CRS_DV",
+      "position_mm": [
+        38.3,
+        38.7
+      ],
+      "nearest_both_plane_ground_mm": 0.8
+    },
+    {
       "net": "RMII_CRS_DV",
       "position_mm": [
         37.9,
@@ -373,10 +561,10 @@
       "nearest_both_plane_ground_mm": 1.655
     },
     {
-      "net": "RMII_CRS_DV",
+      "net": "RMII_TX_EN",
       "position_mm": [
-        38.3,
-        38.7
+        43.5,
+        37.8
       ],
       "nearest_both_plane_ground_mm": 0.8
     },
@@ -389,12 +577,12 @@
       "nearest_both_plane_ground_mm": 0.802
     },
     {
-      "net": "RMII_TX_EN",
+      "net": "RMII_TXD0",
       "position_mm": [
-        43.5,
-        37.8
+        46.1,
+        36.3
       ],
-      "nearest_both_plane_ground_mm": 0.8
+      "nearest_both_plane_ground_mm": 1.3
     },
     {
       "net": "RMII_TXD0",
@@ -405,12 +593,12 @@
       "nearest_both_plane_ground_mm": 0.832
     },
     {
-      "net": "RMII_TXD0",
+      "net": "RMII_TXD1",
       "position_mm": [
-        46.1,
-        36.3
+        43.5,
+        36.5
       ],
-      "nearest_both_plane_ground_mm": 1.3
+      "nearest_both_plane_ground_mm": 1.36
     },
     {
       "net": "RMII_TXD1",
@@ -419,14 +607,6 @@
         48.2
       ],
       "nearest_both_plane_ground_mm": 1.97
-    },
-    {
-      "net": "RMII_TXD1",
-      "position_mm": [
-        43.5,
-        36.5
-      ],
-      "nearest_both_plane_ground_mm": 1.36
     },
     {
       "net": "USB_N",
@@ -469,7 +649,7 @@
       "nearest_both_plane_ground_mm": 1.422
     }
   ],
-  "verified_ground_transitions": 91,
+  "verified_ground_transitions": 98,
   "limits": "The 0.4 mm edge-clip bound and 2 mm ground-transition distance are geometric review limits, not signal-integrity acceptance specifications. Own signal-via and same-net connector antipads remain discontinuities.",
   "status": "Prototype geometry review passes; impedance, timing, EMI and hardware operation remain unqualified."
 }

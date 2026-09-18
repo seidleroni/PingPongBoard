@@ -1,8 +1,8 @@
 # Return-path and fanout review
 
 The current routed copper passes the prototype return-path geometry review.
-A constrained autorouter trial may route the remaining ordinary signals while
-preserving the existing critical routing and ground reference planes. This is
+Power connectivity is complete; three signal connections remain open. Completion must
+preserve the critical routing and ground reference planes. This is
 not signal-integrity qualification or fabrication approval.
 
 [PHY top over L2 ground](return-phy-top.png) |
@@ -10,7 +10,7 @@ not signal-integrity qualification or fabrication approval.
 [PHY bottom over L3 ground](return-phy-bottom.png)
 
 The plots overlay outer-layer tracks on the actual adjacent inner-layer ground
-fill. Green is ground, dark regions are voids, and red rings identify the ten
+fill. Green is ground, dark regions are voids, and red rings identify the twelve
 reviewed edge-clip locations. SMT pads and component bodies are omitted here;
 use the USB/MDI layout views and the native PCB for exact fanout geometry.
 
@@ -23,18 +23,18 @@ adjacent ground plane. Samples near vias are tested rather than skipped.
 
 | Result | Samples |
 |---|---:|
-| Ground present | 29,606 |
-| Void associated with a same-net signal via | 2,684 |
+| Ground present | 29,605 |
+| Void associated with a same-net signal via | 2,825 |
 | Void associated with a same-net connector pad | 244 |
-| Trace-edge clipping by a different-net via clearance | 46 |
+| Trace-edge clipping by a different-net via clearance | 89 |
 | Unexplained void or different-net void at trace centre | 0 |
-| Total | 32,580 |
+| Total | 32,763 |
 
 Samples include segment endpoints and are not an area or percentage-of-route
 measurement. Own-via and connector antipads are real discontinuities; identifying
 them does not qualify their electrical behavior.
 
-Ten different-net via clearances clip a trace edge. No sampled trace centre is
+Twelve different-net via clearances clip a trace edge. No sampled trace centre is
 within these voids. The longest sampled edge-only run on an individual segment
 is 0.397 mm. Locations and all segment runs are recorded in
 `hardware/ping-pong/return-path-audit.json` and shown by the red rings above.
@@ -42,7 +42,7 @@ The broad inner ground regions remain connected around these local voids;
 these locations are retained for prototype evaluation. The 0.4 mm regression
 bound records the reviewed geometry, not a semiconductor or impedance limit.
 
-All 33 critical signal vias have a verified GND through connection within
+All 35 critical signal vias have a verified GND through connection within
 1.970 mm. Each qualifying connection belongs to the board ground network and
 has nearby filled ground copper on both inner layers. The MCU crystal HSE_OUT
 return connection is 1.600 mm away; a 0.60/0.30 mm tented GND via at
@@ -64,14 +64,14 @@ is 1.471 mm away. No signal or supply tracks occupy either inner layer.
   choices. Dense PHY/U9 escapes, the PHY address strap via and pull-up branches
   clear native DRC. [RMII timing qualification](routing-readiness.md) remains open.
 - Clock/local supply: MCU crystal and PHY oscillator routes have checked ground
-  references. Power, VCAP, VDDA, VDDCR and all PHY strap/control connectivity
-  checks pass. Ground via placement does not qualify crystal startup or EMI.
+  references. VCAP, VDDA, VDDCR and PHY strap/control connectivity
+  checks pass. Full power connectivity checks pass. Ground via placement does not qualify crystal startup or EMI.
 
 Native schematic-parity DRC reports the documented J1 library-graphics warning,
-81 unconnected items on unfinished nets, and no schematic-parity issues. There
+3 unconnected items on unfinished nets, and no schematic-parity issues. There
 are no additional clearance, hole-spacing, courtyard or dangling-via violations.
-No DRC exclusions are used. Placement, capture/footprints, power, PHY control,
-USB, MDI and RMII checks pass against the current board.
+No DRC exclusions are used. Placement, PHY control, USB, MDI and RMII checks pass against the current board.
+Power connectivity passes; see [power routing](power-routing.md).
 
 ## Autorouter handoff constraints
 
