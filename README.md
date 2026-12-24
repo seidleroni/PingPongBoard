@@ -1,6 +1,8 @@
 # Ping Pong
 
-USB-powered STM32 Ethernet ping tester.
+A USB-powered STM32 Ethernet ping tester shaped like a ping-pong paddle. I built this as an experiment to see how far I could get having AI design and lay out a real schematic and 4-layer PCB in KiCad.
+
+<img src="docs/paddle-3d.png" alt="Ping Pong Board 3D PCB render" width="320" />
 
 Open [hardware/ping-pong/ping-pong.kicad_pro](hardware/ping-pong/ping-pong.kicad_pro) in KiCad 10.
 The [schematic PDF](hardware/ping-pong/ping-pong.pdf) contains the block diagram and seven
